@@ -1,0 +1,235 @@
+// Prisma schema configured for SQLite local execution.
+// To switch to PostgreSQL, change provider to "postgresql" and update DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String                 @id @default(cuid())
+  name             String?
+  email            String                 @unique
+  passwordHash     String?
+  role             String                 @default("STUDENT") // "STUDENT" | "ADMIN"
+  subscriptionTier String                 @default("FREE")    // "FREE" | "PRO"
+  proOverrideUntil DateTime?
+  emailVerified    DateTime?
+  image            String?
+  isBanned         Boolean                @default(false)
+  bannedReason     String?
+  targetScore      Int                    @default(1400)
+  createdAt        DateTime               @default(now())
+  accounts         Account[]
+  attempts         TestAttempt[]
+  answers          UserAnswer[]
+  drillSessions    PracticeDrillSession[]
+  importJobs       QuestionImportJob[]
+  auditLogs        AdminAuditLog[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  email     String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model Exam {
+  id           String        @id @default(cuid())
+  title        String
+  description  String
+  isPublished  Boolean       @default(false)
+  isDiagnostic Boolean       @default(false)
+  orderIndex   Int           @default(0)
+  createdAt    DateTime      @default(now())
+  modules      Module[]
+  attempts     TestAttempt[]
+}
+
+model Module {
+  id               String     @id @default(cuid())
+  examId           String
+  section          String     // "RW" | "MATH"
+  moduleNumber     Int        // 1 | 2
+  difficultyTier   String     // "BASE" | "EASY" | "HARD"
+  timeLimitSeconds Int        // RW: 1920 (32 min), MATH: 2100 (35 min)
+  exam             Exam       @relation(fields: [examId], references: [id], onDelete: Cascade)
+  questions        Question[]
+
+  @@unique([examId, section, moduleNumber, difficultyTier])
+}
+
+model QuestionImportJob {
+  id                String     @id @default(cuid())
+  uploadedById      String
+  filename          String
+  sourceFormat      String     // "JSON" | "CSV" | "CLI" | "AI_DRAFT"
+  totalRows         Int
+  insertedCount     Int
+  skippedDuplicates Int
+  failedCount       Int
+  status            String     @default("COMPLETED") // "COMPLETED" | "ROLLED_BACK" | "FAILED"
+  errorSummaryJson  String?
+  createdAt         DateTime   @default(now())
+  uploadedBy        User       @relation(fields: [uploadedById], references: [id], onDelete: Cascade)
+  questions         Question[]
+
+  @@index([createdAt])
+}
+
+model Question {
+  id            String             @id @default(cuid())
+  moduleId      String?
+  orderInModule Int?
+  section       String             // "RW" | "MATH"
+  domain        String             // Official DSAT domain
+  skill         String
+  difficulty    String             // "EASY" | "MEDIUM" | "HARD"
+  questionType  String             // "MCQ" | "SPR"
+  passageText   String?
+  imageUrl      String?
+  promptText    String
+  optionsJson   String?            // JSON: [{ "label": "A", "text": "..." }, ...]
+  correctAnswer String             // MCQ: "A"|"B"|"C"|"D"; SPR: "1/2|0.5|.5"
+  explanation   String
+  contentHash   String?            @unique
+  status        String             @default("PUBLISHED") // "DRAFT" | "PUBLISHED" | "ARCHIVED"
+  importJobId   String?
+  createdAt     DateTime           @default(now())
+  module        Module?            @relation(fields: [moduleId], references: [id], onDelete: SetNull)
+  importJob     QuestionImportJob? @relation(fields: [importJobId], references: [id], onDelete: SetNull)
+  answers       UserAnswer[]
+
+  @@index([moduleId, orderInModule])
+  @@index([section, domain, skill, difficulty])
+  @@index([importJobId])
+  @@index([status])
+}
+
+model TestAttempt {
+  id                    String       @id @default(cuid())
+  userId                String
+  examId                String?
+  attemptType           String       @default("FULL_MOCK") // "FULL_MOCK" | "SINGLE_MODULE"
+  singleModuleSection   String?      // "RW" | "MATH"
+  singleModuleTier      String?      // "BASE" | "EASY" | "HARD"
+  customQuestionIdsJson String?
+  status                String       @default("IN_PROGRESS") // "IN_PROGRESS" | "BREAK" | "COMPLETED"
+  currentStage          String       @default("RW_M1")       // "RW_M1" | "RW_M2" | "BREAK" | "MATH_M1" | "MATH_M2" | "DONE"
+  rwModule2Tier         String?      // "EASY" | "HARD"
+  mathModule2Tier       String?      // "EASY" | "HARD"
+  examMode              String       @default("STRICT") // "STRICT" | "FLEXIBLE"
+  focusLossCount        Int          @default(0)
+  stageStartedAt        DateTime     @default(now())
+  stageTimeRemainingSec Int          @default(1920)
+  rwScore               Int?
+  mathScore             Int?
+  totalScore            Int?
+  startedAt             DateTime     @default(now())
+  completedAt           DateTime?
+  user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam                  Exam?        @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers               UserAnswer[]
+
+  @@index([userId, status, completedAt])
+}
+
+model PracticeDrillSession {
+  id               String       @id @default(cuid())
+  userId           String
+  section          String       // "RW" | "MATH"
+  questionIdsJson  String
+  isTimed          Boolean      @default(false)
+  timeLimitSeconds Int?
+  currentIndex     Int          @default(0)
+  status           String       @default("IN_PROGRESS") // "IN_PROGRESS" | "COMPLETED"
+  createdAt        DateTime     @default(now())
+  completedAt      DateTime?
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers          UserAnswer[]
+
+  @@index([userId, status, createdAt])
+}
+
+model UserAnswer {
+  id                    String                @id @default(cuid())
+  attemptId             String?
+  drillSessionId        String?
+  userId                String
+  questionId            String
+  mode                  String                @default("MOCK") // "MOCK" | "PRACTICE"
+  selectedAnswer        String?
+  eliminatedOptionsJson String                @default("[]")
+  highlightsJson        String                @default("[]")
+  isFlagged             Boolean               @default(false)
+  isCorrect             Boolean?
+  timeSpentSeconds      Int                   @default(0)
+  updatedAt             DateTime              @updatedAt
+  attempt               TestAttempt?          @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  drillSession          PracticeDrillSession? @relation(fields: [drillSessionId], references: [id], onDelete: Cascade)
+  user                  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question              Question              @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@unique([drillSessionId, questionId])
+  @@index([userId, questionId])
+  @@index([userId, isCorrect, updatedAt])
+}
+
+model RateLimitBucket {
+  key       String   @id
+  count     Int      @default(0)
+  resetAt   DateTime
+  updatedAt DateTime @updatedAt
+}
+
+model AdminAuditLog {
+  id           String   @id @default(cuid())
+  actorId      String
+  action       String
+  targetType   String
+  targetId     String
+  metadataJson String?
+  createdAt    DateTime @default(now())
+  actor        User     @relation(fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([targetType, targetId])
+}
