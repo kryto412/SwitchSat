@@ -45,7 +45,8 @@ export default function RegisterPage() {
     }
 
     await signIn("credentials", { email, password, redirect: false });
-    router.push("/dashboard");
+    const targetEmail = encodeURIComponent(data.email ?? email.trim().toLowerCase());
+    router.push(`/verify-email?email=${targetEmail}`);
     router.refresh();
   }
 

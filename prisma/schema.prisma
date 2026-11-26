@@ -55,10 +55,12 @@ model EmailVerificationToken {
   id        String   @id @default(cuid())
   email     String
   tokenHash String   @unique
+  attempts  Int      @default(0)
   expiresAt DateTime
   createdAt DateTime @default(now())
 
   @@index([email])
+  @@index([email, createdAt])
 }
 
 model PasswordResetToken {

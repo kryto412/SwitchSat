@@ -103,7 +103,17 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [startingExamId, setStartingExamId] = useState<string | null>(null);
   const [examError, setExamError] = useState<string | null>(null);
+  const [verifiedToast, setVerifiedToast] = useState(false);
   const [resendingVerification, setResendingVerification] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("verified") === "1") {
+        setVerifiedToast(true);
+      }
+    }
+  }, []);
   const [verificationMsg, setVerificationMsg] = useState<string | null>(null);
   const [devVerifyUrl, setDevVerifyUrl] = useState<string | null>(null);
 
@@ -111,16 +121,22 @@ export default function DashboardPage() {
     setResendingVerification(true);
     setVerificationMsg(null);
     try {
-      const res = await fetch("/api/auth/resend-verification", { method: "POST" });
+      const res = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: session?.user?.email }),
+      });
       const data = await res.json();
       if (!res.ok) {
-        setVerificationMsg(data.error ?? "Unable to resend verification email.");
+        setVerificationMsg(data.error ?? "Unable to send verification code.");
       } else {
-        setVerificationMsg("Verification email sent! Check your inbox.");
-        if (data.devVerificationUrl) setDevVerifyUrl(data.devVerificationUrl);
+        const emailParam = session?.user?.email
+          ? `?email=${encodeURIComponent(session.user.email)}`
+          : "";
+        router.push(`/verify-email${emailParam}`);
       }
     } catch {
-      setVerificationMsg("Network error sending verification email.");
+      setVerificationMsg("Network error sending verification code.");
     } finally {
       setResendingVerification(false);
     }
@@ -205,6 +221,22 @@ export default function DashboardPage() {
             Custom Practice Drill
           </Link>
         </div>
+
+        {verifiedToast && (
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm font-medium text-emerald-800 flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              Email verified! Welcome to SwitchPrep SAT.
+            </span>
+            <button
+              type="button"
+              onClick={() => setVerifiedToast(false)}
+              className="text-xs font-semibold text-emerald-700 hover:underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {examError && (
           <div className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm font-medium text-red-700">

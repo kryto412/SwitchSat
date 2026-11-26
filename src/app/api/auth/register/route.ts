@@ -9,11 +9,7 @@ import {
 } from "@/lib/api-utils";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isDisposableEmail } from "@/lib/disposable-emails";
-import {
-  generateRawToken,
-  hashToken,
-  sendVerificationEmail,
-} from "@/lib/email";
+import { issueVerificationCode } from "@/lib/otp";
 
 const registerSchema = z.object({
   name: z.string().min(2).max(80),
@@ -82,25 +78,14 @@ export const POST = withApiHandler("/api/auth/register", async (req) => {
     },
   });
 
-  const rawToken = generateRawToken();
-  const tokenHash = hashToken(rawToken);
-  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
-
-  await prisma.emailVerificationToken.create({
-    data: {
-      email,
-      tokenHash,
-      expiresAt,
-    },
-  });
-
-  const emailResult = await sendVerificationEmail(email, rawToken);
+  await issueVerificationCode(user.email, user.name);
 
   return apiSuccess(
     {
+      success: true,
+      requiresVerification: true,
+      email: user.email,
       user,
-      verificationEmailSent: emailResult.delivered,
-      ...(emailResult.devUrl ? { devVerificationUrl: emailResult.devUrl } : {}),
     },
     201
   );

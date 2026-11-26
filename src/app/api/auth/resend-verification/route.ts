@@ -1,57 +1,80 @@
+import { z } from "zod";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { ApiError, apiSuccess, withApiHandler } from "@/lib/api-utils";
-import { requireAuth } from "@/lib/auth-guards";
-import { checkRateLimit } from "@/lib/rate-limit";
 import {
-  generateRawToken,
-  hashToken,
-  sendVerificationEmail,
-} from "@/lib/email";
+  ApiError,
+  apiSuccess,
+  parseJsonBody,
+  withApiHandler,
+} from "@/lib/api-utils";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { issueVerificationCode } from "@/lib/otp";
+
+const resendSchema = z.object({
+  email: z.string().email().optional(),
+});
 
 export const POST = withApiHandler(
   "/api/auth/resend-verification",
-  async () => {
-    const user = await requireAuth();
+  async (req) => {
+    const body = await parseJsonBody(req, resendSchema).catch(() => ({
+      email: undefined,
+    }));
 
-    if (user.emailVerified) {
-      return apiSuccess({ alreadyVerified: true, sent: false });
+    const session = await auth();
+    const rawEmail = body.email ?? session?.user?.email;
+
+    if (!rawEmail) {
+      throw new ApiError("EMAIL_REQUIRED", "Email address is required.", 400);
     }
 
-    const rl = await checkRateLimit({
-      key: `resend-verification:${user.id}`,
-      limit: 1,
-      windowMs: 60 * 1000,
+    const email = rawEmail.toLowerCase().trim();
+
+    // 60-second cooldown based on latest token createdAt
+    const latestToken = await prisma.emailVerificationToken.findFirst({
+      where: { email },
+      orderBy: { createdAt: "desc" },
+      select: { createdAt: true },
     });
-    if (!rl.allowed) {
+
+    if (latestToken) {
+      const elapsedSec = Math.floor(
+        (Date.now() - latestToken.createdAt.getTime()) / 1000
+      );
+      if (elapsedSec < 60) {
+        const retryAfterSeconds = 60 - elapsedSec;
+        throw new ApiError(
+          "RATE_LIMITED",
+          `Please wait ${retryAfterSeconds}s before requesting a new code.`,
+          429,
+          { retryAfterSeconds }
+        );
+      }
+    }
+
+    const hourlyRl = await checkRateLimit({
+      key: `resend-otp-hour:${email}`,
+      limit: 5,
+      windowMs: 60 * 60 * 1000,
+    });
+
+    if (!hourlyRl.allowed) {
       throw new ApiError(
         "RATE_LIMITED",
-        "Please wait 60 seconds before requesting another verification email.",
+        "Hourly verification code limit reached. Please try again later.",
         429
       );
     }
 
-    const rawToken = generateRawToken();
-    const tokenHash = hashToken(rawToken);
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
-
-    await prisma.$transaction([
-      prisma.emailVerificationToken.deleteMany({
-        where: { email: user.email },
-      }),
-      prisma.emailVerificationToken.create({
-        data: {
-          email: user.email,
-          tokenHash,
-          expiresAt,
-        },
-      }),
-    ]);
-
-    const emailResult = await sendVerificationEmail(user.email, rawToken);
-
-    return apiSuccess({
-      sent: emailResult.delivered,
-      ...(emailResult.devUrl ? { devVerificationUrl: emailResult.devUrl } : {}),
+    const user = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true, name: true, email: true, emailVerified: true, isBanned: true },
     });
+
+    if (user && !user.emailVerified && !user.isBanned) {
+      await issueVerificationCode(user.email, user.name);
+    }
+
+    return apiSuccess({ success: true, sent: true });
   }
 );
