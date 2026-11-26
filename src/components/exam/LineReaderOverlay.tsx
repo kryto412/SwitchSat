@@ -44,7 +44,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
       {/* Top dimmed region */}
       <div
         style={{ height: topY }}
-        className="w-full bg-slate-900/35 transition-none"
+        className="w-full bg-blue-950/35 transition-none"
       />
 
       {/* Active reading window */}
@@ -57,7 +57,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
           onMouseDown={(e) => {
             dragRef.current = { startY: e.clientY, origTop: topY };
           }}
-          className="pointer-events-auto absolute right-6 top-1 flex cursor-ns-resize items-center gap-1.5 rounded-md bg-slate-900/90 px-2.5 py-1 text-[11px] font-semibold text-white shadow"
+          className="pointer-events-auto absolute right-6 top-1 flex cursor-ns-resize items-center gap-1.5 rounded-md bg-blue-950/90 px-2.5 py-1 text-[11px] font-semibold text-white shadow"
           title="Drag vertically to move Line Reader"
         >
           <GripHorizontal className="h-3.5 w-3.5 text-slate-300" />
@@ -89,7 +89,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
       {/* Bottom dimmed region */}
       <div
         style={{ height: `calc(100vh - ${topY + bandHeight}px)` }}
-        className="w-full bg-slate-900/35 transition-none"
+        className="w-full bg-blue-950/35 transition-none"
       />
     </div>
   );

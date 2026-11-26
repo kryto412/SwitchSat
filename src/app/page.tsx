@@ -21,7 +21,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen text-slate-900">
+    <div className="relative min-h-screen text-blue-950">
       <AmbientBackdrop />
 
       <header className="liquid-glass sticky top-0 z-40 border-x-0 border-t-0">
@@ -55,7 +55,7 @@ export default async function HomePage() {
             <Sparkles className="h-3.5 w-3.5 text-blue-700" />
             Authentic Digital SAT Adaptive Simulation
           </span>
-          <h1 className="mt-6 text-4xl font-bold tracking-[-0.025em] text-slate-900 sm:text-5xl">
+          <h1 className="mt-6 text-4xl font-bold tracking-[-0.025em] text-blue-950 sm:text-5xl">
             Master the Digital SAT in a true Bluebook testing environment
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
@@ -73,7 +73,7 @@ export default async function HomePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-blue-700 text-white shadow-sm">
                 <Clock className="h-6 w-6" />
               </div>
-              <h2 className="mt-6 text-xl font-bold text-slate-900">
+              <h2 className="mt-6 text-xl font-bold text-blue-950">
                 Multistage Adaptive Engine
               </h2>
               <p className="mt-2 text-sm text-slate-600">
@@ -89,7 +89,7 @@ export default async function HomePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-indigo-700 text-white shadow-sm">
                 <Calculator className="h-6 w-6" />
               </div>
-              <h2 className="mt-6 text-xl font-bold text-slate-900">
+              <h2 className="mt-6 text-xl font-bold text-blue-950">
                 Dual-Mode Desmos &amp; Reference
               </h2>
               <p className="mt-2 text-sm text-slate-600">
@@ -104,7 +104,7 @@ export default async function HomePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-emerald-600 text-white shadow-sm">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h2 className="mt-6 text-xl font-bold text-slate-900">
+              <h2 className="mt-6 text-xl font-bold text-blue-950">
                 Bluebook Test-Day Tools
               </h2>
               <p className="mt-2 text-sm text-slate-600">
@@ -119,7 +119,7 @@ export default async function HomePage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-amber-500 text-white shadow-sm">
                 <BarChart3 className="h-6 w-6" />
               </div>
-              <h2 className="mt-6 text-xl font-bold text-slate-900">
+              <h2 className="mt-6 text-xl font-bold text-blue-950">
                 Topic Drills, Module Tests &amp; Mistake Bank
               </h2>
               <p className="mt-2 text-sm text-slate-600">

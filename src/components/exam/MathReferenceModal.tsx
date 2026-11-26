@@ -283,7 +283,7 @@ export function MathReferenceModal({
             origY: pos.y,
           };
         }}
-        className="flex cursor-move select-none items-center justify-between border-b border-slate-200 bg-slate-900 px-4 py-2.5 text-white"
+        className="flex cursor-move select-none items-center justify-between border-b border-slate-200 bg-blue-950 px-4 py-2.5 text-white"
       >
         <div className="flex items-center gap-2 text-xs font-bold">
           <GripHorizontal className="h-4 w-4 text-slate-400" />
@@ -303,7 +303,7 @@ export function MathReferenceModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="rounded p-1 text-slate-300 hover:bg-blue-900 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -320,7 +320,7 @@ export function MathReferenceModal({
               "rounded-t-lg px-3 py-1.5 text-xs font-semibold",
               activeTab === "official"
                 ? "border border-b-0 border-slate-200 bg-white text-blue-700"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-blue-950"
             )}
           >
             Official Test-Day Sheet
@@ -332,7 +332,7 @@ export function MathReferenceModal({
               "rounded-t-lg px-3 py-1.5 text-xs font-semibold",
               activeTab === "memorize"
                 ? "border border-b-0 border-slate-200 bg-white text-amber-700"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-600 hover:text-blue-950"
             )}
           >
             Memorize Sheet (Not Given on Test Day)
@@ -362,7 +362,7 @@ export function MathReferenceModal({
                     {fig.title}
                   </p>
                   <div className="my-1.5 flex items-center justify-center">{fig.svg}</div>
-                  <div className="text-xs text-slate-900">
+                  <div className="text-xs text-blue-950">
                     <MathMarkdown content={fig.formula} />
                   </div>
                 </div>
@@ -392,7 +392,7 @@ export function MathReferenceModal({
                   <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
                     {item.title}
                   </p>
-                  <div className="mt-1.5 text-sm text-slate-900">
+                  <div className="mt-1.5 text-sm text-blue-950">
                     <MathMarkdown content={item.formula} />
                   </div>
                 </div>

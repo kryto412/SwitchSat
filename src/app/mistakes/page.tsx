@@ -62,7 +62,7 @@ export default function MistakesPage() {
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
               Mistake Bank
             </h1>
             <p className="mt-2 text-sm text-slate-600">
@@ -101,7 +101,7 @@ export default function MistakesPage() {
               <div key={domain} className="col-span-12 lg:col-span-6">
                 <LiquidGlassCard tilt className="h-full">
                   <div className="flex items-center justify-between border-b border-slate-200/60 pb-4">
-                    <h2 className="text-base font-bold text-slate-900">{domain}</h2>
+                    <h2 className="text-base font-bold text-blue-950">{domain}</h2>
                     <span className="rounded-full bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-700">
                       {items.length} missed
                     </span>
@@ -116,7 +116,7 @@ export default function MistakesPage() {
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 text-xs">
-                            <span className="rounded-full bg-slate-900/10 px-2 py-0.5 font-bold text-slate-700">
+                            <span className="rounded-full bg-blue-950/10 px-2 py-0.5 font-bold text-slate-700">
                               {item.question.section}
                             </span>
                             <span className="font-semibold text-slate-800">
@@ -149,14 +149,14 @@ export default function MistakesPage() {
       </main>
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-950/40 p-4">
           <div className="liquid-glass max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[32px] bg-white/90 p-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-slate-200/70 pb-4">
               <div>
                 <p className="text-xs font-bold text-blue-700">
                   {selected.question.section} • {selected.question.domain}
                 </p>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-blue-950">
                   {selected.question.skill}
                 </h3>
               </div>
@@ -176,7 +176,7 @@ export default function MistakesPage() {
                 </div>
               )}
 
-              <div className="text-sm font-medium text-slate-900">
+              <div className="text-sm font-medium text-blue-950">
                 <MathMarkdown content={selected.question.promptText} />
               </div>
 

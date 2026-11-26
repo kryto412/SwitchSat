@@ -64,7 +64,7 @@ function LoginFormContent() {
       <div className="liquid-glass w-full max-w-md rounded-[32px] p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          <h1 className="mt-4 text-2xl font-bold text-blue-950">
             Sign in to SwitchPrep SAT
           </h1>
           <p className="mt-1 text-sm text-slate-600">

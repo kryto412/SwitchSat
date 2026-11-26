@@ -40,7 +40,7 @@ export default function AdminAuditLogsPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
             Admin Audit Logs
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -77,11 +77,11 @@ export default function AdminAuditLogsPage() {
                       <td className="py-3 pr-3 whitespace-nowrap text-slate-600">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
-                      <td className="py-3 pr-3 font-medium text-slate-900">
+                      <td className="py-3 pr-3 font-medium text-blue-950">
                         {log.actor.email}
                       </td>
                       <td className="py-3 pr-3">
-                        <span className="rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-blue-950 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                           {log.action}
                         </span>
                       </td>

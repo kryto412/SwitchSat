@@ -49,7 +49,7 @@ export default function AdminAttemptsPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
             Attempt Monitor
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -90,7 +90,7 @@ export default function AdminAttemptsPage() {
                           ? new Date(a.completedAt).toLocaleString()
                           : "—"}
                       </td>
-                      <td className="py-3 pr-3 font-medium text-slate-900">
+                      <td className="py-3 pr-3 font-medium text-blue-950">
                         {a.userEmail}
                       </td>
                       <td className="py-3 pr-3 text-slate-700">{a.examTitle}</td>

@@ -321,7 +321,7 @@ export default function AdminPage() {
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
               Admin CMS &amp; Question Importer
             </h1>
             <p className="mt-2 text-sm text-slate-600">
@@ -345,7 +345,7 @@ export default function AdminPage() {
                 className={cn(
                   "spring-pill rounded-full px-4 py-2 text-xs font-semibold",
                   tab === t.id
-                    ? "bg-slate-900 text-white shadow-sm"
+                    ? "bg-blue-950 text-white shadow-sm"
                     : "text-slate-700 hover:bg-white/70"
                 )}
               >
@@ -367,7 +367,7 @@ export default function AdminPage() {
               onSubmit={handleCreateExam}
               className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4"
             >
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-blue-950">
                 Create Adaptive Exam
               </h2>
               <p className="text-xs text-slate-500">
@@ -429,7 +429,7 @@ export default function AdminPage() {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900">
+                      <h3 className="text-base font-bold text-blue-950">
                         {ex.title}
                       </h3>
                       <p className="mt-1 text-xs text-slate-600">{ex.description}</p>
@@ -482,7 +482,7 @@ export default function AdminPage() {
               onSubmit={handleCreateQuestion}
               className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-blue-950">
                 Create Question
               </h2>
 
@@ -726,7 +726,7 @@ export default function AdminPage() {
 
             {/* Right Live KaTeX Preview */}
             <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-blue-950">
                 Live KaTeX + Markdown Preview
               </h2>
 
@@ -787,7 +787,7 @@ export default function AdminPage() {
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
               <FileJson className="h-5 w-5 text-blue-700" />
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-blue-950">
                 JSON Bulk Question Importer (Zod-Validated)
               </h2>
             </div>
@@ -814,7 +814,7 @@ export default function AdminPage() {
               rows={14}
               value={bulkJson}
               onChange={(e) => setBulkJson(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-slate-950 p-4 font-mono text-xs text-slate-100"
+              className="w-full rounded-lg border border-slate-300 bg-blue-950 p-4 font-mono text-xs text-slate-100"
             />
 
             {bulkResult && (
@@ -855,7 +855,7 @@ export default function AdminPage() {
         ) : (
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-blue-950">
                 Question Bank ({questions.length} shown)
               </h2>
               <div className="flex flex-wrap items-center gap-2">
@@ -867,7 +867,7 @@ export default function AdminPage() {
                     className={cn(
                       "rounded-full px-3 py-1 text-xs font-semibold border",
                       bankStatus === st
-                        ? "border-slate-900 bg-slate-900 text-white"
+                        ? "border-blue-950 bg-blue-950 text-white"
                         : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                     )}
                   >
@@ -908,7 +908,7 @@ export default function AdminPage() {
                     <tr key={q.id}>
                       <td className="py-2.5 pr-4 font-bold">{q.section}</td>
                       <td className="py-2.5 pr-4">
-                        <p className="font-semibold text-slate-900">{q.domain}</p>
+                        <p className="font-semibold text-blue-950">{q.domain}</p>
                         <p className="text-slate-500">{q.skill}</p>
                       </td>
                       <td className="py-2.5 pr-4 text-slate-600">

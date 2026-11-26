@@ -82,7 +82,7 @@ export default function AdminAnalyticsPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
             Platform Analytics
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -104,7 +104,7 @@ export default function AdminAnalyticsPage() {
                   <span>Users</span>
                   <Users className="h-4 w-4 text-blue-700" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-slate-900">
+                <p className="mt-2 text-3xl font-bold text-blue-950">
                   {data.kpis.totalUsers}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">
@@ -117,7 +117,7 @@ export default function AdminAnalyticsPage() {
                   <span>Questions</span>
                   <BookOpen className="h-4 w-4 text-indigo-600" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-slate-900">
+                <p className="mt-2 text-3xl font-bold text-blue-950">
                   {data.kpis.publishedQuestions}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">
@@ -130,7 +130,7 @@ export default function AdminAnalyticsPage() {
                   <span>Mock Exams</span>
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-slate-900">
+                <p className="mt-2 text-3xl font-bold text-blue-950">
                   {data.kpis.totalCompletedExams}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">
@@ -143,7 +143,7 @@ export default function AdminAnalyticsPage() {
                   <span>Practice Drills</span>
                   <TrendingUp className="h-4 w-4 text-amber-600" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-slate-900">
+                <p className="mt-2 text-3xl font-bold text-blue-950">
                   {data.kpis.totalPracticeDrills}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">Total drills started</p>
@@ -154,7 +154,7 @@ export default function AdminAnalyticsPage() {
                   <span>Suspended</span>
                   <ShieldAlert className="h-4 w-4 text-red-600" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-slate-900">
+                <p className="mt-2 text-3xl font-bold text-blue-950">
                   {data.kpis.bannedUsers}
                 </p>
                 <p className="mt-1 text-xs text-slate-600">Banned accounts</p>
@@ -163,7 +163,7 @@ export default function AdminAnalyticsPage() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="liquid-glass rounded-[28px] p-6 lg:col-span-7">
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-blue-950">
                   30-Day Platform Activity
                 </h2>
                 <div className="mt-4 h-72">
@@ -205,7 +205,7 @@ export default function AdminAnalyticsPage() {
 
               <div className="liquid-glass rounded-[28px] p-6 lg:col-span-5">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-blue-950">
                     Mock Score Distribution
                   </h2>
                   <BarChart3 className="h-4 w-4 text-slate-500" />
@@ -227,7 +227,7 @@ export default function AdminAnalyticsPage() {
             <div className="liquid-glass rounded-[28px] p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-blue-950">
                     DSAT Taxonomy Coverage Matrix (Published Questions)
                   </h2>
                   <p className="text-xs text-slate-600">
@@ -242,7 +242,7 @@ export default function AdminAnalyticsPage() {
                       onClick={() => setSectionFilter(sec)}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                         sectionFilter === sec
-                          ? "bg-slate-950 text-white"
+                          ? "bg-blue-950 text-white"
                           : "bg-white/80 text-slate-700 hover:bg-white"
                       }`}
                     >
@@ -271,11 +271,11 @@ export default function AdminAnalyticsPage() {
                       <tr key={`${row.section}-${row.domain}-${row.skill}`}>
                         <td className="py-2.5 pr-3 font-semibold">{row.section}</td>
                         <td className="py-2.5 pr-3 text-slate-700">{row.domain}</td>
-                        <td className="py-2.5 pr-3 font-medium text-slate-900">{row.skill}</td>
+                        <td className="py-2.5 pr-3 font-medium text-blue-950">{row.skill}</td>
                         <td className="py-2.5 pr-3 text-right">{row.EASY}</td>
                         <td className="py-2.5 pr-3 text-right">{row.MEDIUM}</td>
                         <td className="py-2.5 pr-3 text-right">{row.HARD}</td>
-                        <td className="py-2.5 pr-3 text-right font-bold text-slate-900">
+                        <td className="py-2.5 pr-3 text-right font-bold text-blue-950">
                           {row.total}
                         </td>
                         <td className="py-2.5 text-right text-amber-700 font-semibold">

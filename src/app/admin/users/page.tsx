@@ -82,7 +82,7 @@ export default function AdminUsersPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
             User Management
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -171,7 +171,7 @@ export default function AdminUsersPage() {
                     return (
                       <tr key={u.id} className={u.isBanned ? "bg-red-50/40" : ""}>
                         <td className="py-3 pr-3">
-                          <p className="font-semibold text-slate-900">{u.name}</p>
+                          <p className="font-semibold text-blue-950">{u.name}</p>
                           <p className="text-xs text-slate-500">{u.email}</p>
                           {u.isBanned && (
                             <span className="mt-1 inline-block rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-700">

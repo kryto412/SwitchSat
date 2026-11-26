@@ -279,7 +279,7 @@ function PracticeBuilderInner() {
         {/* Top Header & Liquid Glass Segmented Controls (matching Dashboard) */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
               Practice Hub
             </h1>
             <p className="mt-2 text-sm text-slate-600">
@@ -291,7 +291,7 @@ function PracticeBuilderInner() {
             {/* Section Switcher */}
             <div className="liquid-glass inline-flex rounded-full p-1.5">
               {launcherMode === "mock" ? (
-                <span className="rounded-full bg-slate-900 px-4 py-1.5 text-xs font-bold text-white">
+                <span className="rounded-full bg-blue-950 px-4 py-1.5 text-xs font-bold text-white">
                   Full Test: RW + Math
                 </span>
               ) : (
@@ -302,7 +302,7 @@ function PracticeBuilderInner() {
                     className={cn(
                       "spring-pill rounded-full px-4 py-1.5 text-xs font-bold",
                       section === "RW"
-                        ? "bg-slate-900 text-white shadow-sm"
+                        ? "bg-blue-950 text-white shadow-sm"
                         : "text-slate-700 hover:bg-white/70"
                     )}
                   >
@@ -314,7 +314,7 @@ function PracticeBuilderInner() {
                     className={cn(
                       "spring-pill rounded-full px-4 py-1.5 text-xs font-bold",
                       section === "MATH"
-                        ? "bg-slate-900 text-white shadow-sm"
+                        ? "bg-blue-950 text-white shadow-sm"
                         : "text-slate-700 hover:bg-white/70"
                     )}
                   >
@@ -369,7 +369,7 @@ function PracticeBuilderInner() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Target className="h-4 w-4 text-blue-700" />
-                    <h2 className="text-base font-bold text-slate-900">
+                    <h2 className="text-base font-bold text-blue-950">
                       Domains &amp; Skills
                     </h2>
                   </div>
@@ -395,7 +395,7 @@ function PracticeBuilderInner() {
                         className={cn(
                           "spring-pill inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold",
                           active
-                            ? "border-slate-900 bg-slate-900 text-white shadow-sm"
+                            ? "border-blue-950 bg-blue-950 text-white shadow-sm"
                             : "border-white/70 bg-white/75 text-slate-700 hover:bg-white"
                         )}
                       >
@@ -468,7 +468,7 @@ function PracticeBuilderInner() {
               <LiquidGlassCard>
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-indigo-600" />
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-blue-950">
                     Difficulty &amp; Question Pool
                   </h2>
                 </div>
@@ -491,7 +491,7 @@ function PracticeBuilderInner() {
                         className={cn(
                           "spring-pill flex items-center justify-center gap-1.5 rounded-full border py-2.5 text-xs font-bold sm:text-sm",
                           active
-                            ? "border-slate-900 bg-slate-900 text-white shadow-sm"
+                            ? "border-blue-950 bg-blue-950 text-white shadow-sm"
                             : "border-white/70 bg-white/75 text-slate-700 hover:bg-white"
                         )}
                       >
@@ -548,7 +548,7 @@ function PracticeBuilderInner() {
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       Session Builder
                     </p>
-                    <p className="mt-2 text-4xl font-bold tracking-tight text-slate-900">
+                    <p className="mt-2 text-4xl font-bold tracking-tight text-blue-950">
                       {activeDifficultyMatching > 0 ? effectiveCount : 0}{" "}
                       <span className="text-base font-semibold text-slate-500">
                         Questions
@@ -574,7 +574,7 @@ function PracticeBuilderInner() {
                             className={cn(
                               "spring-pill flex h-10 min-w-[2.75rem] items-center justify-center rounded-full border px-3.5 text-xs font-bold",
                               active
-                                ? "border-slate-900 bg-slate-900 text-white"
+                                ? "border-blue-950 bg-blue-950 text-white"
                                 : "border-white/70 bg-white/75 text-slate-700 hover:bg-white"
                             )}
                           >
@@ -593,7 +593,7 @@ function PracticeBuilderInner() {
                         onChange={(e) => setIsTimed(e.target.checked)}
                         className="h-4 w-4 rounded border-slate-300 text-blue-700 focus:ring-blue-700"
                       />
-                      <span className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                      <span className="flex items-center gap-1.5 text-sm font-bold text-blue-950">
                         <Clock className="h-4 w-4 text-blue-700" />
                         Timed ({timedMinutes} minutes)
                       </span>
@@ -629,7 +629,7 @@ function PracticeBuilderInner() {
               <LiquidGlassCard className="h-full space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-4">
                   <div>
-                    <h2 className="text-lg font-bold text-slate-900">
+                    <h2 className="text-lg font-bold text-blue-950">
                       Module Difficulty Profile
                     </h2>
                     <p className="text-xs text-slate-600">
@@ -673,7 +673,7 @@ function PracticeBuilderInner() {
                         className={cn(
                           "spring-card rounded-[20px] border p-4 text-left",
                           active
-                            ? "border-slate-900 bg-slate-900 text-white shadow-md"
+                            ? "border-blue-950 bg-blue-950 text-white shadow-md"
                             : "border-white/70 bg-white/75 text-slate-800 hover:bg-white"
                         )}
                       >
@@ -771,7 +771,7 @@ function PracticeBuilderInner() {
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-bold text-slate-900">
+                        <h3 className="text-lg font-bold text-blue-950">
                           {ex.title}
                         </h3>
                         {ex.isDiagnostic && (

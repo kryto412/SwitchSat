@@ -66,7 +66,7 @@ function BluebookDashedDivider() {
       className="h-[3px] w-full shrink-0"
       style={{
         backgroundImage:
-          "repeating-linear-gradient(to right, #1d4ed8 0 14px, transparent 14px 18px, #64748b 18px 32px, transparent 32px 36px, #0f172a 36px 50px, transparent 50px 54px)",
+          "repeating-linear-gradient(to right, #1d4ed8 0 14px, transparent 14px 18px, #64748b 18px 32px, transparent 32px 36px, #0b1f3a 36px 50px, transparent 50px 54px)",
       }}
     />
   );
@@ -295,11 +295,11 @@ export default function PracticeSessionPage() {
     !isMath || Boolean(currentQ?.passageText) || Boolean(currentQ?.imageUrl);
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white text-slate-900">
+    <div className="flex h-screen flex-col overflow-hidden bg-white text-blue-950">
       {/* TOP BLUEBOOK HEADER */}
       <header className="relative z-30 flex h-16 shrink-0 items-center justify-between bg-slate-50 px-4 sm:px-6">
         <div>
-          <h1 className="text-sm font-bold text-slate-900 sm:text-base">
+          <h1 className="text-sm font-bold text-blue-950 sm:text-base">
             Topic Practice:{" "}
             {session.section === "MATH" ? "Math" : "Reading & Writing"}
           </h1>
@@ -314,7 +314,7 @@ export default function PracticeSessionPage() {
             "flex items-center gap-1.5 font-mono text-base font-bold sm:text-lg",
             secondsLeft !== null && secondsLeft < 180
               ? "text-red-600"
-              : "text-slate-900"
+              : "text-blue-950"
           )}
         >
           <Clock className="h-4 w-4" />
@@ -456,7 +456,7 @@ export default function PracticeSessionPage() {
                 {/* Question Header Strip */}
                 <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-7 min-w-7 items-center justify-center rounded bg-slate-900 px-2 text-xs font-bold text-white">
+                    <span className="flex h-7 min-w-7 items-center justify-center rounded bg-blue-950 px-2 text-xs font-bold text-white">
                       {currentIdx + 1}
                     </span>
                     <button
@@ -565,7 +565,7 @@ export default function PracticeSessionPage() {
                             </span>
                             <div
                               className={cn(
-                                "flex-1 text-sm text-slate-900",
+                                "flex-1 text-sm text-blue-950",
                                 isEliminated && "line-through"
                               )}
                             >

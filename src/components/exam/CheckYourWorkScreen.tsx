@@ -30,7 +30,7 @@ export function CheckYourWorkScreen({
   return (
     <main className="flex-1 overflow-y-auto bg-slate-50 p-6 sm:p-10">
       <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-xl font-bold text-slate-900">Check Your Work</h2>
+        <h2 className="text-xl font-bold text-blue-950">Check Your Work</h2>
         <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
 
         {/* Status Summary Pill */}

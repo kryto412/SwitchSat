@@ -48,7 +48,7 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
             disabled={disabled}
             maxLength={maxLen}
             placeholder="e.g., 1/2, 0.5, -6"
-            className="w-56 rounded-lg border-2 border-slate-300 bg-white px-4 py-3 font-mono text-lg font-semibold text-slate-900 focus:border-blue-700 focus:outline-none"
+            className="w-56 rounded-lg border-2 border-slate-300 bg-white px-4 py-3 font-mono text-lg font-semibold text-blue-950 focus:border-blue-700 focus:outline-none"
           />
           <p className="text-xs text-slate-500">
             Characters used: {value.length} / {maxLen}
@@ -59,7 +59,7 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Answer Preview
           </p>
-          <div className="mt-1 flex h-8 items-center text-base font-semibold text-slate-900">
+          <div className="mt-1 flex h-8 items-center text-base font-semibold text-blue-950">
             {previewTex ? <MathMarkdown content={previewTex} /> : <span className="text-slate-400">—</span>}
           </div>
         </div>

@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
       <div className="liquid-glass w-full max-w-md rounded-[32px] p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          <h1 className="mt-4 text-2xl font-bold text-blue-950">
             Forgot your password?
           </h1>
           <p className="mt-1 text-sm text-slate-600">
@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
             )}
             <Link
               href="/login"
-              className="block w-full rounded-full bg-slate-950 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+              className="block w-full rounded-full bg-blue-950 py-2.5 text-sm font-semibold text-white hover:bg-blue-900"
             >
               Return to Sign In
             </Link>
@@ -99,7 +99,7 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-950 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               Send Reset Link

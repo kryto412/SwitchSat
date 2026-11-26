@@ -152,7 +152,7 @@ export default function ResultsPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Dashboard
             </Link>
-            <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-slate-900">
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-blue-950">
               {attempt.exam?.title ??
                 `Single Module Report: ${
                   attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"
@@ -202,13 +202,13 @@ export default function ResultsPage() {
                     "rounded-full px-3 py-1 text-[11px] font-bold",
                     attempt.rwModule2Tier === "HARD"
                       ? "bg-indigo-600/15 text-indigo-700"
-                      : "bg-slate-900/10 text-slate-700"
+                      : "bg-blue-950/10 text-slate-700"
                   )}
                 >
                   Module 2: {attempt.rwModule2Tier ?? "N/A"}
                 </span>
               </div>
-              <p className="mt-3 text-4xl font-bold text-slate-900">
+              <p className="mt-3 text-4xl font-bold text-blue-950">
                 {attempt.rwScore ?? "—"}
               </p>
               <p className="mt-3 text-xs text-slate-500">Range: 200 – 800</p>
@@ -226,13 +226,13 @@ export default function ResultsPage() {
                     "rounded-full px-3 py-1 text-[11px] font-bold",
                     attempt.mathModule2Tier === "HARD"
                       ? "bg-indigo-600/15 text-indigo-700"
-                      : "bg-slate-900/10 text-slate-700"
+                      : "bg-blue-950/10 text-slate-700"
                   )}
                 >
                   Module 2: {attempt.mathModule2Tier ?? "N/A"}
                 </span>
               </div>
-              <p className="mt-3 text-4xl font-bold text-slate-900">
+              <p className="mt-3 text-4xl font-bold text-blue-950">
                 {attempt.mathScore ?? "—"}
               </p>
               <p className="mt-3 text-xs text-slate-500">Range: 200 – 800</p>
@@ -243,7 +243,7 @@ export default function ResultsPage() {
         {/* Filters & Question Review Table */}
         <LiquidGlassCard>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4">
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-blue-950">
               Question-by-Question Review ({filteredAnswers.length})
             </h2>
 
@@ -314,7 +314,7 @@ export default function ResultsPage() {
                       {row.question.module?.difficultyTier ?? "BASE"})
                     </td>
                     <td className="py-3 pr-4">
-                      <p className="text-xs font-semibold text-slate-900">
+                      <p className="text-xs font-semibold text-blue-950">
                         {row.question.domain}
                       </p>
                       <p className="text-xs text-slate-500">{row.question.skill}</p>
@@ -353,14 +353,14 @@ export default function ResultsPage() {
 
       {/* QUESTION REVIEW MODAL */}
       {selectedRow && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-950/50 p-4">
           <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-slate-200 pb-4">
               <div>
                 <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">
                   {selectedRow.question.section} • {selectedRow.question.domain}
                 </span>
-                <h3 className="mt-1 text-base font-bold text-slate-900">
+                <h3 className="mt-1 text-base font-bold text-blue-950">
                   {selectedRow.question.skill} ({selectedRow.question.difficulty})
                 </h3>
               </div>

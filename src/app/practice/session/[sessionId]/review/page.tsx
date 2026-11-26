@@ -120,7 +120,7 @@ export default function PracticeReviewPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Practice Builder
             </Link>
-            <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-slate-900">
+            <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-blue-950">
               Topic Practice Review — {section === "MATH" ? "Math" : "Reading & Writing"}
             </h1>
           </div>
@@ -182,7 +182,7 @@ export default function PracticeReviewPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Time Spent
               </p>
-              <p className="mt-2 font-mono text-3xl font-bold text-slate-900">
+              <p className="mt-2 font-mono text-3xl font-bold text-blue-950">
                 {formatSecondsToMMSS(stats.totalTime)}
               </p>
               <p className="mt-2 text-xs text-slate-500">
@@ -214,7 +214,7 @@ export default function PracticeReviewPage() {
                 className={cn(
                   "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
                   filter === f.id
-                    ? "border-slate-900 bg-slate-900 text-white"
+                    ? "border-blue-950 bg-blue-950 text-white"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                 )}
               >
@@ -257,14 +257,14 @@ export default function PracticeReviewPage() {
           <LiquidGlassCard className="space-y-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-7 min-w-7 items-center justify-center rounded bg-slate-900 px-2 text-xs font-bold text-white">
+                <span className="flex h-7 min-w-7 items-center justify-center rounded bg-blue-950 px-2 text-xs font-bold text-white">
                   {activeItem.index}
                 </span>
                 <div>
                   <p className="text-xs font-bold text-blue-700">
                     {activeItem.question.domain} • {activeItem.question.difficulty}
                   </p>
-                  <p className="text-sm font-bold text-slate-900">
+                  <p className="text-sm font-bold text-blue-950">
                     {activeItem.question.skill}
                   </p>
                 </div>

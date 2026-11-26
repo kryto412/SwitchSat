@@ -240,7 +240,7 @@ export function PassageHighlighter({
               <button
                 type="button"
                 onClick={() => commitNewHighlight(selectedColor, true)}
-                className="rounded bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white"
+                className="rounded bg-blue-950 px-2.5 py-1 text-[11px] font-semibold text-white"
               >
                 Save
               </button>
@@ -253,7 +253,7 @@ export function PassageHighlighter({
         ref={containerRef}
         onMouseUp={handleMouseUp}
         className={cn(
-          "select-text text-[15px] leading-7 text-slate-900",
+          "select-text text-[15px] leading-7 text-blue-950",
           serifFont ? "font-serif" : "font-sans"
         )}
       >
@@ -282,7 +282,7 @@ export function PassageHighlighter({
                 )}
               >
                 <div>
-                  <p className={cn("font-medium text-slate-900", h.underline && "underline")}>
+                  <p className={cn("font-medium text-blue-950", h.underline && "underline")}>
                     &ldquo;{h.text}&rdquo;
                   </p>
                   {h.note && <p className="mt-0.5 text-slate-700">Note: {h.note}</p>}

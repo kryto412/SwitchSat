@@ -43,7 +43,7 @@ export default function AdminCalibrationPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
             Item Calibration &amp; Difficulty Audit
           </h1>
           <p className="mt-1 text-sm text-slate-600">

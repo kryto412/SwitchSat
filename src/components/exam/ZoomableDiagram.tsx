@@ -46,7 +46,7 @@ export function ZoomableDiagram({
             resetView();
             setOpen(true);
           }}
-          className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-slate-900/80 px-2 py-1 text-[11px] font-semibold text-white opacity-85 hover:opacity-100"
+          className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-blue-950/80 px-2 py-1 text-[11px] font-semibold text-white opacity-85 hover:opacity-100"
         >
           <Maximize2 className="h-3 w-3" />
           Expand
@@ -55,7 +55,7 @@ export function ZoomableDiagram({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-slate-950/85"
+          className="fixed inset-0 z-50 flex flex-col bg-blue-950/85"
           onMouseMove={(e) => {
             if (!panRef.current) return;
             setOffset({
@@ -67,7 +67,7 @@ export function ZoomableDiagram({
             panRef.current = null;
           }}
         >
-          <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-5 py-3 text-white">
+          <div className="flex items-center justify-between border-b border-slate-800 bg-blue-950 px-5 py-3 text-white">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
               Diagram Viewer ({Math.round(scale * 100)}%)
             </span>

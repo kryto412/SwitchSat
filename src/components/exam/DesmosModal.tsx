@@ -194,7 +194,7 @@ export function DesmosModal({
             origY: pos.y,
           };
         }}
-        className="flex cursor-move select-none items-center justify-between border-b border-slate-200 bg-slate-900 px-3 py-2 text-white"
+        className="flex cursor-move select-none items-center justify-between border-b border-slate-200 bg-blue-950 px-3 py-2 text-white"
       >
         <div className="flex items-center gap-3">
           <GripHorizontal className="h-4 w-4 text-slate-400" />
@@ -229,7 +229,7 @@ export function DesmosModal({
               setIsExpanded((v) => !v);
               setTimeout(() => graphingInstRef.current?.resize(), 50);
             }}
-            className="rounded px-2 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="rounded px-2 py-1 text-[11px] font-medium text-slate-300 hover:bg-blue-900 hover:text-white"
             title={isExpanded ? "Compact Width" : "Expand"}
           >
             {isExpanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
@@ -237,7 +237,7 @@ export function DesmosModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="rounded p-1 text-slate-300 hover:bg-blue-900 hover:text-white"
             title="Close calculator"
           >
             <X className="h-4 w-4" />

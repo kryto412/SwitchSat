@@ -219,7 +219,7 @@ export default function AdminImportPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-slate-900">
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
               Bulk Question Importer
             </h1>
             <p className="mt-1 text-sm text-slate-600">
@@ -326,7 +326,7 @@ export default function AdminImportPage() {
               type="button"
               onClick={handleValidate}
               disabled={validating || committing}
-              className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-blue-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
             >
               {validating ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -356,13 +356,13 @@ export default function AdminImportPage() {
 
         {validation && (
           <div className="liquid-glass rounded-[28px] p-6 space-y-5">
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-blue-950">
               Dry-Run Validation Summary
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               <div className="rounded-2xl bg-white/80 p-3">
                 <p className="text-[11px] font-bold uppercase text-slate-500">Total Rows</p>
-                <p className="mt-1 text-2xl font-bold text-slate-900">{validation.totalRows}</p>
+                <p className="mt-1 text-2xl font-bold text-blue-950">{validation.totalRows}</p>
               </div>
               <div className="rounded-2xl bg-emerald-50/90 p-3">
                 <p className="text-[11px] font-bold uppercase text-emerald-700">Valid New</p>
@@ -407,7 +407,7 @@ export default function AdminImportPage() {
                   {validation.previewSample.map((q) => (
                     <div key={q.rowNumber} className="rounded-2xl border border-slate-200/80 bg-white/85 p-4 text-sm">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
-                        <span className="rounded-full bg-slate-900 px-2.5 py-0.5 text-white">
+                        <span className="rounded-full bg-blue-950 px-2.5 py-0.5 text-white">
                           Row {q.rowNumber}
                         </span>
                         <span>{q.section}</span>
@@ -420,7 +420,7 @@ export default function AdminImportPage() {
                         <span>•</span>
                         <span>Ans: {q.correctAnswer}</span>
                       </div>
-                      <div className="mt-2 text-slate-900">
+                      <div className="mt-2 text-blue-950">
                         <MathMarkdown content={q.promptText} />
                       </div>
                     </div>
@@ -432,7 +432,7 @@ export default function AdminImportPage() {
         )}
 
         <div className="liquid-glass rounded-[28px] p-6">
-          <h2 className="text-lg font-bold text-slate-900">Import History</h2>
+          <h2 className="text-lg font-bold text-blue-950">Import History</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
@@ -456,7 +456,7 @@ export default function AdminImportPage() {
                 ) : (
                   jobs.map((job) => (
                     <tr key={job.id}>
-                      <td className="py-3 pr-4 font-medium text-slate-900">{job.filename}</td>
+                      <td className="py-3 pr-4 font-medium text-blue-950">{job.filename}</td>
                       <td className="py-3 pr-4">{job.sourceFormat}</td>
                       <td className="py-3 pr-4 font-semibold text-emerald-700">{job.insertedCount}</td>
                       <td className="py-3 pr-4">{job.skippedDuplicates}</td>

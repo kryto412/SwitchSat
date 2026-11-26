@@ -30,7 +30,7 @@ export function AppNavbar() {
           <Link href="/dashboard" className="flex items-center gap-3">
             <SwitchPrepLogo size="md" />
             <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900">
+              <span className="text-base font-bold tracking-tight text-blue-950">
                 SwitchPrep
               </span>
               <span className="rounded-full bg-blue-600/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700">
@@ -51,8 +51,8 @@ export function AppNavbar() {
                   className={cn(
                     "spring-pill flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold",
                     isActive
-                      ? "bg-slate-900 text-white shadow-sm"
-                      : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
+                      ? "bg-blue-950 text-white shadow-sm"
+                      : "text-slate-600 hover:bg-white/70 hover:text-blue-950"
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -67,7 +67,7 @@ export function AppNavbar() {
           {session?.user ? (
             <>
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-semibold text-slate-900">
+                <p className="text-sm font-semibold text-blue-950">
                   {session.user.name}
                 </p>
                 <p className="text-xs text-slate-500">{session.user.role}</p>
@@ -104,7 +104,7 @@ export function AppNavbar() {
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold",
                   isActive
-                    ? "bg-slate-900 text-white"
+                    ? "bg-blue-950 text-white"
                     : "text-slate-600 hover:bg-white/60"
                 )}
               >
