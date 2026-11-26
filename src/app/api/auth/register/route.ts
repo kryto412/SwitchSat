@@ -18,7 +18,10 @@ import {
 const registerSchema = z.object({
   name: z.string().min(2).max(80),
   email: z.string().email(),
-  password: z.string().min(6).max(100),
+  password: z
+    .string()
+    .min(10, "Password must be at least 10 characters.")
+    .max(100),
   targetScore: z.number().int().min(400).max(1600).optional(),
 });
 

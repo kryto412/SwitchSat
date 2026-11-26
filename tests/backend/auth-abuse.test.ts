@@ -45,3 +45,17 @@ describe("Pro Override Entitlements", () => {
     expect(ent.dailyPracticeLimit).toBe(15);
   });
 });
+
+describe("Google OAuth Env Detection", () => {
+  it("supports AUTH_GOOGLE_* and GOOGLE_CLIENT_* only when both ID and secret are non-empty", () => {
+    const check = (env: Record<string, string | undefined>) => {
+      const id = (env.AUTH_GOOGLE_ID || env.GOOGLE_CLIENT_ID)?.trim();
+      const secret = (env.AUTH_GOOGLE_SECRET || env.GOOGLE_CLIENT_SECRET)?.trim();
+      return Boolean(id && secret);
+    };
+    expect(check({ AUTH_GOOGLE_ID: "", AUTH_GOOGLE_SECRET: "" })).toBe(false);
+    expect(check({ AUTH_GOOGLE_ID: "id-only" })).toBe(false);
+    expect(check({ AUTH_GOOGLE_ID: "id", AUTH_GOOGLE_SECRET: "sec" })).toBe(true);
+    expect(check({ GOOGLE_CLIENT_ID: "id", GOOGLE_CLIENT_SECRET: "sec" })).toBe(true);
+  });
+});

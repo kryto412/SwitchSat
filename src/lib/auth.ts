@@ -14,8 +14,15 @@ const credentialsSchema = z.object({
   password: z.string().min(1),
 });
 
+const googleClientId = (
+  process.env.AUTH_GOOGLE_ID || process.env.GOOGLE_CLIENT_ID
+)?.trim();
+const googleClientSecret = (
+  process.env.AUTH_GOOGLE_SECRET || process.env.GOOGLE_CLIENT_SECRET
+)?.trim();
+
 export const isGoogleAuthConfigured = Boolean(
-  process.env.AUTH_GOOGLE_ID?.trim() && process.env.AUTH_GOOGLE_SECRET?.trim()
+  googleClientId && googleClientSecret
 );
 
 const providers: NextAuthConfig["providers"] = [
@@ -71,8 +78,8 @@ const providers: NextAuthConfig["providers"] = [
 if (isGoogleAuthConfigured) {
   providers.push(
     Google({
-      clientId: process.env.AUTH_GOOGLE_ID!,
-      clientSecret: process.env.AUTH_GOOGLE_SECRET!,
+      clientId: googleClientId!,
+      clientSecret: googleClientSecret!,
       allowDangerousEmailAccountLinking: true,
     })
   );
