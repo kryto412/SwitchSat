@@ -199,6 +199,10 @@ function VerifyEmailOtpContent() {
           setCooldown(data.details.retryAfterSeconds);
         }
         setError(data.error ?? "Unable to resend code right now.");
+      } else if (data.emailDelivered === false) {
+        setError(
+          "Email delivery is currently unavailable on this server. Please use Continue as Guest on the home page or contact support."
+        );
       } else {
         setCooldown(60);
         setDigits(["", "", "", "", "", ""]);

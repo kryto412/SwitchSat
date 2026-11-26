@@ -22,6 +22,115 @@ function getEmailFrom(): string {
   return process.env.EMAIL_FROM || "SwitchPrep SAT <no-reply@switchprep.local>";
 }
 
+export function isEmailDeliveryConfigured(): boolean {
+  const gmailUser = process.env.GMAIL_USER?.trim();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  return Boolean((gmailUser && gmailPass) || resendKey);
+}
+
+function createGmailTransporter(
+  gmailUser: string,
+  gmailPass: string,
+  port: 465 | 587
+) {
+  return nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    auth: { user: gmailUser, pass: gmailPass },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+}
+
+async function sendViaGmailSmtp(params: {
+  gmailUser: string;
+  gmailPass: string;
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+}) {
+  const mailOptions = {
+    from: `"SwitchPrep SAT" <${params.gmailUser}>`,
+    to: params.to,
+    subject: params.subject,
+    text: params.text,
+    html: params.html,
+  };
+
+  try {
+    const transporter465 = createGmailTransporter(
+      params.gmailUser,
+      params.gmailPass,
+      465
+    );
+    const info = await transporter465.sendMail(mailOptions);
+    console.log(
+      `[EMAIL][GMAIL_SMTP:465] Sent to=${params.to} messageId=${info.messageId} accepted=${JSON.stringify(info.accepted)}`
+    );
+    return;
+  } catch (err) {
+    const smtpErr = err as {
+      code?: string;
+      responseCode?: number;
+      response?: string;
+      message?: string;
+    };
+
+    const isTimeoutOrConn =
+      smtpErr.code === "ETIMEDOUT" ||
+      smtpErr.code === "ECONNECTION" ||
+      smtpErr.code === "ESOCKET";
+
+    if (isTimeoutOrConn) {
+      console.warn(
+        `[EMAIL][GMAIL_SMTP:465] Connection error (${smtpErr.code}), retrying on port 587 STARTTLS...`
+      );
+      try {
+        const transporter587 = createGmailTransporter(
+          params.gmailUser,
+          params.gmailPass,
+          587
+        );
+        const info = await transporter587.sendMail(mailOptions);
+        console.log(
+          `[EMAIL][GMAIL_SMTP:587] Sent to=${params.to} messageId=${info.messageId} accepted=${JSON.stringify(info.accepted)}`
+        );
+        return;
+      } catch (err587) {
+        const e2 = err587 as {
+          code?: string;
+          responseCode?: number;
+          response?: string;
+          message?: string;
+        };
+        console.error("[EMAIL][GMAIL_SMTP:587] Failed:", {
+          code: e2.code,
+          responseCode: e2.responseCode,
+          response: e2.response,
+          message: e2.message,
+        });
+        throw new Error(
+          `Gmail SMTP delivery failed (${e2.code ?? e2.responseCode ?? "SMTP_ERROR"}): ${e2.message ?? "Unknown error"}`
+        );
+      }
+    }
+
+    console.error("[EMAIL][GMAIL_SMTP:465] Failed:", {
+      code: smtpErr.code,
+      responseCode: smtpErr.responseCode,
+      response: smtpErr.response,
+      message: smtpErr.message,
+    });
+    throw new Error(
+      `Gmail SMTP delivery failed (${smtpErr.code ?? smtpErr.responseCode ?? "SMTP_ERROR"}): ${smtpErr.message ?? "Unknown error"}`
+    );
+  }
+}
+
 async function sendTransactionalEmail(params: {
   to: string;
   subject: string;
@@ -31,20 +140,14 @@ async function sendTransactionalEmail(params: {
   devUrl?: string;
 }): Promise<{ delivered: boolean; devUrl?: string }> {
   const gmailUser = process.env.GMAIL_USER?.trim();
-  const gmailPass = process.env.GMAIL_APP_PASSWORD?.trim();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
   const resendKey = process.env.RESEND_API_KEY?.trim();
 
   // Priority 1: Gmail SMTP via Nodemailer
   if (gmailUser && gmailPass) {
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: gmailUser,
-        pass: gmailPass,
-      },
-    });
-    await transporter.sendMail({
-      from: `"SwitchPrep SAT" <${gmailUser}>`,
+    await sendViaGmailSmtp({
+      gmailUser,
+      gmailPass,
       to: params.to,
       subject: params.subject,
       text: params.text,

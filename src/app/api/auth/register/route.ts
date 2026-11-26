@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
@@ -78,12 +80,13 @@ export const POST = withApiHandler("/api/auth/register", async (req) => {
     },
   });
 
-  await issueVerificationCode(user.email, user.name);
+  const emailResult = await issueVerificationCode(user.email, user.name);
 
   return apiSuccess(
     {
       success: true,
       requiresVerification: true,
+      emailDelivered: emailResult.delivered,
       email: user.email,
       user,
     },

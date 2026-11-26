@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -71,10 +73,12 @@ export const POST = withApiHandler(
       select: { id: true, name: true, email: true, emailVerified: true, isBanned: true },
     });
 
+    let delivered = true;
     if (user && !user.emailVerified && !user.isBanned) {
-      await issueVerificationCode(user.email, user.name);
+      const res = await issueVerificationCode(user.email, user.name);
+      delivered = res.delivered;
     }
 
-    return apiSuccess({ success: true, sent: true });
+    return apiSuccess({ success: true, sent: delivered, emailDelivered: delivered });
   }
 );
