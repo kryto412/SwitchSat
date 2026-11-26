@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   CheckCircle2,
+  Copy,
   Eye,
   EyeOff,
   FileJson,
@@ -274,6 +275,20 @@ export default function AdminPage() {
   async function handleDeleteQuestion(id: string) {
     await fetch(`/api/admin/questions?id=${id}`, { method: "DELETE" });
     await loadAll();
+  }
+
+  function handleDuplicateQuestion(q: AdminQuestion) {
+    setQSection(q.section === "RW" ? "RW" : "MATH");
+    setQDomain(q.domain);
+    setQSkill(q.skill);
+    setQDifficulty(
+      q.difficulty === "EASY" || q.difficulty === "HARD" ? q.difficulty : "MEDIUM"
+    );
+    setQType(q.questionType === "SPR" ? "SPR" : "MCQ");
+    setQPrompt(`${q.promptText} (Copy)`);
+    setQCorrect(q.correctAnswer);
+    setEditorMsg("Duplicated into editor. Review options/explanation and save.");
+    setTab("editor");
   }
 
   async function handleBulkStatusChange(
@@ -931,6 +946,14 @@ export default function AdminPage() {
                             Publish
                           </button>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => handleDuplicateQuestion(q)}
+                          className="rounded p-1 text-slate-400 hover:bg-blue-50 hover:text-blue-700"
+                          title="Duplicate question into editor"
+                        >
+                          <Copy className="h-4 w-4" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteQuestion(q.id)}
