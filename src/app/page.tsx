@@ -10,6 +10,7 @@ import {
   Clock,
 } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
+import { LandingCtas } from "@/components/LandingCtas";
 import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 
@@ -62,21 +63,7 @@ export default async function HomePage() {
             graphing &amp; scientific calculators, 5-color pastel highlighting,
             and domain-level analytics.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/login"
-              className="spring-pill inline-flex items-center gap-2 rounded-full bg-blue-700 px-7 py-3.5 text-base font-semibold text-white shadow-lg hover:bg-blue-800"
-            >
-              Launch Demo Student Account
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/register"
-              className="spring-pill liquid-glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-slate-800"
-            >
-              Create Free Account
-            </Link>
-          </div>
+          <LandingCtas />
         </div>
 
         {/* 12-Column Asymmetric Bento Grid */}
