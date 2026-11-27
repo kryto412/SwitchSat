@@ -12,11 +12,71 @@ export interface AnswerForScoring {
   selectedAnswer: string | null;
 }
 
-const DIFFICULTY_WEIGHTS: Record<string, number> = {
+export const DIFFICULTY_WEIGHTS: Record<string, number> = {
   EASY: 1.0,
   MEDIUM: 1.25,
   HARD: 1.5,
 };
+
+export type Module2RoutingMode = "ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY";
+
+export interface Module1EvaluationResult {
+  rawCorrect: number;
+  totalQuestions: number;
+  weightedPct: number;
+  routedTier: "EASY" | "HARD";
+}
+
+/**
+ * Calculates difficulty-weighted accuracy and determines Module 2 routing tier.
+ * Weights: EASY = 1.0, MEDIUM = 1.25, HARD = 1.5
+ * Thresholds for ADAPTIVE:
+ *  - RW: weightedPct >= 0.63 (~17-18+/27) -> HARD, else EASY
+ *  - MATH: weightedPct >= 0.65 (~14-15+/22) -> HARD, else EASY
+ * FIXED_HARD always routes to HARD.
+ * FIXED_EASY always routes to EASY.
+ */
+export function evaluateModule1Performance(
+  questions: GradableQuestion[],
+  answers: AnswerForScoring[],
+  section: "RW" | "MATH",
+  mode: Module2RoutingMode = "ADAPTIVE"
+): Module1EvaluationResult {
+  const answerMap = new Map(answers.map((a) => [a.questionId, a.selectedAnswer]));
+  let rawCorrect = 0;
+  let totalWeight = 0;
+  let earnedWeight = 0;
+
+  for (const q of questions) {
+    const weight = DIFFICULTY_WEIGHTS[q.difficulty] ?? 1.0;
+    totalWeight += weight;
+    const selected = answerMap.get(q.id);
+    if (gradeQuestionAnswer(q.questionType, selected, q.correctAnswer)) {
+      rawCorrect++;
+      earnedWeight += weight;
+    }
+  }
+
+  const weightedPct = totalWeight > 0 ? earnedWeight / totalWeight : 0;
+
+  let routedTier: "EASY" | "HARD";
+  if (mode === "FIXED_HARD") {
+    routedTier = "HARD";
+  } else if (mode === "FIXED_EASY") {
+    routedTier = "EASY";
+  } else {
+    // ADAPTIVE
+    const threshold = section === "RW" ? 0.63 : 0.65;
+    routedTier = weightedPct >= threshold ? "HARD" : "EASY";
+  }
+
+  return {
+    rawCorrect,
+    totalQuestions: questions.length,
+    weightedPct: Math.round(weightedPct * 1000) / 1000,
+    routedTier,
+  };
+}
 
 /**
  * Parses a numeric or fraction string (e.g. "-3/4", ".5", "0.6667", "42") into a number.

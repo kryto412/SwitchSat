@@ -54,10 +54,15 @@ interface ResultAttempt {
   attemptType: string;
   singleModuleSection: string | null;
   singleModuleTier: string | null;
+  module2Mode: string | null;
   examMode: string;
   focusLossCount: number;
   rwModule2Tier: string | null;
   mathModule2Tier: string | null;
+  rwModule1RawScore: number | null;
+  rwModule1WeightedPct: number | null;
+  mathModule1RawScore: number | null;
+  mathModule1WeightedPct: number | null;
   rwScore: number | null;
   mathScore: number | null;
   totalScore: number | null;
@@ -239,6 +244,69 @@ export default function ResultsPage() {
             </LiquidGlassCard>
           </div>
         </div>
+
+        {/* Adaptive Routing Breakdown Card */}
+        {attempt.attemptType !== "SINGLE_MODULE" && (
+          <LiquidGlassCard className="p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4">
+              <div>
+                <h3 className="text-base font-bold text-blue-950">
+                  Adaptive Routing Path
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Official College Board Digital SAT Multi-Stage Adaptive Analysis
+                </p>
+              </div>
+              {attempt.module2Mode && attempt.module2Mode !== "ADAPTIVE" && (
+                <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-800">
+                  {attempt.module2Mode === "FIXED_HARD" ? "Fixed Hard Mode" : "Fixed Easy Mode"}
+                </span>
+              )}
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-[20px] border border-slate-200/80 bg-white/70 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Reading &amp; Writing Routing
+                </p>
+                <p className="mt-2 text-sm font-semibold text-slate-800">
+                  {attempt.rwModule1RawScore !== null
+                    ? `Module 1: ${attempt.rwModule1RawScore}/27 (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
+                    : "Module 1 completed"}
+                  {" → "}
+                  <span
+                    className={cn(
+                      "font-bold",
+                      attempt.rwModule2Tier === "HARD" ? "text-indigo-700" : "text-slate-700"
+                    )}
+                  >
+                    Routed to Module 2 ({attempt.rwModule2Tier === "HARD" ? "Upper / Hard" : "Lower / Easy • Max Score Cap: 620"})
+                  </span>
+                </p>
+              </div>
+
+              <div className="rounded-[20px] border border-slate-200/80 bg-white/70 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Math Routing
+                </p>
+                <p className="mt-2 text-sm font-semibold text-slate-800">
+                  {attempt.mathModule1RawScore !== null
+                    ? `Module 1: ${attempt.mathModule1RawScore}/22 (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
+                    : "Module 1 completed"}
+                  {" → "}
+                  <span
+                    className={cn(
+                      "font-bold",
+                      attempt.mathModule2Tier === "HARD" ? "text-indigo-700" : "text-slate-700"
+                    )}
+                  >
+                    Routed to Module 2 ({attempt.mathModule2Tier === "HARD" ? "Upper / Hard" : "Lower / Easy • Max Score Cap: 620"})
+                  </span>
+                </p>
+              </div>
+            </div>
+          </LiquidGlassCard>
+        )}
 
         {/* Filters & Question Review Table */}
         <LiquidGlassCard>

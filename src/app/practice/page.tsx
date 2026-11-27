@@ -87,6 +87,8 @@ function PracticeBuilderInner() {
   // Full Mock Exam state
   const [exams, setExams] = useState<ExamListItem[]>([]);
   const [selectedExamId, setSelectedExamId] = useState<string>("");
+  const [mockModule2Mode, setMockModule2Mode] = useState<"ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY">("ADAPTIVE");
+  const [mockExamMode, setMockExamMode] = useState<"STRICT" | "FLEXIBLE">("STRICT");
 
   const [launching, setLaunching] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -259,6 +261,8 @@ function PracticeBuilderInner() {
       body: JSON.stringify({
         examId: targetId,
         forceNew: Boolean(isCompleted),
+        module2Mode: mockModule2Mode,
+        examMode: mockExamMode,
       }),
     });
     const data = await res.json();
@@ -755,7 +759,124 @@ function PracticeBuilderInner() {
 
         {/* MODE 3: FULL MOCK EXAM (12-Col Bento Grid) */}
         {launcherMode === "mock" && (
-          <div className="grid grid-cols-12 gap-6">
+          <div className="space-y-6">
+            {/* Pre-Test Configuration Bar */}
+            <LiquidGlassCard className="p-6">
+              <div className="grid grid-cols-12 gap-6">
+                <div className="col-span-12 lg:col-span-8">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 text-blue-700" />
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Module 2 Routing Mode
+                    </p>
+                  </div>
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    {(
+                      [
+                        {
+                          mode: "ADAPTIVE",
+                          title: "Adaptive (Real SAT)",
+                          desc: "Module 2 automatically becomes Hard or Easy based on your Module 1 performance.",
+                          badge: "Recommended",
+                        },
+                        {
+                          mode: "FIXED_HARD",
+                          title: "Fixed Hard Mode",
+                          desc: "Always face Hard Module 2 regardless of Module 1 score (target 1450-1600 prep).",
+                        },
+                        {
+                          mode: "FIXED_EASY",
+                          title: "Fixed Easy Mode",
+                          desc: "Always practice with Standard/Easy Module 2 to build fundamental mastery.",
+                        },
+                      ] as const
+                    ).map((opt) => {
+                      const active = mockModule2Mode === opt.mode;
+                      return (
+                        <button
+                          key={opt.mode}
+                          type="button"
+                          onClick={() => setMockModule2Mode(opt.mode)}
+                          className={cn(
+                            "spring-card relative rounded-[20px] border p-4 text-left transition-all",
+                            active
+                              ? "border-blue-950 bg-blue-950 text-white shadow-md"
+                              : "border-white/70 bg-white/75 text-slate-800 hover:bg-white"
+                          )}
+                        >
+                          {"badge" in opt && opt.badge && (
+                            <span
+                              className={cn(
+                                "absolute right-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-bold",
+                                active
+                                  ? "bg-blue-600/40 text-blue-200"
+                                  : "bg-blue-50 text-blue-700"
+                              )}
+                            >
+                              {opt.badge}
+                            </span>
+                          )}
+                          <p className="text-xs font-bold pr-16">{opt.title}</p>
+                          <p
+                            className={cn(
+                              "mt-2 text-[11px] leading-relaxed",
+                              active ? "text-slate-300" : "text-slate-500"
+                            )}
+                          >
+                            {opt.desc}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="col-span-12 lg:col-span-4">
+                  <div className="flex items-center gap-2">
+                    <Shield className="h-4 w-4 text-blue-700" />
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Exam Atmosphere
+                    </p>
+                  </div>
+                  <div className="mt-3 space-y-2.5">
+                    {(
+                      [
+                        {
+                          mode: "STRICT",
+                          label: "Strict Bluebook Mode",
+                          desc: "Fullscreen & tab-switch tracking",
+                        },
+                        {
+                          mode: "FLEXIBLE",
+                          label: "Flexible Mode",
+                          desc: "Windowed mock practice",
+                        },
+                      ] as const
+                    ).map((m) => (
+                      <button
+                        key={m.mode}
+                        type="button"
+                        onClick={() => setMockExamMode(m.mode)}
+                        className={cn(
+                          "flex w-full items-center gap-3 rounded-[20px] border p-3 text-left transition-all",
+                          mockExamMode === m.mode
+                            ? "border-blue-700 bg-blue-50/90 text-blue-900"
+                            : "border-white/70 bg-white/70 text-slate-700 hover:bg-white"
+                        )}
+                      >
+                        <Shield className="h-4 w-4 shrink-0 text-blue-700" />
+                        <div>
+                          <p className="text-xs font-bold">{m.label}</p>
+                          <p className="text-[11px] text-slate-500">{m.desc}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </LiquidGlassCard>
+
+            <div className="grid grid-cols-12 gap-6">
             {exams.map((ex, idx) => {
               const latest = ex.attempts[0];
               const isInProgress =
@@ -832,6 +953,7 @@ function PracticeBuilderInner() {
                 </LiquidGlassCard>
               </div>
             )}
+            </div>
           </div>
         )}
       </main>

@@ -158,6 +158,13 @@ model TestAttempt {
   currentStage          String       @default("RW_M1")       // "RW_M1" | "RW_M2" | "BREAK" | "MATH_M1" | "MATH_M2" | "DONE"
   rwModule2Tier         String?      // "EASY" | "HARD"
   mathModule2Tier       String?      // "EASY" | "HARD"
+  module2Mode           String       @default("ADAPTIVE") // "ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY"
+  rwModule1RawScore     Int?
+  rwModule1WeightedPct  Float?
+  mathModule1RawScore   Int?
+  mathModule1WeightedPct Float?
+  rwModule2QuestionIdsJson String?
+  mathModule2QuestionIdsJson String?
   examMode              String       @default("STRICT") // "STRICT" | "FLEXIBLE"
   focusLossCount        Int          @default(0)
   stageStartedAt        DateTime     @default(now())

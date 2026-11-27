@@ -10,13 +10,108 @@ import {
   calculateSectionScaledScore,
   calculateTotalScore,
   determineModule2Tier,
+  evaluateModule1Performance,
   gradeQuestionAnswer,
+  type Module2RoutingMode,
 } from "@/lib/scoring";
 import {
   ACTIVE_QUESTION_SELECT,
   serializeActiveQuestion,
 } from "@/lib/serializers";
 import { safeJsonParse } from "@/lib/utils";
+
+/**
+ * Dynamically assembles Module 2 question IDs following real DSAT difficulty ratios
+ * and domain balance, strictly excluding any question IDs used in Module 1.
+ * Ratio for HARD: ~10% EASY, ~35% MEDIUM, ~55% HARD
+ * Ratio for EASY: ~55% EASY, ~35% MEDIUM, ~10% HARD
+ */
+export async function assembleDynamicModule2QuestionIds(
+  tx: any,
+  section: "RW" | "MATH",
+  tier: "EASY" | "HARD",
+  excludeQuestionIds: string[],
+  examId?: string | null
+): Promise<string[]> {
+  const targetCount = section === "RW" ? 27 : 22;
+
+  // Real DSAT targets
+  const targetEasy = tier === "HARD"
+    ? Math.max(1, Math.round(targetCount * 0.10))
+    : Math.max(1, Math.round(targetCount * 0.55));
+  const targetMed = Math.max(1, Math.round(targetCount * 0.35));
+  const targetHard = targetCount - targetEasy - targetMed;
+
+  const [easyPool, medPool, hardPool] = await Promise.all([
+    tx.question.findMany({
+      where: {
+        section,
+        difficulty: "EASY",
+        status: "PUBLISHED",
+        id: { notIn: excludeQuestionIds },
+      },
+      select: { id: true, domain: true },
+    }),
+    tx.question.findMany({
+      where: {
+        section,
+        difficulty: "MEDIUM",
+        status: "PUBLISHED",
+        id: { notIn: excludeQuestionIds },
+      },
+      select: { id: true, domain: true },
+    }),
+    tx.question.findMany({
+      where: {
+        section,
+        difficulty: "HARD",
+        status: "PUBLISHED",
+        id: { notIn: excludeQuestionIds },
+      },
+      select: { id: true, domain: true },
+    }),
+  ]);
+
+  const shuffle = <T>(arr: T[]): T[] => {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  const selectedIds = new Set<string>();
+
+  const pickFromPool = (pool: Array<{ id: string }>, count: number) => {
+    const shuffled = shuffle(pool);
+    for (const q of shuffled) {
+      if (selectedIds.size >= targetCount) break;
+      if (!selectedIds.has(q.id)) {
+        selectedIds.add(q.id);
+        if (selectedIds.size >= count) break;
+      }
+    }
+  };
+
+  // Primary picks by difficulty ratio
+  pickFromPool(easyPool, targetEasy);
+  pickFromPool(medPool, selectedIds.size + targetMed);
+  pickFromPool(hardPool, selectedIds.size + targetHard);
+
+  // Fallback if difficulty buckets ran short
+  if (selectedIds.size < targetCount) {
+    const allRemaining = [...easyPool, ...medPool, ...hardPool].filter(
+      (q) => !selectedIds.has(q.id)
+    );
+    for (const q of shuffle(allRemaining)) {
+      if (selectedIds.size >= targetCount) break;
+      selectedIds.add(q.id);
+    }
+  }
+
+  return shuffle(Array.from(selectedIds));
+}
 
 const EXPIRATION_GRACE_MS = 15_000;
 
@@ -51,7 +146,11 @@ export async function createOrResumeAttempt(
   userId: string,
   userRole: string | null,
   examId: string,
-  forceNew = false
+  forceNew = false,
+  options?: {
+    module2Mode?: Module2RoutingMode;
+    examMode?: "STRICT" | "FLEXIBLE";
+  }
 ) {
   const exam = await prisma.exam.findUnique({
     where: { id: examId },
@@ -84,6 +183,8 @@ export async function createOrResumeAttempt(
       examId,
       status: "IN_PROGRESS",
       currentStage: "RW_M1",
+      module2Mode: options?.module2Mode ?? "ADAPTIVE",
+      examMode: options?.examMode ?? "STRICT",
       stageStartedAt: new Date(),
       stageTimeRemainingSec: rwM1?.timeLimitSeconds ?? RW_TIME_LIMIT_SECONDS,
     },
@@ -363,14 +464,43 @@ export async function submitAttemptStage(
       const rwM1 = findModule("RW", 1, "BASE");
       const questions = rwM1?.questions ?? [];
       const correctCount = await gradeQuestionsInTx(questions);
-      const tier = determineModule2Tier(correctCount, questions.length);
+
+      const refreshedAnswers = await tx.userAnswer.findMany({
+        where: { attemptId: attempt.id },
+      });
+
+      const evalResult = evaluateModule1Performance(
+        questions,
+        refreshedAnswers,
+        "RW",
+        (attempt.module2Mode as Module2RoutingMode) ?? "ADAPTIVE"
+      );
+      const tier = evalResult.routedTier;
       const nextMod = findModule("RW", 2, tier);
+
+      // If pre-built Module 2 is short or empty, dynamically assemble Module 2
+      let dynamicQuestionIds: string[] | null = null;
+      if (!nextMod || nextMod.questions.length < 15) {
+        const usedIds = questions.map((q) => q.id);
+        dynamicQuestionIds = await assembleDynamicModule2QuestionIds(
+          tx,
+          "RW",
+          tier,
+          usedIds,
+          attempt.examId
+        );
+      }
 
       const lock = await tx.testAttempt.updateMany({
         where: { id: attempt.id, currentStage: "RW_M1" },
         data: {
           currentStage: "RW_M2",
           rwModule2Tier: tier,
+          rwModule1RawScore: evalResult.rawCorrect,
+          rwModule1WeightedPct: evalResult.weightedPct,
+          rwModule2QuestionIdsJson: dynamicQuestionIds
+            ? JSON.stringify(dynamicQuestionIds)
+            : null,
           stageStartedAt: new Date(),
           stageTimeRemainingSec:
             nextMod?.timeLimitSeconds ?? RW_TIME_LIMIT_SECONDS,
@@ -383,8 +513,18 @@ export async function submitAttemptStage(
 
     if (attempt.currentStage === "RW_M2") {
       const tier = attempt.rwModule2Tier === "HARD" ? "HARD" : "EASY";
-      const rwM2 = findModule("RW", 2, tier);
-      await gradeQuestionsInTx(rwM2?.questions ?? []);
+      let m2Questions: Array<{ id: string; questionType: string; correctAnswer: string }> = [];
+      if (attempt.rwModule2QuestionIdsJson) {
+        const ids = safeJsonParse<string[]>(attempt.rwModule2QuestionIdsJson, []);
+        m2Questions = await tx.question.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, questionType: true, correctAnswer: true },
+        });
+      } else {
+        const rwM2 = findModule("RW", 2, tier);
+        m2Questions = rwM2?.questions ?? [];
+      }
+      await gradeQuestionsInTx(m2Questions);
 
       const lock = await tx.testAttempt.updateMany({
         where: { id: attempt.id, currentStage: "RW_M2" },
@@ -421,14 +561,42 @@ export async function submitAttemptStage(
       const mathM1 = findModule("MATH", 1, "BASE");
       const questions = mathM1?.questions ?? [];
       const correctCount = await gradeQuestionsInTx(questions);
-      const tier = determineModule2Tier(correctCount, questions.length);
+
+      const refreshedAnswers = await tx.userAnswer.findMany({
+        where: { attemptId: attempt.id },
+      });
+
+      const evalResult = evaluateModule1Performance(
+        questions,
+        refreshedAnswers,
+        "MATH",
+        (attempt.module2Mode as Module2RoutingMode) ?? "ADAPTIVE"
+      );
+      const tier = evalResult.routedTier;
       const nextMod = findModule("MATH", 2, tier);
+
+      let dynamicQuestionIds: string[] | null = null;
+      if (!nextMod || nextMod.questions.length < 15) {
+        const usedIds = questions.map((q) => q.id);
+        dynamicQuestionIds = await assembleDynamicModule2QuestionIds(
+          tx,
+          "MATH",
+          tier,
+          usedIds,
+          attempt.examId
+        );
+      }
 
       const lock = await tx.testAttempt.updateMany({
         where: { id: attempt.id, currentStage: "MATH_M1" },
         data: {
           currentStage: "MATH_M2",
           mathModule2Tier: tier,
+          mathModule1RawScore: evalResult.rawCorrect,
+          mathModule1WeightedPct: evalResult.weightedPct,
+          mathModule2QuestionIdsJson: dynamicQuestionIds
+            ? JSON.stringify(dynamicQuestionIds)
+            : null,
           stageStartedAt: new Date(),
           stageTimeRemainingSec:
             nextMod?.timeLimitSeconds ?? MATH_TIME_LIMIT_SECONDS,
@@ -441,19 +609,36 @@ export async function submitAttemptStage(
 
     if (attempt.currentStage === "MATH_M2") {
       const mathTier = attempt.mathModule2Tier === "HARD" ? "HARD" : "EASY";
-      const mathM2 = findModule("MATH", 2, mathTier);
-      await gradeQuestionsInTx(mathM2?.questions ?? []);
+      let mathM2Questions: Array<{ id: string; questionType: string; correctAnswer: string; difficulty: string }> = [];
+      if (attempt.mathModule2QuestionIdsJson) {
+        const ids = safeJsonParse<string[]>(attempt.mathModule2QuestionIdsJson, []);
+        mathM2Questions = await tx.question.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, questionType: true, correctAnswer: true, difficulty: true },
+        });
+      } else {
+        const mathM2 = findModule("MATH", 2, mathTier);
+        mathM2Questions = mathM2?.questions ?? [];
+      }
+      await gradeQuestionsInTx(mathM2Questions);
 
       const rwTier = attempt.rwModule2Tier === "HARD" ? "HARD" : "EASY";
       const rwM1 = findModule("RW", 1, "BASE");
-      const rwM2 = findModule("RW", 2, rwTier);
+      let rwM2Questions: Array<{ id: string; questionType: string; correctAnswer: string; difficulty: string }> = [];
+      if (attempt.rwModule2QuestionIdsJson) {
+        const ids = safeJsonParse<string[]>(attempt.rwModule2QuestionIdsJson, []);
+        rwM2Questions = await tx.question.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, questionType: true, correctAnswer: true, difficulty: true },
+        });
+      } else {
+        const rwM2 = findModule("RW", 2, rwTier);
+        rwM2Questions = rwM2?.questions ?? [];
+      }
       const mathM1 = findModule("MATH", 1, "BASE");
 
-      const allRwQuestions = [...(rwM1?.questions ?? []), ...(rwM2?.questions ?? [])];
-      const allMathQuestions = [
-        ...(mathM1?.questions ?? []),
-        ...(mathM2?.questions ?? []),
-      ];
+      const allRwQuestions = [...(rwM1?.questions ?? []), ...rwM2Questions];
+      const allMathQuestions = [...(mathM1?.questions ?? []), ...mathM2Questions];
 
       const refreshedAnswers = await tx.userAnswer.findMany({
         where: { attemptId: attempt.id },
@@ -520,6 +705,11 @@ export async function getAttemptState(
   let activeModule = null;
   let questions: ReturnType<typeof serializeActiveQuestion>[] = [];
 
+  const isRwM2WithDynamic =
+    attempt.currentStage === "RW_M2" && Boolean(attempt.rwModule2QuestionIdsJson);
+  const isMathM2WithDynamic =
+    attempt.currentStage === "MATH_M2" && Boolean(attempt.mathModule2QuestionIdsJson);
+
   if (attempt.attemptType === "SINGLE_MODULE" && attempt.customQuestionIdsJson) {
     const customIds = safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
     const rawQs = await prisma.question.findMany({
@@ -535,6 +725,34 @@ export async function getAttemptState(
           : null;
       })
       .filter((q): q is NonNullable<typeof q> => Boolean(q));
+  } else if (isRwM2WithDynamic || isMathM2WithDynamic) {
+    const ids = safeJsonParse<string[]>(
+      (isRwM2WithDynamic
+        ? attempt.rwModule2QuestionIdsJson
+        : attempt.mathModule2QuestionIdsJson)!,
+      []
+    );
+    const rawQs = await prisma.question.findMany({
+      where: { id: { in: ids } },
+      select: ACTIVE_QUESTION_SELECT,
+    });
+    const byId = new Map(rawQs.map((q) => [q.id, q]));
+    questions = ids
+      .map((id, idx) => {
+        const q = byId.get(id);
+        return q
+          ? serializeActiveQuestion({ ...q, orderInModule: idx + 1 })
+          : null;
+      })
+      .filter((q): q is NonNullable<typeof q> => Boolean(q));
+
+    activeModule = {
+      id: `dynamic-${attempt.currentStage}`,
+      section: isRwM2WithDynamic ? "RW" : "MATH",
+      moduleNumber: 2,
+      difficultyTier: (isRwM2WithDynamic ? attempt.rwModule2Tier : attempt.mathModule2Tier) ?? "BASE",
+      timeLimitSeconds: isRwM2WithDynamic ? RW_TIME_LIMIT_SECONDS : MATH_TIME_LIMIT_SECONDS,
+    };
   } else if (filter && attempt.examId) {
     const mod = await prisma.module.findFirst({
       where: { examId: attempt.examId, ...filter },
@@ -565,8 +783,16 @@ export async function getAttemptState(
     },
   });
 
+  const isCompleted = attempt.status === "COMPLETED";
+
   const normalizedAttempt = {
     ...attempt,
+    rwModule2Tier: isCompleted ? attempt.rwModule2Tier : null,
+    mathModule2Tier: isCompleted ? attempt.mathModule2Tier : null,
+    rwModule1RawScore: isCompleted ? attempt.rwModule1RawScore : null,
+    rwModule1WeightedPct: isCompleted ? attempt.rwModule1WeightedPct : null,
+    mathModule1RawScore: isCompleted ? attempt.mathModule1RawScore : null,
+    mathModule1WeightedPct: isCompleted ? attempt.mathModule1WeightedPct : null,
     exam: attempt.exam ?? {
       id: "single-module",
       title: `Single Module Test: ${
