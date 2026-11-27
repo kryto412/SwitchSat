@@ -78,6 +78,9 @@ model Exam {
   id           String        @id @default(cuid())
   title        String
   description  String
+  category     String        @default("OFFICIAL_STYLE") // "NOVEMBER_2026" | "BLUEBOOK" | "OFFICIAL_STYLE" | "CUSTOM"
+  formCode     String?       @unique
+  sourceLabel  String?
   isPublished  Boolean       @default(false)
   isDiagnostic Boolean       @default(false)
   orderIndex   Int           @default(0)

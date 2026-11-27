@@ -31,6 +31,7 @@ coverage/
 
 # Large source PDFs (already imported)
 *.pdf
+data/exam-pdfs/
 
 .vercel
 .env*

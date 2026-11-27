@@ -13,6 +13,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "import:questions": "tsx scripts/import-questions.ts",
+    "import:exams": "tsx scripts/import-exam-pdfs.ts",
     "test:email": "tsx scripts/test-gmail.ts"
   },
   "dependencies": {
@@ -48,6 +49,8 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.21",
+    "canvas": "^3.2.3",
+    "pdf-parse": "^2.4.5",
     "postcss": "^8.5.3",
     "prisma": "^6.5.0",
     "tailwindcss": "^3.4.17",

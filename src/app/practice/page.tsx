@@ -40,6 +40,9 @@ interface ExamListItem {
   id: string;
   title: string;
   description: string;
+  category?: string;
+  formCode?: string | null;
+  sourceLabel?: string | null;
   isDiagnostic: boolean;
   attempts: Array<{
     id: string;
@@ -88,6 +91,7 @@ function PracticeBuilderInner() {
   // Full Mock Exam state
   const [exams, setExams] = useState<ExamListItem[]>([]);
   const [selectedExamId, setSelectedExamId] = useState<string>("");
+  const [examCategoryFilter, setExamCategoryFilter] = useState<string>("ALL");
   const [mockModule2Mode, setMockModule2Mode] = useState<"ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY">("ADAPTIVE");
   const [mockExamMode, setMockExamMode] = useState<"STRICT" | "FLEXIBLE">("STRICT");
 
@@ -1009,8 +1013,41 @@ function PracticeBuilderInner() {
               </div>
             </LiquidGlassCard>
 
+            {/* Catalog Filter Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { id: "ALL", label: "All Mock Exams" },
+                  { id: "NOVEMBER_2026", label: "November 2026 SAT (Forms A–D)" },
+                  { id: "BLUEBOOK", label: "Bluebook Official (4–11)" },
+                ].map((tab) => {
+                  const active = examCategoryFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setExamCategoryFilter(tab.id)}
+                      className={cn(
+                        "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                        active
+                          ? "bg-blue-900 text-white shadow-sm"
+                          : "bg-white/80 text-slate-700 hover:bg-white"
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="text-xs font-medium text-slate-500">
+                {exams.filter((ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter).length} Exams Available
+              </span>
+            </div>
+
             <div className="grid grid-cols-12 gap-6">
-            {exams.map((ex, idx) => {
+            {exams
+              .filter((ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter)
+              .map((ex, idx) => {
               const latest = ex.attempts[0];
               const isInProgress =
                 latest && (latest.status === "IN_PROGRESS" || latest.status === "BREAK");
@@ -1024,13 +1061,27 @@ function PracticeBuilderInner() {
                     className="flex h-full flex-col justify-between"
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-bold text-blue-950">
-                          {ex.title}
-                        </h3>
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            {ex.sourceLabel && (
+                              <span className="rounded-full bg-slate-900/5 px-2.5 py-0.5 text-[10px] font-bold text-slate-700">
+                                {ex.sourceLabel}
+                              </span>
+                            )}
+                            {ex.category === "NOVEMBER_2026" && (
+                              <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-blue-800">
+                                Real 2026 Form
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="mt-1 text-lg font-bold text-blue-950">
+                            {ex.title}
+                          </h3>
+                        </div>
                         {ex.isDiagnostic && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-blue-600/10 px-3 py-1 text-[11px] font-bold text-blue-700">
-                            <Sparkles className="h-3 w-3" /> Adaptive
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/10 px-3 py-1 text-[11px] font-bold text-emerald-700 shrink-0">
+                            <Sparkles className="h-3 w-3" /> Free Diagnostic
                           </span>
                         )}
                       </div>
@@ -1050,7 +1101,7 @@ function PracticeBuilderInner() {
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-                          <Check className="h-3.5 w-3.5 text-blue-700" />4 Adaptive Modules
+                          <Check className="h-3.5 w-3.5 text-blue-700" />98 Questions • 2h 14m
                         </span>
                       )}
 
@@ -1076,13 +1127,17 @@ function PracticeBuilderInner() {
               );
             })}
 
-            {exams.length === 0 && (
+            {exams.filter((ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter).length === 0 && (
               <div className="col-span-12">
-                <LiquidGlassCard className="p-10 text-center text-sm text-slate-500">
-                  No published mock exams found.{" "}
-                  <Link href="/dashboard" className="font-semibold text-blue-700 underline">
-                    Return to Dashboard
-                  </Link>
+                <LiquidGlassCard className="p-8 text-center">
+                  <p className="text-sm font-semibold text-slate-700">
+                    No mock exams found for this category.
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    {examCategoryFilter === "BLUEBOOK"
+                      ? "Place Bluebook Practice Test PDFs (4–11) into data/exam-pdfs/bluebook/ and run npm run import:exams to ingest them."
+                      : "Check other categories or try again later."}
+                  </p>
                 </LiquidGlassCard>
               </div>
             )}
