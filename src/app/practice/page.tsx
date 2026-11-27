@@ -80,7 +80,8 @@ function PracticeBuilderInner() {
   const [counts, setCounts] = useState<CountsResponse | null>(null);
   const [loadingCounts, setLoadingCounts] = useState(false);
 
-  // Module Test state
+  // Module / Section Test state
+  const [sectionTestFormat, setSectionTestFormat] = useState<"FULL_SECTION" | "SINGLE_MODULE">("FULL_SECTION");
   const [moduleTier, setModuleTier] = useState<"BASE" | "EASY" | "HARD">("BASE");
   const [moduleExamMode, setModuleExamMode] = useState<"STRICT" | "FLEXIBLE">("STRICT");
 
@@ -232,7 +233,9 @@ function PracticeBuilderInner() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        format: sectionTestFormat,
         section,
+        difficulty: moduleTier,
         tier: moduleTier,
         examMode: moduleExamMode,
       }),
@@ -240,7 +243,7 @@ function PracticeBuilderInner() {
     const data = await res.json();
     setLaunching(false);
     if (!res.ok) {
-      setErrorMsg(data.error ?? "Could not start module test.");
+      setErrorMsg(data.error ?? "Could not start test.");
       return;
     }
     router.push(`/exam/${data.attemptId}`);
@@ -626,74 +629,202 @@ function PracticeBuilderInner() {
           </div>
         )}
 
-        {/* MODE 2: SINGLE MODULE TEST (12-Col Bento Grid) */}
+        {/* MODE 2: SECTION & MODULE TEST (Logical 2-Step Selector) */}
         {launcherMode === "module" && (
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 lg:col-span-8">
               <LiquidGlassCard className="h-full space-y-6">
+                {/* Step A Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-4">
                   <div>
                     <h2 className="text-lg font-bold text-blue-950">
-                      Module Difficulty Profile
+                      Step 1: Choose Test Format
                     </h2>
                     <p className="text-xs text-slate-600">
-                      {section === "RW"
-                        ? "Reading & Writing • Up to 27 questions • 32 minutes"
-                        : "Math • Up to 22 questions • 35 minutes"}
+                      {section === "RW" ? "Reading & Writing Section" : "Math Section"}
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-600/10 px-3 py-1 text-xs font-bold text-blue-700">
                     <Layers className="h-3.5 w-3.5" />
-                    Full Bluebook Player
+                    Official Bluebook Player
                   </span>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {(
-                    [
-                      {
-                        tier: "BASE",
-                        title: "Module 1 — Baseline Mix",
-                        desc: "Balanced Easy, Medium, and Hard questions.",
-                      },
-                      {
-                        tier: "EASY",
-                        title: "Module 2 — Standard (Easy)",
-                        desc: "Mostly Easy & Medium items (lower adaptive route).",
-                      },
-                      {
-                        tier: "HARD",
-                        title: "Module 2 — Upper (Hard)",
-                        desc: "Mostly Medium & Hard items (upper adaptive route).",
-                      },
-                    ] as const
-                  ).map((opt) => {
-                    const active = moduleTier === opt.tier;
-                    return (
-                      <button
-                        key={opt.tier}
-                        type="button"
-                        onClick={() => setModuleTier(opt.tier)}
+                {/* Step A — Format Toggle Cards */}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setSectionTestFormat("FULL_SECTION")}
+                    className={cn(
+                      "spring-card relative rounded-[22px] border p-5 text-left transition-all",
+                      sectionTestFormat === "FULL_SECTION"
+                        ? "border-blue-950 bg-blue-950 text-white shadow-lg ring-2 ring-blue-700/30"
+                        : "border-white/70 bg-white/75 text-slate-800 hover:bg-white"
+                    )}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-base font-bold">
+                        Full Section (Adaptive)
+                      </span>
+                      <span
                         className={cn(
-                          "spring-card rounded-[20px] border p-4 text-left",
-                          active
-                            ? "border-blue-950 bg-blue-950 text-white shadow-md"
-                            : "border-white/70 bg-white/75 text-slate-800 hover:bg-white"
+                          "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                          sectionTestFormat === "FULL_SECTION"
+                            ? "bg-blue-600 text-white"
+                            : "bg-blue-100 text-blue-800"
                         )}
                       >
-                        <p className="text-sm font-bold">{opt.title}</p>
-                        <p
-                          className={cn(
-                            "mt-2 text-xs",
-                            active ? "text-slate-300" : "text-slate-500"
-                          )}
-                        >
-                          {opt.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
+                        Real SAT Mode
+                      </span>
+                    </div>
+
+                    <p
+                      className={cn(
+                        "mt-2 text-xs font-semibold",
+                        sectionTestFormat === "FULL_SECTION"
+                          ? "text-blue-200"
+                          : "text-blue-700"
+                      )}
+                    >
+                      {section === "RW"
+                        ? "2 Modules • 54 Questions • 64 Minutes • Real 200–800 Score"
+                        : "2 Modules • 44 Questions • 70 Minutes • Real 200–800 Score"}
+                    </p>
+
+                    <p
+                      className={cn(
+                        "mt-2.5 text-xs leading-relaxed",
+                        sectionTestFormat === "FULL_SECTION"
+                          ? "text-slate-300"
+                          : "text-slate-600"
+                      )}
+                    >
+                      Take Module 1 first—Module 2 automatically adapts to Easy or Hard based on your performance, just like the real SAT.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSectionTestFormat("SINGLE_MODULE")}
+                    className={cn(
+                      "spring-card relative rounded-[22px] border p-5 text-left transition-all",
+                      sectionTestFormat === "SINGLE_MODULE"
+                        ? "border-blue-950 bg-blue-950 text-white shadow-lg ring-2 ring-blue-700/30"
+                        : "border-white/70 bg-white/75 text-slate-800 hover:bg-white"
+                    )}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-base font-bold">
+                        Single Module (Quick Test)
+                      </span>
+                      <span
+                        className={cn(
+                          "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                          sectionTestFormat === "SINGLE_MODULE"
+                            ? "bg-indigo-600 text-white"
+                            : "bg-indigo-100 text-indigo-800"
+                        )}
+                      >
+                        Targeted
+                      </span>
+                    </div>
+
+                    <p
+                      className={cn(
+                        "mt-2 text-xs font-semibold",
+                        sectionTestFormat === "SINGLE_MODULE"
+                          ? "text-blue-200"
+                          : "text-blue-700"
+                      )}
+                    >
+                      {section === "RW"
+                        ? "1 Module • 27 Questions • 32 Minutes"
+                        : "1 Module • 22 Questions • 35 Minutes"}
+                    </p>
+
+                    <p
+                      className={cn(
+                        "mt-2.5 text-xs leading-relaxed",
+                        sectionTestFormat === "SINGLE_MODULE"
+                          ? "text-slate-300"
+                          : "text-slate-600"
+                      )}
+                    >
+                      Practice a single timed module at your chosen challenge level. Detailed accuracy, raw score, and step-by-step explanations included.
+                    </p>
+                  </button>
                 </div>
+
+                {/* Step B — Difficulty Selector (Only shown for Single Module) */}
+                {sectionTestFormat === "SINGLE_MODULE" ? (
+                  <div className="space-y-4 border-t border-slate-200/60 pt-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-blue-950">
+                        Step 2: Choose Target Difficulty
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Select question difficulty profile for this quick module test:
+                      </p>
+                    </div>
+
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      {(
+                        [
+                          {
+                            tier: "EASY",
+                            title: "Easy — Foundations",
+                            desc: "Mostly Easy & Medium questions to build speed and fundamental accuracy.",
+                          },
+                          {
+                            tier: "BASE",
+                            title: "Balanced — Standard",
+                            desc: "Realistic mix of Easy, Medium, and Hard questions matching test-day balance.",
+                          },
+                          {
+                            tier: "HARD",
+                            title: "Hard — 700+ Challenge",
+                            desc: "Mostly Medium & Hard questions designed for high-scorer mastery training.",
+                          },
+                        ] as const
+                      ).map((opt) => {
+                        const active = moduleTier === opt.tier;
+                        return (
+                          <button
+                            key={opt.tier}
+                            type="button"
+                            onClick={() => setModuleTier(opt.tier)}
+                            className={cn(
+                              "spring-card rounded-[20px] border p-4 text-left transition-all",
+                              active
+                                ? "border-blue-950 bg-blue-950 text-white shadow-md ring-2 ring-blue-700/20"
+                                : "border-white/70 bg-white/75 text-slate-800 hover:bg-white"
+                            )}
+                          >
+                            <p className="text-sm font-bold">{opt.title}</p>
+                            <p
+                              className={cn(
+                                "mt-2 text-xs leading-relaxed",
+                                active ? "text-slate-300" : "text-slate-500"
+                              )}
+                            >
+                              {opt.desc}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-[20px] border border-blue-200/60 bg-blue-50/60 p-4 text-xs text-blue-950">
+                    <p className="font-bold flex items-center gap-1.5 text-blue-900">
+                      <Sparkles className="h-4 w-4 text-blue-700" />
+                      Automatic Multi-Stage Adaptive Engine Active
+                    </p>
+                    <p className="mt-1.5 leading-relaxed text-blue-800">
+                      You will take <strong>Module 1</strong> first. Scoring <strong>≥ 63%</strong> (RW) or <strong>≥ 65%</strong> (Math) automatically transitions you into <strong>Hard Module 2</strong> to compete for the maximum 800 score!
+                    </p>
+                  </div>
+                )}
               </LiquidGlassCard>
             </div>
 
@@ -750,7 +881,9 @@ function PracticeBuilderInner() {
                   ) : (
                     <Play className="h-4 w-4 fill-white" />
                   )}
-                  Start Module Test
+                  {sectionTestFormat === "FULL_SECTION"
+                    ? "Start Full Section Exam"
+                    : "Start Single Module Test"}
                 </button>
               </LiquidGlassCard>
             </div>

@@ -150,7 +150,7 @@ model TestAttempt {
   id                    String       @id @default(cuid())
   userId                String
   examId                String?
-  attemptType           String       @default("FULL_MOCK") // "FULL_MOCK" | "SINGLE_MODULE"
+  attemptType           String       @default("FULL_MOCK") // "FULL_MOCK" | "FULL_SECTION" | "SINGLE_MODULE"
   singleModuleSection   String?      // "RW" | "MATH"
   singleModuleTier      String?      // "BASE" | "EASY" | "HARD"
   customQuestionIdsJson String?

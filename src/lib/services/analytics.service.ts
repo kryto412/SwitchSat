@@ -216,9 +216,17 @@ export async function getAttemptResults(
   }
 
   const sortedAnswers = [...attempt.answers];
-  if (attempt.attemptType === "SINGLE_MODULE" && attempt.customQuestionIdsJson) {
-    const customIds = safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
-    const indexMap = new Map(customIds.map((id, i) => [id, i]));
+  if (
+    (attempt.attemptType === "SINGLE_MODULE" || attempt.attemptType === "FULL_SECTION") &&
+    attempt.customQuestionIdsJson
+  ) {
+    const m1Ids = safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
+    const m2Ids = safeJsonParse<string[]>(
+      attempt.rwModule2QuestionIdsJson ?? attempt.mathModule2QuestionIdsJson ?? "[]",
+      []
+    );
+    const allOrderedIds = [...m1Ids, ...m2Ids];
+    const indexMap = new Map(allOrderedIds.map((id, i) => [id, i]));
     sortedAnswers.sort(
       (a, b) =>
         (indexMap.get(a.questionId) ?? 9999) - (indexMap.get(b.questionId) ?? 9999)

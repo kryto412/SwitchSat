@@ -152,10 +152,11 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
     setIsReviewPage(false);
     setFiveMinBannerDismissed(false);
 
-    // If resuming mid-exam beyond RW_M1, single-module mode, or with saved answers, skip pre-test modal
+    // If resuming mid-exam beyond RW_M1, single-module/full-section mode, or with saved answers, skip pre-test modal
     if (
       data.attempt.attemptType === "SINGLE_MODULE" ||
-      data.attempt.currentStage !== "RW_M1" ||
+      data.attempt.attemptType === "FULL_SECTION" ||
+      (data.attempt.currentStage !== "RW_M1" && data.attempt.currentStage !== "MATH_M1") ||
       (data.savedAnswers && data.savedAnswers.length > 0)
     ) {
       setLaunchConfirmed(true);

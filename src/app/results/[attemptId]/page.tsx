@@ -159,9 +159,13 @@ export default function ResultsPage() {
             </Link>
             <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-blue-950">
               {attempt.exam?.title ??
-                `Single Module Report: ${
-                  attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"
-                }`}{" "}
+                (attempt.attemptType === "FULL_SECTION"
+                  ? `Full Section Report: ${
+                      attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"
+                    }`
+                  : `Single Module Report: ${
+                      attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"
+                    }`)}{" "}
               — Score Report
             </h1>
           </div>
@@ -184,66 +188,193 @@ export default function ResultsPage() {
           </span>
         </div>
 
-        {/* Score Cards + Adaptive Path Badges (12-Col Bento) */}
-        <div className="grid grid-cols-12 gap-6">
-          <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-blue-400/40 bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-xl md:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">
-              Total Scaled Score
-            </p>
-            <p className="mt-3 text-5xl font-extrabold tracking-tight">
-              {attempt.totalScore ?? "—"}
-            </p>
-            <p className="mt-3 text-xs text-blue-100">Range: 400 – 1600</p>
-          </div>
-
-          <div className="col-span-12 md:col-span-4">
-            <LiquidGlassCard tilt floatSlot={2} className="h-full">
+        {/* Score Cards (12-Col Bento) */}
+        {attempt.attemptType === "FULL_SECTION" ? (
+          <div className="grid grid-cols-12 gap-6">
+            <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-blue-400/40 bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-xl md:col-span-6">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Reading &amp; Writing
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">
+                  {attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"} Scaled Score
                 </p>
-                <span
-                  className={cn(
-                    "rounded-full px-3 py-1 text-[11px] font-bold",
-                    attempt.rwModule2Tier === "HARD"
-                      ? "bg-indigo-600/15 text-indigo-700"
-                      : "bg-blue-950/10 text-slate-700"
-                  )}
-                >
-                  Module 2: {attempt.rwModule2Tier ?? "N/A"}
+                <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
+                  Official 200–800 Scale
                 </span>
               </div>
-              <p className="mt-3 text-4xl font-bold text-blue-950">
-                {attempt.rwScore ?? "—"}
+              <p className="mt-3 text-5xl font-extrabold tracking-tight">
+                {(attempt.singleModuleSection === "MATH" ? attempt.mathScore : attempt.rwScore) ?? "—"}
               </p>
-              <p className="mt-3 text-xs text-slate-500">Range: 200 – 800</p>
-            </LiquidGlassCard>
-          </div>
+              <p className="mt-3 text-xs text-blue-100">Range: 200 – 800 • Multi-Stage Adaptive</p>
+            </div>
 
-          <div className="col-span-12 md:col-span-4">
-            <LiquidGlassCard tilt floatSlot={3} className="h-full">
+            <div className="col-span-12 md:col-span-6">
+              <LiquidGlassCard tilt floatSlot={2} className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Adaptive Difficulty Tier
+                    </p>
+                    <span
+                      className={cn(
+                        "rounded-full px-3 py-1 text-xs font-bold",
+                        (attempt.singleModuleSection === "MATH"
+                          ? attempt.mathModule2Tier
+                          : attempt.rwModule2Tier) === "HARD"
+                          ? "bg-indigo-600/15 text-indigo-700"
+                          : "bg-blue-950/10 text-slate-700"
+                      )}
+                    >
+                      Module 2:{" "}
+                      {(attempt.singleModuleSection === "MATH"
+                        ? attempt.mathModule2Tier
+                        : attempt.rwModule2Tier) === "HARD"
+                        ? "Upper / Hard"
+                        : "Lower / Easy"}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-2xl font-bold text-blue-950">
+                    {attempt.singleModuleSection === "MATH"
+                      ? attempt.mathModule1RawScore !== null
+                        ? `Module 1 Performance: ${attempt.mathModule1RawScore}/22 (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
+                        : "Adaptive Evaluation Completed"
+                      : attempt.rwModule1RawScore !== null
+                      ? `Module 1 Performance: ${attempt.rwModule1RawScore}/27 (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
+                      : "Adaptive Evaluation Completed"}
+                  </p>
+                  <p className="mt-2 text-xs text-slate-500">
+                    Questions answered across 2 timed modules. Module 2 was automatically selected based on Module 1 score.
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-3 border-t border-slate-200/60 pt-3 text-xs text-slate-600">
+                  <span>Total Items: {attempt.answers.length}</span>
+                  <span>•</span>
+                  <span>Correct: {attempt.answers.filter((a) => a.isCorrect === true).length}</span>
+                  <span>•</span>
+                  <span>Accuracy: {attempt.answers.length > 0 ? Math.round((attempt.answers.filter((a) => a.isCorrect === true).length / attempt.answers.length) * 100) : 0}%</span>
+                </div>
+              </LiquidGlassCard>
+            </div>
+          </div>
+        ) : attempt.attemptType === "SINGLE_MODULE" ? (
+          <div className="grid grid-cols-12 gap-6">
+            <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-blue-400/40 bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-xl md:col-span-6">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Math
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">
+                  Accuracy &amp; Raw Score
                 </p>
-                <span
-                  className={cn(
-                    "rounded-full px-3 py-1 text-[11px] font-bold",
-                    attempt.mathModule2Tier === "HARD"
-                      ? "bg-indigo-600/15 text-indigo-700"
-                      : "bg-blue-950/10 text-slate-700"
-                  )}
-                >
-                  Module 2: {attempt.mathModule2Tier ?? "N/A"}
+                <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
+                  Single Module Practice
                 </span>
               </div>
-              <p className="mt-3 text-4xl font-bold text-blue-950">
-                {attempt.mathScore ?? "—"}
+              <p className="mt-3 text-5xl font-extrabold tracking-tight">
+                {attempt.answers.filter((a) => a.isCorrect === true).length} / {attempt.answers.length}
               </p>
-              <p className="mt-3 text-xs text-slate-500">Range: 200 – 800</p>
-            </LiquidGlassCard>
+              <p className="mt-3 text-xs text-blue-100">
+                {attempt.answers.length > 0
+                  ? `${Math.round((attempt.answers.filter((a) => a.isCorrect === true).length / attempt.answers.length) * 100)}% accuracy across this module`
+                  : "Completed"}
+              </p>
+            </div>
+
+            <div className="col-span-12 md:col-span-6">
+              <LiquidGlassCard tilt floatSlot={2} className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Module Details
+                    </p>
+                    <span
+                      className={cn(
+                        "rounded-full px-3 py-1 text-xs font-bold",
+                        attempt.singleModuleTier === "HARD"
+                          ? "bg-rose-500/15 text-rose-700"
+                          : attempt.singleModuleTier === "EASY"
+                          ? "bg-emerald-500/15 text-emerald-700"
+                          : "bg-blue-950/10 text-slate-700"
+                      )}
+                    >
+                      {attempt.singleModuleTier === "HARD"
+                        ? "Hard — 700+ Challenge"
+                        : attempt.singleModuleTier === "EASY"
+                        ? "Easy — Foundations"
+                        : "Balanced — Standard"}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-2xl font-bold text-blue-950">
+                    {attempt.singleModuleSection === "MATH" ? "Math Module" : "Reading & Writing Module"}
+                  </p>
+                  <p className="mt-2 text-xs text-slate-500">
+                    Targeted practice test. Review every question below with official answer explanations.
+                  </p>
+                </div>
+                <div className="mt-4 flex items-center gap-3 border-t border-slate-200/60 pt-3 text-xs text-slate-600">
+                  <span>Questions: {attempt.answers.length}</span>
+                  <span>•</span>
+                  <span>Mode: {attempt.examMode === "STRICT" ? "Strict Bluebook" : "Flexible"}</span>
+                </div>
+              </LiquidGlassCard>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="grid grid-cols-12 gap-6">
+            <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-blue-400/40 bg-gradient-to-br from-blue-700 to-indigo-800 p-6 text-white shadow-xl md:col-span-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">
+                Total Scaled Score
+              </p>
+              <p className="mt-3 text-5xl font-extrabold tracking-tight">
+                {attempt.totalScore ?? "—"}
+              </p>
+              <p className="mt-3 text-xs text-blue-100">Range: 400 – 1600</p>
+            </div>
+
+            <div className="col-span-12 md:col-span-4">
+              <LiquidGlassCard tilt floatSlot={2} className="h-full">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Reading &amp; Writing
+                  </p>
+                  <span
+                    className={cn(
+                      "rounded-full px-3 py-1 text-[11px] font-bold",
+                      attempt.rwModule2Tier === "HARD"
+                        ? "bg-indigo-600/15 text-indigo-700"
+                        : "bg-blue-950/10 text-slate-700"
+                    )}
+                  >
+                    Module 2: {attempt.rwModule2Tier ?? "N/A"}
+                  </span>
+                </div>
+                <p className="mt-3 text-4xl font-bold text-blue-950">
+                  {attempt.rwScore ?? "—"}
+                </p>
+                <p className="mt-3 text-xs text-slate-500">Range: 200 – 800</p>
+              </LiquidGlassCard>
+            </div>
+
+            <div className="col-span-12 md:col-span-4">
+              <LiquidGlassCard tilt floatSlot={3} className="h-full">
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Math
+                  </p>
+                  <span
+                    className={cn(
+                      "rounded-full px-3 py-1 text-[11px] font-bold",
+                      attempt.mathModule2Tier === "HARD"
+                        ? "bg-indigo-600/15 text-indigo-700"
+                        : "bg-blue-950/10 text-slate-700"
+                    )}
+                  >
+                    Module 2: {attempt.mathModule2Tier ?? "N/A"}
+                  </span>
+                </div>
+                <p className="mt-3 text-4xl font-bold text-blue-950">
+                  {attempt.mathScore ?? "—"}
+                </p>
+                <p className="mt-3 text-xs text-slate-500">Range: 200 – 800</p>
+              </LiquidGlassCard>
+            </div>
+          </div>
+        )}
 
         {/* Adaptive Routing Breakdown Card */}
         {attempt.attemptType !== "SINGLE_MODULE" && (
@@ -265,45 +396,55 @@ export default function ResultsPage() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-[20px] border border-slate-200/80 bg-white/70 p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Reading &amp; Writing Routing
-                </p>
-                <p className="mt-2 text-sm font-semibold text-slate-800">
-                  {attempt.rwModule1RawScore !== null
-                    ? `Module 1: ${attempt.rwModule1RawScore}/27 (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
-                    : "Module 1 completed"}
-                  {" → "}
-                  <span
-                    className={cn(
-                      "font-bold",
-                      attempt.rwModule2Tier === "HARD" ? "text-indigo-700" : "text-slate-700"
-                    )}
-                  >
-                    Routed to Module 2 ({attempt.rwModule2Tier === "HARD" ? "Upper / Hard" : "Lower / Easy • Max Score Cap: 620"})
-                  </span>
-                </p>
-              </div>
+              {(attempt.attemptType === "FULL_MOCK" || attempt.singleModuleSection === "RW") && (
+                <div className={cn(
+                  "rounded-[20px] border border-slate-200/80 bg-white/70 p-4",
+                  attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
+                )}>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Reading &amp; Writing Routing
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-slate-800">
+                    {attempt.rwModule1RawScore !== null
+                      ? `Module 1: ${attempt.rwModule1RawScore}/27 (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
+                      : "Module 1 completed"}
+                    {" → "}
+                    <span
+                      className={cn(
+                        "font-bold",
+                        attempt.rwModule2Tier === "HARD" ? "text-indigo-700" : "text-slate-700"
+                      )}
+                    >
+                      Routed to Module 2 ({attempt.rwModule2Tier === "HARD" ? "Upper / Hard" : "Lower / Easy • Max Score Cap: 620"})
+                    </span>
+                  </p>
+                </div>
+              )}
 
-              <div className="rounded-[20px] border border-slate-200/80 bg-white/70 p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Math Routing
-                </p>
-                <p className="mt-2 text-sm font-semibold text-slate-800">
-                  {attempt.mathModule1RawScore !== null
-                    ? `Module 1: ${attempt.mathModule1RawScore}/22 (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
-                    : "Module 1 completed"}
-                  {" → "}
-                  <span
-                    className={cn(
-                      "font-bold",
-                      attempt.mathModule2Tier === "HARD" ? "text-indigo-700" : "text-slate-700"
-                    )}
-                  >
-                    Routed to Module 2 ({attempt.mathModule2Tier === "HARD" ? "Upper / Hard" : "Lower / Easy • Max Score Cap: 620"})
-                  </span>
-                </p>
-              </div>
+              {(attempt.attemptType === "FULL_MOCK" || attempt.singleModuleSection === "MATH") && (
+                <div className={cn(
+                  "rounded-[20px] border border-slate-200/80 bg-white/70 p-4",
+                  attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
+                )}>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    Math Routing
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-slate-800">
+                    {attempt.mathModule1RawScore !== null
+                      ? `Module 1: ${attempt.mathModule1RawScore}/22 (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
+                      : "Module 1 completed"}
+                    {" → "}
+                    <span
+                      className={cn(
+                        "font-bold",
+                        attempt.mathModule2Tier === "HARD" ? "text-indigo-700" : "text-slate-700"
+                      )}
+                    >
+                      Routed to Module 2 ({attempt.mathModule2Tier === "HARD" ? "Upper / Hard" : "Lower / Easy • Max Score Cap: 620"})
+                    </span>
+                  </p>
+                </div>
+              )}
             </div>
           </LiquidGlassCard>
         )}

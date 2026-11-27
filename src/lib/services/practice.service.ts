@@ -190,6 +190,117 @@ const TIER_WEIGHTS: Record<
   HARD: { EASY: 0.1, MEDIUM: 0.35, HARD: 0.55 },
 };
 
+export async function startModulePractice(
+  userId: string,
+  input: {
+    format: "FULL_SECTION" | "SINGLE_MODULE";
+    section: "RW" | "MATH";
+    difficulty?: "BASE" | "EASY" | "HARD";
+    examMode: "STRICT" | "FLEXIBLE";
+  }
+) {
+  if (input.format === "FULL_SECTION") {
+    return startFullSectionAdaptive(userId, {
+      section: input.section,
+      examMode: input.examMode,
+    });
+  }
+
+  return startSingleModule(userId, {
+    section: input.section,
+    tier: input.difficulty ?? "BASE",
+    examMode: input.examMode,
+  });
+}
+
+export async function startFullSectionAdaptive(
+  userId: string,
+  input: {
+    section: "RW" | "MATH";
+    examMode: "STRICT" | "FLEXIBLE";
+  }
+) {
+  const targetCount = input.section === "RW" ? 27 : 22;
+
+  const userAnswers = await prisma.userAnswer.findMany({
+    where: { userId },
+    select: { questionId: true },
+  });
+  const seenIds = new Set(userAnswers.map((a) => a.questionId));
+
+  const allSectionQuestions = await prisma.question.findMany({
+    where: { section: input.section, status: "PUBLISHED" },
+    select: { id: true, difficulty: true },
+  });
+
+  if (allSectionQuestions.length === 0) {
+    throw new ApiError(
+      "NO_QUESTIONS",
+      "No questions available for this section.",
+      404
+    );
+  }
+
+  // Realistic baseline Module 1 distribution (~30% Easy, ~40% Medium, ~30% Hard)
+  const pickBucket = (diff: "EASY" | "MEDIUM" | "HARD", needed: number) => {
+    const pool = allSectionQuestions.filter((q) => q.difficulty === diff);
+    const unseen = pool
+      .filter((q) => !seenIds.has(q.id))
+      .sort(() => Math.random() - 0.5);
+    const seen = pool
+      .filter((q) => seenIds.has(q.id))
+      .sort(() => Math.random() - 0.5);
+    return [...unseen, ...seen].slice(0, needed);
+  };
+
+  const weights = TIER_WEIGHTS.BASE;
+  const easyNeed = Math.round(targetCount * weights.EASY);
+  const medNeed = Math.round(targetCount * weights.MEDIUM);
+  const hardNeed = Math.max(0, targetCount - easyNeed - medNeed);
+
+  const chosen = [
+    ...pickBucket("EASY", easyNeed),
+    ...pickBucket("MEDIUM", medNeed),
+    ...pickBucket("HARD", hardNeed),
+  ];
+
+  const chosenIds = new Set(chosen.map((c) => c.id));
+  if (chosen.length < targetCount) {
+    const remaining = allSectionQuestions
+      .filter((q) => !chosenIds.has(q.id))
+      .sort((a, b) => Number(seenIds.has(a.id)) - Number(seenIds.has(b.id)));
+    for (const q of remaining) {
+      if (chosen.length >= targetCount) break;
+      chosen.push(q);
+      chosenIds.add(q.id);
+    }
+  }
+
+  const orderedIds = chosen.sort(() => Math.random() - 0.5).map((q) => q.id);
+  const stage = input.section === "RW" ? "RW_M1" : "MATH_M1";
+  const timeLimit =
+    input.section === "RW" ? RW_TIME_LIMIT_SECONDS : MATH_TIME_LIMIT_SECONDS;
+
+  const attempt = await prisma.testAttempt.create({
+    data: {
+      userId,
+      examId: null,
+      attemptType: "FULL_SECTION",
+      singleModuleSection: input.section,
+      singleModuleTier: null,
+      customQuestionIdsJson: JSON.stringify(orderedIds),
+      status: "IN_PROGRESS",
+      currentStage: stage,
+      examMode: input.examMode,
+      module2Mode: "ADAPTIVE",
+      stageStartedAt: new Date(),
+      stageTimeRemainingSec: timeLimit,
+    },
+  });
+
+  return attempt;
+}
+
 export async function startSingleModule(
   userId: string,
   input: {
