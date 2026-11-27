@@ -28,3 +28,6 @@ pnpm-debug.log*
 *.tsbuildinfo
 coverage/
 .vercel
+
+# Large source PDFs (already imported)
+*.pdf
