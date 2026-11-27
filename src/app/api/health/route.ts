@@ -9,9 +9,9 @@ export async function GET() {
       { status: "ok", db: "connected", timestamp },
       { status: 200 }
     );
-  } catch {
+  } catch (err: any) {
     return NextResponse.json(
-      { status: "error", db: "disconnected", timestamp },
+      { status: "error", db: "disconnected", timestamp, message: err?.message || String(err) },
       { status: 503 }
     );
   }
