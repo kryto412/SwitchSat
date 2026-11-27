@@ -31,3 +31,6 @@ coverage/
 
 # Large source PDFs (already imported)
 *.pdf
+
+.vercel
+.env*
