@@ -1,0 +1,4 @@
+*.pdf
+data/exam-pdfs/
+*.log
+tests/
