@@ -77,6 +77,13 @@ export const POST = withApiHandler(
     if (user && !user.emailVerified && !user.isBanned) {
       const res = await issueVerificationCode(user.email, user.name);
       delivered = res.delivered;
+      if (!delivered && process.env.NODE_ENV === "production") {
+        throw new ApiError(
+          "EMAIL_DELIVERY_FAILED",
+          "Verification email could not be delivered. Please check the email address or contact support.",
+          502
+        );
+      }
     }
 
     return apiSuccess({ success: true, sent: delivered, emailDelivered: delivered });

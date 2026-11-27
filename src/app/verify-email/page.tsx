@@ -207,7 +207,7 @@ function VerifyEmailOtpContent() {
         setCooldown(60);
         setDigits(["", "", "", "", "", ""]);
         lastSubmittedCode.current = null;
-        setInfoMsg("A new 6-digit verification code has been sent to your email.");
+        setInfoMsg(`New 6-digit verification code sent to ${effectiveEmail}`);
         inputRefs.current[0]?.focus();
       }
     } catch {

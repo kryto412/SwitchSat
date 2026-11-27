@@ -82,6 +82,14 @@ export const POST = withApiHandler("/api/auth/register", async (req) => {
 
   const emailResult = await issueVerificationCode(user.email, user.name);
 
+  if (emailResult.delivered === false && process.env.NODE_ENV === "production") {
+    throw new ApiError(
+      "EMAIL_DELIVERY_FAILED",
+      "Account created, but verification email could not be sent. Please click Resend Code or contact support.",
+      502
+    );
+  }
+
   return apiSuccess(
     {
       success: true,

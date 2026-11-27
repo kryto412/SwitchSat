@@ -38,6 +38,7 @@ function createGmailTransporter(
     host: "smtp.gmail.com",
     port,
     secure: port === 465,
+    requireTLS: port === 587,
     auth: { user: gmailUser, pass: gmailPass },
     connectionTimeout: 10000,
     greetingTimeout: 10000,
@@ -55,6 +56,7 @@ async function sendViaGmailSmtp(params: {
 }) {
   const mailOptions = {
     from: `"SwitchPrep SAT" <${params.gmailUser}>`,
+    replyTo: params.gmailUser,
     to: params.to,
     subject: params.subject,
     text: params.text,
@@ -71,7 +73,7 @@ async function sendViaGmailSmtp(params: {
     console.log(
       `[EMAIL][GMAIL_SMTP:465] Sent to=${params.to} messageId=${info.messageId} accepted=${JSON.stringify(info.accepted)}`
     );
-    return;
+    return info;
   } catch (err) {
     const smtpErr = err as {
       code?: string;
@@ -83,6 +85,7 @@ async function sendViaGmailSmtp(params: {
     const isTimeoutOrConn =
       smtpErr.code === "ETIMEDOUT" ||
       smtpErr.code === "ECONNECTION" ||
+      smtpErr.code === "ECONNREFUSED" ||
       smtpErr.code === "ESOCKET";
 
     if (isTimeoutOrConn) {
@@ -99,7 +102,7 @@ async function sendViaGmailSmtp(params: {
         console.log(
           `[EMAIL][GMAIL_SMTP:587] Sent to=${params.to} messageId=${info.messageId} accepted=${JSON.stringify(info.accepted)}`
         );
-        return;
+        return info;
       } catch (err587) {
         const e2 = err587 as {
           code?: string;
