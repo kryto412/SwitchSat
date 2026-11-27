@@ -3,10 +3,6 @@ import type { SatSection } from "@/lib/sat-taxonomy";
 import { getPracticeCounts } from "@/lib/services/practice.service";
 
 export const GET = withApiHandler("/api/practice/counts", async (req, _ctx, apiCtx) => {
-  if (!apiCtx.userId) {
-    throw new ApiError("UNAUTHORIZED", "Unauthorized", 401);
-  }
-
   const { searchParams } = new URL(req.url);
   const section: SatSection =
     searchParams.get("section") === "MATH" ? "MATH" : "RW";
@@ -24,11 +20,11 @@ export const GET = withApiHandler("/api/practice/counts", async (req, _ctx, apiC
     : [];
 
   const counts = await getPracticeCounts({
-    userId: apiCtx.userId,
+    userId: apiCtx.userId ?? "guest",
     section,
     domains,
     skills,
-    filterMode,
+    filterMode: apiCtx.userId ? filterMode : "all",
   });
 
   return apiSuccess(counts);
