@@ -427,7 +427,8 @@ export async function submitAttemptStage(
       const sectionScore = calculateSectionScaledScore(
         questions,
         refreshedAnswers,
-        effectiveTier
+        effectiveTier,
+        attempt.singleModuleSection === "MATH" ? "MATH" : "RW"
       );
 
       const lock = await tx.testAttempt.updateMany({
@@ -552,7 +553,8 @@ export async function submitAttemptStage(
         const rwScore = calculateSectionScaledScore(
           allRwQuestions,
           refreshedAnswers,
-          tier
+          tier,
+          "RW"
         );
 
         const lock = await tx.testAttempt.updateMany({
@@ -694,7 +696,8 @@ export async function submitAttemptStage(
         const mathScore = calculateSectionScaledScore(
           allMathQuestions,
           refreshedAnswers,
-          mathTier
+          mathTier,
+          "MATH"
         );
 
         const lock = await tx.testAttempt.updateMany({
@@ -739,12 +742,14 @@ export async function submitAttemptStage(
       const rwScore = calculateSectionScaledScore(
         allRwQuestions,
         refreshedAnswers,
-        rwTier
+        rwTier,
+        "RW"
       );
       const mathScore = calculateSectionScaledScore(
         allMathQuestions,
         refreshedAnswers,
-        mathTier
+        mathTier,
+        "MATH"
       );
       const totalScore = calculateTotalScore(rwScore, mathScore);
 

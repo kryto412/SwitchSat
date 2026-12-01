@@ -88,7 +88,7 @@ describe("Adaptive Routing Engine (Module 2 Routing & Scaled Scoring)", () => {
     expect(result.routedTier).toBe("EASY");
   });
 
-  it("scaled score ceiling: EASY Module 2 route never exceeds 620", () => {
+  it("scaled score ceiling: EASY Module 2 route never exceeds 610", () => {
     const allQuestions = [
       ...createMockQuestions(20, "EASY"),
       ...createMockQuestions(20, "MEDIUM"),
@@ -96,9 +96,9 @@ describe("Adaptive Routing Engine (Module 2 Routing & Scaled Scoring)", () => {
     // 100% correct answers
     const answers = allQuestions.map((q) => ({ questionId: q.id, selectedAnswer: "A" }));
 
-    const score = calculateSectionScaledScore(allQuestions, answers, "EASY");
-    expect(score).toBeLessThanOrEqual(620);
-    expect(score).toBe(620);
+    const score = calculateSectionScaledScore(allQuestions, answers, "EASY", "RW");
+    expect(score).toBeLessThanOrEqual(610);
+    expect(score).toBe(610);
   });
 
   it("scaled score ceiling: HARD Module 2 route scales up to 800", () => {
@@ -109,7 +109,7 @@ describe("Adaptive Routing Engine (Module 2 Routing & Scaled Scoring)", () => {
     // 100% correct answers
     const answers = allQuestions.map((q) => ({ questionId: q.id, selectedAnswer: "A" }));
 
-    const score = calculateSectionScaledScore(allQuestions, answers, "HARD");
+    const score = calculateSectionScaledScore(allQuestions, answers, "HARD", "RW");
     expect(score).toBe(800);
   });
 

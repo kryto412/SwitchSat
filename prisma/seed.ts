@@ -242,12 +242,14 @@ async function main() {
   const rwScore = calculateSectionScaledScore(
     rwQuestions,
     rwAnswers.map((a) => ({ questionId: a.question.id, selectedAnswer: a.selectedAnswer })),
-    "HARD"
+    "HARD",
+    "RW"
   );
   const mathScore = calculateSectionScaledScore(
     mathQuestions,
     mathAnswers.map((a) => ({ questionId: a.question.id, selectedAnswer: a.selectedAnswer })),
-    "HARD"
+    "HARD",
+    "MATH"
   );
   const totalScore = calculateTotalScore(rwScore, mathScore);
 

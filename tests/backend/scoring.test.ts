@@ -60,8 +60,8 @@ describe("Scaled scoring bounds", () => {
     { id: "q3", questionType: "SPR", correctAnswer: "5", difficulty: "HARD" },
   ];
 
-  it("keeps HARD route within 460-800 in multiples of 10", () => {
-    const minHard = calculateSectionScaledScore(sampleQuestions, [], "HARD");
+  it("keeps HARD route within 450-800 in multiples of 10", () => {
+    const minHard = calculateSectionScaledScore(sampleQuestions, [], "HARD", "RW");
     const maxHard = calculateSectionScaledScore(
       sampleQuestions,
       [
@@ -69,16 +69,17 @@ describe("Scaled scoring bounds", () => {
         { questionId: "q2", selectedAnswer: "B" },
         { questionId: "q3", selectedAnswer: "5" },
       ],
-      "HARD"
+      "HARD",
+      "RW"
     );
-    expect(minHard).toBe(460);
+    expect(minHard).toBe(450);
     expect(maxHard).toBe(800);
     expect(minHard % 10).toBe(0);
     expect(maxHard % 10).toBe(0);
   });
 
-  it("keeps EASY route within 200-620 in multiples of 10", () => {
-    const minEasy = calculateSectionScaledScore(sampleQuestions, [], "EASY");
+  it("keeps EASY route within 200-610 in multiples of 10", () => {
+    const minEasy = calculateSectionScaledScore(sampleQuestions, [], "EASY", "RW");
     const maxEasy = calculateSectionScaledScore(
       sampleQuestions,
       [
@@ -86,10 +87,11 @@ describe("Scaled scoring bounds", () => {
         { questionId: "q2", selectedAnswer: "B" },
         { questionId: "q3", selectedAnswer: "5" },
       ],
-      "EASY"
+      "EASY",
+      "RW"
     );
     expect(minEasy).toBe(200);
-    expect(maxEasy).toBe(620);
+    expect(maxEasy).toBe(610);
     expect(minEasy % 10).toBe(0);
     expect(maxEasy % 10).toBe(0);
   });
