@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseArgs, nextFormCodes, targetMockTotal } from "../../scripts/build-realistic-mocks";
+import { parseArgs, nextFormCodes, targetMockTotal, exceedsReserve } from "../../scripts/build-realistic-mocks";
 
 describe("parseArgs", () => {
   it("defaults to dry run with default seed", () => {
@@ -47,5 +47,21 @@ describe("targetMockTotal", () => {
   });
   it("uses --count when given", () => {
     expect(targetMockTotal(2, 9, 4)).toBe(4);
+  });
+});
+
+describe("exceedsReserve", () => {
+  it("is false without --count", () => {
+    expect(exceedsReserve(2, 3, null)).toBe(false);
+  });
+  it("is false when count fits existing + allowance", () => {
+    expect(exceedsReserve(2, 3, 5)).toBe(false);
+    expect(exceedsReserve(2, 9, 4)).toBe(false);
+  });
+  it("is true when count exceeds existing + allowance", () => {
+    expect(exceedsReserve(2, 3, 6)).toBe(true);
+  });
+  it("respects the cap", () => {
+    expect(exceedsReserve(0, 20, 50)).toBe(false);
   });
 });

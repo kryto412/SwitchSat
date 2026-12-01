@@ -80,6 +80,20 @@ export function targetMockTotal(
   return Math.min(cap, raw);
 }
 
+/**
+ * True when an explicit --count asks for more mocks than the pool can supply
+ * without eating the Practice reserve (existing + what maxMockCount allows).
+ */
+export function exceedsReserve(
+  existing: number,
+  maxAdditional: number,
+  count: number | null,
+  cap = MOCK_CAP
+): boolean {
+  if (count === null) return false;
+  return Math.min(cap, count) > existing + maxAdditional;
+}
+
 function mockNumber(formCode: string): number {
   return Number(formCode.slice(FORM_PREFIX.length));
 }
@@ -173,6 +187,12 @@ async function main() {
     const existingCount = existing.length;
     const maxAdd = maxMockCount(bucketTotals, bucketAssigned, MOCK_CAP);
     const target = targetMockTotal(existingCount, maxAdd, args.count);
+    if (exceedsReserve(existingCount, maxAdd, args.count)) {
+      console.warn(
+        `\nWARNING: --count ${args.count} exceeds existing (${existingCount}) + pool allowance (${maxAdd}) = ${existingCount + maxAdd}. ` +
+          "Building that many will consume the questions reserved for Practice and break the Practice reserve rule."
+      );
+    }
     const toBuild = Math.max(0, target - existingCount);
     console.log(
       `\nExisting ${FORM_PREFIX}* exams: ${existingCount}; pool allows ${maxAdd} more; target total N = ${target}; new mocks to build: ${toBuild}`
