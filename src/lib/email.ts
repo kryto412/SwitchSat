@@ -193,46 +193,6 @@ async function sendTransactionalEmail(params: {
   return { delivered: false };
 }
 
-export async function sendVerificationCodeEmail(
-  toEmail: string,
-  name: string,
-  code: string
-): Promise<{ delivered: boolean }> {
-  const safeName = (name || "Student").replace(/[<>]/g, "");
-  return sendTransactionalEmail({
-    to: toEmail,
-    subject: `Your SwitchPrep SAT verification code: ${code}`,
-    devBannerLines: [`VERIFICATION CODE: ${code}  (expires in 10 minutes)`],
-    text: `Hi ${safeName},\n\nYour SwitchPrep SAT verification code is: ${code}\n\nThis code expires in 10 minutes.\n\nIf you did not request this code, you can safely ignore this email.`,
-    html: `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px; background: #f8fafc; border-radius: 20px;">
-        <div style="background: #ffffff; border-radius: 16px; padding: 28px; border: 1px solid #e2e8f0;">
-          <p style="margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1d4ed8;">
-            SwitchPrep SAT
-          </p>
-          <h2 style="margin: 0 0 12px; color: #0b1f3a; font-size: 22px;">
-            Verify your email address
-          </h2>
-          <p style="margin: 0 0 20px; color: #475569; line-height: 1.6; font-size: 14px;">
-            Hi ${safeName}, enter this 6-digit verification code in SwitchPrep SAT to activate your account:
-          </p>
-          <div style="margin: 24px 0; padding: 18px; text-align: center; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px;">
-            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #0b1f3a;">
-              ${code}
-            </span>
-          </div>
-          <p style="margin: 0 0 8px; color: #475569; font-size: 13px;">
-            This code expires in <strong>10 minutes</strong>.
-          </p>
-          <p style="margin: 0; color: #94a3b8; font-size: 12px;">
-            If you didn&apos;t request this verification code, you can safely ignore this email.
-          </p>
-        </div>
-      </div>
-    `,
-  });
-}
-
 export async function sendPasswordResetEmail(
   email: string,
   rawToken: string

@@ -51,18 +51,6 @@ export async function requireAuth(): Promise<GuardedUser> {
   return user;
 }
 
-export async function requireVerifiedAuth(): Promise<GuardedUser> {
-  const user = await requireAuth();
-  if (!user.emailVerified) {
-    throw new ApiError(
-      "EMAIL_NOT_VERIFIED",
-      "Please verify your email address before starting mock exams or modules.",
-      403
-    );
-  }
-  return user;
-}
-
 export async function requireAdmin(): Promise<GuardedUser> {
   const reqHeaders = await headers();
   if (!isLocalDeviceRequest(reqHeaders)) {

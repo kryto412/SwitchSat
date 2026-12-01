@@ -11,7 +11,6 @@ import {
 } from "@/lib/api-utils";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { isDisposableEmail } from "@/lib/disposable-emails";
-import { issueVerificationCode } from "@/lib/otp";
 
 const registerSchema = z.object({
   name: z.string().min(2).max(80),
@@ -70,6 +69,8 @@ export const POST = withApiHandler("/api/auth/register", async (req) => {
       passwordHash,
       role: "STUDENT",
       targetScore: body.targetScore ?? 1400,
+      // Email verification is disabled: accounts are active immediately.
+      emailVerified: new Date(),
     },
     select: {
       id: true,
@@ -80,21 +81,9 @@ export const POST = withApiHandler("/api/auth/register", async (req) => {
     },
   });
 
-  const emailResult = await issueVerificationCode(user.email, user.name);
-
-  if (emailResult.delivered === false && process.env.NODE_ENV === "production") {
-    throw new ApiError(
-      "EMAIL_DELIVERY_FAILED",
-      "Account created, but verification email could not be sent. Please click Resend Code or contact support.",
-      502
-    );
-  }
-
   return apiSuccess(
     {
       success: true,
-      requiresVerification: true,
-      emailDelivered: emailResult.delivered,
       email: user.email,
       user,
     },

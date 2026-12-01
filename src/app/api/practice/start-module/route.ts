@@ -4,7 +4,7 @@ import {
   parseJsonBody,
   withApiHandler,
 } from "@/lib/api-utils";
-import { requireVerifiedAuth } from "@/lib/auth-guards";
+import { requireAuth } from "@/lib/auth-guards";
 import { startModulePractice } from "@/lib/services/practice.service";
 
 const startModuleSchema = z.object({
@@ -18,7 +18,7 @@ const startModuleSchema = z.object({
 export const POST = withApiHandler(
   "/api/practice/start-module",
   async (req) => {
-    const user = await requireVerifiedAuth();
+    const user = await requireAuth();
     const input = await parseJsonBody(req, startModuleSchema);
     const chosenTier = input.difficulty ?? input.tier ?? "BASE";
     const attempt = await startModulePractice(user.id, {

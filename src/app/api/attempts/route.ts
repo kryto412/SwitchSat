@@ -4,7 +4,7 @@ import {
   parseJsonBody,
   withApiHandler,
 } from "@/lib/api-utils";
-import { requireVerifiedAuth } from "@/lib/auth-guards";
+import { requireAuth } from "@/lib/auth-guards";
 import { createOrResumeAttempt } from "@/lib/services/exam.service";
 
 const createAttemptSchema = z.object({
@@ -15,7 +15,7 @@ const createAttemptSchema = z.object({
 });
 
 export const POST = withApiHandler("/api/attempts", async (req) => {
-  const user = await requireVerifiedAuth();
+  const user = await requireAuth();
   const { examId, forceNew, module2Mode, examMode } = await parseJsonBody(req, createAttemptSchema);
   const { attempt, created } = await createOrResumeAttempt(
     user.id,

@@ -5,13 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
-  AlertTriangle,
   Award,
   BarChart3,
   BookOpen,
   CheckCircle2,
   Loader2,
-  Mail,
   Play,
   RotateCcw,
   Target,
@@ -103,44 +101,6 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [startingExamId, setStartingExamId] = useState<string | null>(null);
   const [examError, setExamError] = useState<string | null>(null);
-  const [verifiedToast, setVerifiedToast] = useState(false);
-  const [resendingVerification, setResendingVerification] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("verified") === "1") {
-        setVerifiedToast(true);
-      }
-    }
-  }, []);
-  const [verificationMsg, setVerificationMsg] = useState<string | null>(null);
-  const [devVerifyUrl, setDevVerifyUrl] = useState<string | null>(null);
-
-  async function handleResendVerification() {
-    setResendingVerification(true);
-    setVerificationMsg(null);
-    try {
-      const res = await fetch("/api/auth/resend-verification", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: session?.user?.email }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setVerificationMsg(data.error ?? "Unable to send verification code.");
-      } else {
-        const emailParam = session?.user?.email
-          ? `?email=${encodeURIComponent(session.user.email)}`
-          : "";
-        router.push(`/verify-email${emailParam}`);
-      }
-    } catch {
-      setVerificationMsg("Network error sending verification code.");
-    } finally {
-      setResendingVerification(false);
-    }
-  }
 
   useEffect(() => {
     async function load() {
@@ -222,73 +182,11 @@ export default function DashboardPage() {
           </Link>
         </div>
 
-        {verifiedToast && (
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/90 px-4 py-3 text-sm font-medium text-emerald-800 flex items-center justify-between">
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-              Email verified! Welcome to SwitchPrep SAT.
-            </span>
-            <button
-              type="button"
-              onClick={() => setVerifiedToast(false)}
-              className="text-xs font-semibold text-emerald-700 hover:underline"
-            >
-              Dismiss
-            </button>
-          </div>
-        )}
-
         {examError && (
           <div className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm font-medium text-red-700">
             {examError}
           </div>
         )}
-
-        {session?.user &&
-          (session.user as { emailVerified?: boolean }).emailVerified === false &&
-          session.user.role !== "ADMIN" && (
-            <div className="liquid-glass rounded-[24px] border border-amber-300/70 bg-amber-50/75 p-4 sm:p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-                  <div>
-                    <p className="text-sm font-semibold text-blue-950">
-                      Verify your email address to unlock full-length adaptive exams
-                    </p>
-                    <p className="text-xs text-slate-600">
-                      Topic practice works right away, and verifying your email takes one click.
-                    </p>
-                    {verificationMsg && (
-                      <p className="mt-1 text-xs font-medium text-emerald-700">
-                        {verificationMsg}
-                      </p>
-                    )}
-                    {devVerifyUrl && (
-                      <p className="mt-1 text-xs text-blue-700 break-all">
-                        Dev verify link:{" "}
-                        <Link href={devVerifyUrl} className="underline font-semibold">
-                          {devVerifyUrl}
-                        </Link>
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleResendVerification}
-                  disabled={resendingVerification}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-950 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
-                >
-                  {resendingVerification ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Mail className="h-3.5 w-3.5" />
-                  )}
-                  Resend Verification Email
-                </button>
-              </div>
-            </div>
-          )}
 
         {/* 12-Column Asymmetric Bento Grid: Summary Cards */}
         <div className="grid grid-cols-12 gap-6">
