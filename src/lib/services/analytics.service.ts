@@ -2,9 +2,10 @@ import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api-utils";
 import { ALL_DOMAINS } from "@/lib/constants";
 import { safeJsonParse } from "@/lib/utils";
+import { computeEstimate, estimateBefore } from "@/lib/estimate";
 
 export async function getStudentAnalytics(userId: string) {
-  const [user, completedAttempts, allAnswers] = await Promise.all([
+  const [user, completedAttempts, allAnswers, realScoreRows] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
       select: { id: true, name: true, email: true, role: true, targetScore: true },
@@ -18,6 +19,7 @@ export async function getStudentAnalytics(userId: string) {
         rwScore: true,
         mathScore: true,
         completedAt: true,
+        scoreKind: true,
         exam: { select: { title: true } },
       },
     }),
@@ -29,6 +31,11 @@ export async function getStudentAnalytics(userId: string) {
           select: { section: true, domain: true, skill: true },
         },
       },
+    }),
+    prisma.realSatScore.findMany({
+      where: { userId },
+      orderBy: { testDate: "desc" },
+      select: { testDate: true, totalScore: true, rwScore: true, mathScore: true },
     }),
   ]);
 
@@ -47,6 +54,20 @@ export async function getStudentAnalytics(userId: string) {
     (max, a) => Math.max(max, a.totalScore ?? 0),
     0
   );
+
+  const estimateAttempts = completedAttempts.flatMap((a) =>
+    a.scoreKind === "ESTIMATE" && a.totalScore !== null && a.completedAt
+      ? [{ totalScore: a.totalScore, completedAt: a.completedAt }]
+      : []
+  );
+  const estimate = computeEstimate(estimateAttempts);
+  const realScores = realScoreRows.map((r) => ({
+    testDate: r.testDate.toISOString().slice(0, 10),
+    totalScore: r.totalScore,
+    rwScore: r.rwScore,
+    mathScore: r.mathScore,
+    estimateAtTest: estimateBefore(r.testDate, estimateAttempts)?.score ?? null,
+  }));
 
   const scoreHistory = completedMocks.map((a, index) => ({
     label:
@@ -128,6 +149,8 @@ export async function getStudentAnalytics(userId: string) {
       completedExamsCount: completedAttempts.length,
     },
     scoreHistory,
+    estimate,
+    realScores,
     domainMastery,
     weakestSkills,
   };
