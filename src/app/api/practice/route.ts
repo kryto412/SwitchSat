@@ -3,6 +3,8 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { gradeQuestionAnswer } from "@/lib/scoring";
+import { apiError } from "@/lib/api-utils";
+import { unreservedWhere } from "@/lib/question-pool";
 
 export async function GET(req: Request) {
   const session = await auth();
@@ -52,7 +54,7 @@ export async function GET(req: Request) {
   }
 
   const allMatching = await prisma.question.findMany({
-    where,
+    where: unreservedWhere(where),
     select: {
       id: true,
       section: true,
@@ -98,8 +100,8 @@ export async function POST(req: Request) {
     where: { id: parsed.data.questionId },
   });
 
-  if (!question) {
-    return NextResponse.json({ error: "Question not found" }, { status: 404 });
+  if (!question || question.moduleId !== null || question.status !== "PUBLISHED") {
+    return apiError("NOT_FOUND", "Question not found.", 404);
   }
 
   const isCorrect = gradeQuestionAnswer(
