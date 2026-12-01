@@ -35,3 +35,6 @@ data/exam-pdfs/
 
 .vercel
 .env*
+
+# Rescore backups
+rescore-backup-*.json

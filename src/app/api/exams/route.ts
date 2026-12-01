@@ -38,5 +38,14 @@ export async function GET() {
     },
   });
 
-  return NextResponse.json({ exams });
+  // One grouped query for the current user's completed exams (no N+1).
+  const completed = await prisma.testAttempt.groupBy({
+    by: ["examId"],
+    where: { userId: session.user.id, status: "COMPLETED", examId: { not: null } },
+  });
+  const completedIds = new Set(completed.map((c) => c.examId));
+
+  return NextResponse.json({
+    exams: exams.map((e) => ({ ...e, completedByMe: completedIds.has(e.id) })),
+  });
 }

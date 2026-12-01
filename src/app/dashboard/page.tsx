@@ -30,6 +30,7 @@ import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { cn } from "@/lib/utils";
+import { isGuestEmail } from "@/lib/estimate";
 
 interface AnalyticsData {
   user: {
@@ -48,6 +49,19 @@ interface AnalyticsData {
     overallAccuracy: number;
     completedExamsCount: number;
   };
+  estimate: {
+    score: number;
+    low: number;
+    high: number;
+    count: number;
+  } | null;
+  realScores: Array<{
+    testDate: string;
+    totalScore: number;
+    rwScore: number;
+    mathScore: number;
+    estimateAtTest: number | null;
+  }>;
   scoreHistory: Array<{
     label: string;
     date: string;
@@ -101,14 +115,21 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [startingExamId, setStartingExamId] = useState<string | null>(null);
   const [examError, setExamError] = useState<string | null>(null);
+  const [realForm, setRealForm] = useState({ testDate: "", rwScore: "", mathScore: "" });
+  const [realSaving, setRealSaving] = useState(false);
+  const [realError, setRealError] = useState<string | null>(null);
+
+  async function loadAnalytics() {
+    const aRes = await fetch("/api/analytics", { cache: "no-store" });
+    if (aRes.ok) setAnalytics(await aRes.json());
+  }
 
   useEffect(() => {
     async function load() {
-      const [aRes, eRes] = await Promise.all([
-        fetch("/api/analytics", { cache: "no-store" }),
+      const [, eRes] = await Promise.all([
+        loadAnalytics(),
         fetch("/api/exams", { cache: "no-store" }),
       ]);
-      if (aRes.ok) setAnalytics(await aRes.json());
       if (eRes.ok) {
         const eData = await eRes.json();
         setExams(eData.exams ?? []);
@@ -117,6 +138,37 @@ export default function DashboardPage() {
     }
     load();
   }, []);
+
+  async function submitRealScore(e: React.FormEvent) {
+    e.preventDefault();
+    setRealError(null);
+    const rwScore = Number(realForm.rwScore);
+    const mathScore = Number(realForm.mathScore);
+    setRealSaving(true);
+    try {
+      const res = await fetch("/api/real-scores", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          testDate: realForm.testDate,
+          rwScore,
+          mathScore,
+          totalScore: rwScore + mathScore,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setRealError(data.error ?? "Unable to save your score. Please try again.");
+        return;
+      }
+      setRealForm({ testDate: "", rwScore: "", mathScore: "" });
+      await loadAnalytics();
+    } catch {
+      setRealError("Network error saving your score. Please try again.");
+    } finally {
+      setRealSaving(false);
+    }
+  }
 
   async function startOrResumeExam(examId: string, forceNew = false) {
     setStartingExamId(examId);
@@ -259,6 +311,137 @@ export default function DashboardPage() {
                 Combined Mock &amp; Practice drills
               </p>
             </LiquidGlassCard>
+          </div>
+
+          {/* Score Estimate + Real SAT score (12 cols) */}
+          <div className="liquid-glass col-span-12 rounded-[32px] p-6">
+            {isGuestEmail(analytics?.user?.email) ? (
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-sm font-semibold text-blue-950">
+                  Create a free account to track your estimate
+                </p>
+                <Award className="h-5 w-5 text-amber-500" />
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-bold text-blue-950">Score Estimate</h2>
+                  <Award className="h-5 w-5 text-amber-500" />
+                </div>
+                {analytics?.estimate ? (
+                  <p className="mt-3 text-sm text-slate-700">
+                    <span className="font-semibold text-blue-950">
+                      Your estimate: {analytics.estimate.score}
+                    </span>{" "}
+                    ({analytics.estimate.low}–{analytics.estimate.high}, from last{" "}
+                    {analytics.estimate.count} realistic mock
+                    {analytics.estimate.count === 1 ? "" : "s"})
+                  </p>
+                ) : (
+                  <p className="mt-3 text-sm text-slate-500">
+                    Take a Realistic – Adaptive mock to get your estimate
+                  </p>
+                )}
+
+                <div className="mt-5 border-t border-slate-200/60 pt-5">
+                  <h3 className="text-sm font-bold text-blue-950">
+                    Took the real SAT? Add your score
+                  </h3>
+                  <form
+                    onSubmit={submitRealScore}
+                    className="mt-3 flex flex-wrap items-end gap-3"
+                  >
+                    <label className="text-xs font-medium text-slate-600">
+                      Test date
+                      <input
+                        type="date"
+                        required
+                        value={realForm.testDate}
+                        onChange={(e) =>
+                          setRealForm({ ...realForm, testDate: e.target.value })
+                        }
+                        className="mt-1 block rounded-xl border border-slate-300 bg-white/80 px-3 py-2 text-sm"
+                      />
+                    </label>
+                    <label className="text-xs font-medium text-slate-600">
+                      Reading &amp; Writing
+                      <input
+                        type="number"
+                        required
+                        min={200}
+                        max={800}
+                        step={10}
+                        value={realForm.rwScore}
+                        onChange={(e) =>
+                          setRealForm({ ...realForm, rwScore: e.target.value })
+                        }
+                        className="mt-1 block w-32 rounded-xl border border-slate-300 bg-white/80 px-3 py-2 text-sm"
+                      />
+                    </label>
+                    <label className="text-xs font-medium text-slate-600">
+                      Math
+                      <input
+                        type="number"
+                        required
+                        min={200}
+                        max={800}
+                        step={10}
+                        value={realForm.mathScore}
+                        onChange={(e) =>
+                          setRealForm({ ...realForm, mathScore: e.target.value })
+                        }
+                        className="mt-1 block w-32 rounded-xl border border-slate-300 bg-white/80 px-3 py-2 text-sm"
+                      />
+                    </label>
+                    <p className="pb-2 text-xs font-semibold text-slate-700">
+                      Total:{" "}
+                      {realForm.rwScore && realForm.mathScore
+                        ? Number(realForm.rwScore) + Number(realForm.mathScore)
+                        : "—"}
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={realSaving}
+                      className="spring-pill inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                    >
+                      {realSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                      Save score
+                    </button>
+                  </form>
+                  {realError && (
+                    <p className="mt-2 text-xs font-medium text-red-700">{realError}</p>
+                  )}
+
+                  {analytics && analytics.realScores.length > 0 && (
+                    <ul className="mt-4 space-y-2">
+                      {analytics.realScores.map((r) => {
+                        const diff =
+                          r.estimateAtTest === null ? null : r.totalScore - r.estimateAtTest;
+                        return (
+                          <li
+                            key={`${r.testDate}-${r.totalScore}`}
+                            className="rounded-[20px] border border-white/60 bg-white/70 px-4 py-3 text-sm"
+                          >
+                            <span className="font-semibold text-blue-950">
+                              {r.testDate}: {r.totalScore}
+                            </span>{" "}
+                            <span className="text-slate-600">
+                              (RW {r.rwScore} • Math {r.mathScore})
+                            </span>
+                            {r.estimateAtTest !== null && diff !== null && (
+                              <span className="ml-2 text-xs text-slate-500">
+                                Estimate was {r.estimateAtTest} (
+                                {diff >= 0 ? `+${diff}` : `−${Math.abs(diff)}`})
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              </>
+            )}
           </div>
 
           {/* Score Progression Chart (8 cols) */}

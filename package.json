@@ -14,6 +14,8 @@
     "db:studio": "prisma studio",
     "import:questions": "tsx scripts/import-questions.ts",
     "import:exams": "tsx scripts/import-exam-pdfs.ts",
+    "build:mocks": "tsx scripts/build-realistic-mocks.ts",
+    "rescore": "tsx scripts/rescore-attempts.ts",
     "test:email": "tsx scripts/test-gmail.ts"
   },
   "dependencies": {

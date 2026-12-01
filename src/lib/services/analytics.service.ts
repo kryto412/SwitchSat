@@ -2,9 +2,10 @@ import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api-utils";
 import { ALL_DOMAINS } from "@/lib/constants";
 import { safeJsonParse } from "@/lib/utils";
+import { computeEstimate, estimateBefore } from "@/lib/estimate";
 
 export async function getStudentAnalytics(userId: string) {
-  const [user, completedAttempts, allAnswers] = await Promise.all([
+  const [user, completedAttempts, allAnswers, realScoreRows] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
       select: { id: true, name: true, email: true, role: true, targetScore: true },
@@ -18,6 +19,7 @@ export async function getStudentAnalytics(userId: string) {
         rwScore: true,
         mathScore: true,
         completedAt: true,
+        scoreKind: true,
         exam: { select: { title: true } },
       },
     }),
@@ -29,6 +31,11 @@ export async function getStudentAnalytics(userId: string) {
           select: { section: true, domain: true, skill: true },
         },
       },
+    }),
+    prisma.realSatScore.findMany({
+      where: { userId },
+      orderBy: { testDate: "desc" },
+      select: { testDate: true, totalScore: true, rwScore: true, mathScore: true },
     }),
   ]);
 
@@ -47,6 +54,20 @@ export async function getStudentAnalytics(userId: string) {
     (max, a) => Math.max(max, a.totalScore ?? 0),
     0
   );
+
+  const estimateAttempts = completedAttempts.flatMap((a) =>
+    a.scoreKind === "ESTIMATE" && a.totalScore !== null && a.completedAt
+      ? [{ totalScore: a.totalScore, completedAt: a.completedAt }]
+      : []
+  );
+  const estimate = computeEstimate(estimateAttempts);
+  const realScores = realScoreRows.map((r) => ({
+    testDate: r.testDate.toISOString().slice(0, 10),
+    totalScore: r.totalScore,
+    rwScore: r.rwScore,
+    mathScore: r.mathScore,
+    estimateAtTest: estimateBefore(r.testDate, estimateAttempts)?.score ?? null,
+  }));
 
   const scoreHistory = completedMocks.map((a, index) => ({
     label:
@@ -128,6 +149,8 @@ export async function getStudentAnalytics(userId: string) {
       completedExamsCount: completedAttempts.length,
     },
     scoreHistory,
+    estimate,
+    realScores,
     domainMastery,
     weakestSkills,
   };
@@ -215,6 +238,14 @@ export async function getAttemptResults(
     throw new ApiError("NOT_FOUND", "Results not found.", 404);
   }
 
+  if (attempt.status !== "COMPLETED" && userRole !== "ADMIN") {
+    throw new ApiError(
+      "ATTEMPT_NOT_COMPLETE",
+      "Results are available after you finish the test.",
+      409
+    );
+  }
+
   const sortedAnswers = [...attempt.answers];
   if (
     (attempt.attemptType === "SINGLE_MODULE" || attempt.attemptType === "FULL_SECTION") &&
@@ -230,6 +261,21 @@ export async function getAttemptResults(
     sortedAnswers.sort(
       (a, b) =>
         (indexMap.get(a.questionId) ?? 9999) - (indexMap.get(b.questionId) ?? 9999)
+    );
+  } else if (attempt.attemptType === "CUSTOM_MOCK") {
+    // Custom mock questions have no exam module: order RW then Math, Module 1 before Module 2.
+    const parse = (json: string | null) => safeJsonParse<string[]>(json ?? "[]", []);
+    const rank = new Map<string, number>();
+    [
+      parse(attempt.rwModule1QuestionIdsJson),
+      parse(attempt.rwModule2QuestionIdsJson),
+      parse(attempt.mathModule1QuestionIdsJson),
+      parse(attempt.mathModule2QuestionIdsJson),
+    ]
+      .flat()
+      .forEach((id, i) => rank.set(id, i));
+    sortedAnswers.sort(
+      (a, b) => (rank.get(a.questionId) ?? 9999) - (rank.get(b.questionId) ?? 9999)
     );
   } else {
     sortedAnswers.sort((a, b) => {

@@ -31,6 +31,7 @@ model User {
   drillSessions    PracticeDrillSession[]
   importJobs       QuestionImportJob[]
   auditLogs        AdminAuditLog[]
+  realSatScores    RealSatScore[]
 }
 
 model Account {
@@ -177,11 +178,30 @@ model TestAttempt {
   totalScore            Int?
   startedAt             DateTime     @default(now())
   completedAt           DateTime?
+  scoreKind             String       @default("PRACTICE") // "ESTIMATE" | "PRACTICE"
+  scoreCurveVersion     String?
+  customDifficulty      String?
+  rwModule1QuestionIdsJson   String?
+  mathModule1QuestionIdsJson String?
   user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   exam                  Exam?        @relation(fields: [examId], references: [id], onDelete: Cascade)
   answers               UserAnswer[]
 
   @@index([userId, status, completedAt])
+  @@index([userId, scoreKind, completedAt])
+}
+
+model RealSatScore {
+  id         String   @id @default(cuid())
+  userId     String
+  testDate   DateTime
+  totalScore Int
+  rwScore    Int
+  mathScore  Int
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, testDate])
 }
 
 model PracticeDrillSession {

@@ -1,4 +1,5 @@
 import { ADAPTIVE_ROUTING_THRESHOLD } from "./constants";
+import { lookupScaledScore } from "./score-curves";
 
 export interface GradableQuestion {
   id: string;
@@ -190,48 +191,25 @@ export function determineModule2Tier(
   return accuracy >= ADAPTIVE_ROUTING_THRESHOLD ? "HARD" : "EASY";
 }
 
-function roundToNearest10(val: number): number {
-  return Math.round(val / 10) * 10;
-}
-
 /**
- * Calculates scaled DSAT section score (200 - 800, increments of 10)
- * using difficulty-weighted accuracy and adaptive routing ceilings:
- *  - HARD Module 2 route: 460 - 800
- *  - EASY Module 2 route: 200 - 620
+ * Calculates scaled DSAT section score (200 - 800, increments of 10) by
+ * converting the raw correct count through the curved per-section, per-route
+ * tables. Difficulty weights are only used for routing, not scoring.
  */
 export function calculateSectionScaledScore(
   questions: GradableQuestion[],
   answers: AnswerForScoring[],
-  module2Tier: "EASY" | "HARD"
+  module2Tier: "EASY" | "HARD",
+  section: "RW" | "MATH"
 ): number {
-  if (questions.length === 0) {
-    return module2Tier === "HARD" ? 460 : 200;
-  }
-
   const answerMap = new Map(answers.map((a) => [a.questionId, a.selectedAnswer]));
-
-  let totalWeight = 0;
-  let earnedWeight = 0;
-
+  let rawCorrect = 0;
   for (const q of questions) {
-    const weight = DIFFICULTY_WEIGHTS[q.difficulty] ?? 1.0;
-    totalWeight += weight;
-    const selected = answerMap.get(q.id);
-    if (gradeQuestionAnswer(q.questionType, selected, q.correctAnswer)) {
-      earnedWeight += weight;
+    if (gradeQuestionAnswer(q.questionType, answerMap.get(q.id), q.correctAnswer)) {
+      rawCorrect++;
     }
   }
-
-  const ratio = totalWeight > 0 ? earnedWeight / totalWeight : 0;
-
-  if (module2Tier === "HARD") {
-    const raw = 460 + ratio * (800 - 460);
-    return Math.min(800, Math.max(460, roundToNearest10(raw)));
-  } else {
-    const raw = 200 + ratio * (620 - 200);
-    return Math.min(620, Math.max(200, roundToNearest10(raw)));
-  }
+  return lookupScaledScore(section, module2Tier, rawCorrect, questions.length);
 }
 
 export function calculateTotalScore(rwScore: number, mathScore: number): number {

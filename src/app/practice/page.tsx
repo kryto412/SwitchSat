@@ -23,6 +23,14 @@ import {
   type SatSection,
 } from "@/lib/sat-taxonomy";
 import { cn } from "@/lib/utils";
+import { CUSTOM_LEVELS, type CustomLevel } from "@/lib/custom-mock";
+import {
+  CUSTOM_LEVEL_LABELS,
+  REALISTIC_CATEGORY,
+  estimateEligibility,
+  pickDefaultMockId,
+  sortMocksRealisticFirst,
+} from "@/lib/mock-ui";
 
 type LauncherMode = "topic" | "module" | "mock";
 type FilterMode = "unseen" | "all" | "mistakes";
@@ -44,6 +52,7 @@ interface ExamListItem {
   formCode?: string | null;
   sourceLabel?: string | null;
   isDiagnostic: boolean;
+  completedByMe?: boolean;
   attempts: Array<{
     id: string;
     status: string;
@@ -92,8 +101,22 @@ function PracticeBuilderInner() {
   const [exams, setExams] = useState<ExamListItem[]>([]);
   const [selectedExamId, setSelectedExamId] = useState<string>("");
   const [examCategoryFilter, setExamCategoryFilter] = useState<string>("ALL");
-  const [mockModule2Mode, setMockModule2Mode] = useState<"ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY">("ADAPTIVE");
+  const [mockMode, setMockMode] = useState<"ADAPTIVE" | "FIXED" | "CUSTOM">("ADAPTIVE");
+  const [fixedTier, setFixedTier] = useState<"FIXED_HARD" | "FIXED_EASY">("FIXED_HARD");
+  const [customLevel, setCustomLevel] = useState<CustomLevel>("STANDARD");
+  const mockModule2Mode: "ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY" =
+    mockMode === "FIXED" ? fixedTier : "ADAPTIVE";
   const [mockExamMode, setMockExamMode] = useState<"STRICT" | "FLEXIBLE">("STRICT");
+
+  const eligibility = estimateEligibility({
+    examCategory: exams.find((e) => e.id === selectedExamId)?.category ?? null,
+    completedByMe: exams.find((e) => e.id === selectedExamId)?.completedByMe ?? false,
+    mockMode,
+    examMode: mockExamMode,
+  });
+  const eligibilityText = eligibility.counts
+    ? "This attempt will count toward your score estimate"
+    : `This attempt won't count toward your estimate: ${eligibility.reason}`;
 
   const [launching, setLaunching] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -134,9 +157,9 @@ function PracticeBuilderInner() {
       const res = await fetch("/api/exams", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        const list: ExamListItem[] = data.exams ?? [];
+        const list = sortMocksRealisticFirst<ExamListItem>(data.exams ?? []);
         setExams(list);
-        if (list.length > 0) setSelectedExamId(list[0].id);
+        if (list.length > 0) setSelectedExamId(pickDefaultMockId(list));
       }
     }
     loadExams();
@@ -252,6 +275,44 @@ function PracticeBuilderInner() {
     }
     router.push(`/exam/${data.attemptId}`);
   };
+
+  const handleLaunchCustomMock = async () => {
+    setLaunching(true);
+    setErrorMsg(null);
+    const res = await fetch("/api/attempts/custom", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ level: customLevel, examMode: mockExamMode }),
+    });
+    const data = await res.json();
+    setLaunching(false);
+    if (!res.ok || !data.attempt?.id) {
+      setErrorMsg(data.error ?? "Could not start custom mock.");
+      return;
+    }
+    router.push(`/exam/${data.attempt.id}`);
+  };
+
+  // Category chips: only categories that actually have exams are rendered.
+  const categoryTabs = useMemo(() => {
+    const all = [
+      { id: REALISTIC_CATEGORY, label: "SwitchPrep Realistic Mocks" },
+      { id: "NOVEMBER_2026", label: "November 2026 SAT (Forms A–D)" },
+      { id: "BLUEBOOK", label: "Bluebook Official (4–11)" },
+    ];
+    return [
+      { id: "ALL", label: "All Mock Exams" },
+      ...all.filter((t) => exams.some((ex) => ex.category === t.id)),
+    ];
+  }, [exams]);
+
+  const visibleExams = useMemo(
+    () =>
+      exams.filter(
+        (ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter
+      ),
+    [exams, examCategoryFilter]
+  );
 
   const handleLaunchFullMock = async (examIdOverride?: string) => {
     const targetId = examIdOverride ?? selectedExamId;
@@ -904,7 +965,7 @@ function PracticeBuilderInner() {
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-blue-700" />
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Module 2 Routing Mode
+                      Mode
                     </p>
                   </div>
                   <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -912,28 +973,28 @@ function PracticeBuilderInner() {
                       [
                         {
                           mode: "ADAPTIVE",
-                          title: "Adaptive (Real SAT)",
-                          desc: "Module 2 automatically becomes Hard or Easy based on your Module 1 performance.",
+                          title: "Realistic – Adaptive",
+                          desc: "Adaptive Module 2, like the real test. Eligible for your score estimate.",
                           badge: "Recommended",
                         },
                         {
-                          mode: "FIXED_HARD",
-                          title: "Fixed Hard Mode",
-                          desc: "Always face Hard Module 2 regardless of Module 1 score (target 1450-1600 prep).",
+                          mode: "FIXED",
+                          title: "Realistic – Fixed Module 2",
+                          desc: "Choose an Easy or Hard Module 2 regardless of Module 1 performance.",
                         },
                         {
-                          mode: "FIXED_EASY",
-                          title: "Fixed Easy Mode",
-                          desc: "Always practice with Standard/Easy Module 2 to build fundamental mastery.",
+                          mode: "CUSTOM",
+                          title: "Custom difficulty",
+                          desc: "A fresh mock built from the question bank at the level you pick.",
                         },
                       ] as const
                     ).map((opt) => {
-                      const active = mockModule2Mode === opt.mode;
+                      const active = mockMode === opt.mode;
                       return (
                         <button
                           key={opt.mode}
                           type="button"
-                          onClick={() => setMockModule2Mode(opt.mode)}
+                          onClick={() => setMockMode(opt.mode)}
                           className={cn(
                             "spring-card relative rounded-[20px] border p-4 text-left transition-all",
                             active
@@ -966,6 +1027,103 @@ function PracticeBuilderInner() {
                       );
                     })}
                   </div>
+
+                  {mockMode === "FIXED" && (
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-bold text-slate-500">Module 2:</span>
+                      {(
+                        [
+                          { id: "FIXED_EASY", label: "Easy" },
+                          { id: "FIXED_HARD", label: "Hard" },
+                        ] as const
+                      ).map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setFixedTier(t.id)}
+                          className={cn(
+                            "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                            fixedTier === t.id
+                              ? "bg-blue-900 text-white shadow-sm"
+                              : "bg-white/80 text-slate-700 hover:bg-white"
+                          )}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {mockMode === "CUSTOM" && (
+                    <div className="mt-4 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-slate-500">Level:</span>
+                        {CUSTOM_LEVELS.map((lvl) => (
+                          <button
+                            key={lvl}
+                            type="button"
+                            onClick={() => setCustomLevel(lvl)}
+                            className={cn(
+                              "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                              customLevel === lvl
+                                ? "bg-blue-900 text-white shadow-sm"
+                                : "bg-white/80 text-slate-700 hover:bg-white"
+                            )}
+                          >
+                            {CUSTOM_LEVEL_LABELS[lvl]}
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        disabled={launching}
+                        onClick={handleLaunchCustomMock}
+                        className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-800 disabled:opacity-60"
+                      >
+                        {launching ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Play className="h-3.5 w-3.5 fill-white" />
+                        )}
+                        Start Custom Mock
+                      </button>
+                      <p className="text-[11px] text-slate-500">{eligibilityText}</p>
+                    </div>
+                  )}
+
+                  {mockMode !== "CUSTOM" && exams.length > 0 && (
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      <label
+                        htmlFor="mock-test-select"
+                        className="text-xs font-bold uppercase tracking-wider text-slate-500"
+                      >
+                        Test
+                      </label>
+                      <select
+                        id="mock-test-select"
+                        value={selectedExamId}
+                        onChange={(e) => setSelectedExamId(e.target.value)}
+                        className="rounded-full border border-white/70 bg-white/80 px-4 py-1.5 text-xs font-bold text-slate-800"
+                      >
+                        {exams.map((ex) => (
+                          <option key={ex.id} value={ex.id}>
+                            {ex.title}
+                            {ex.completedByMe ? " (Taken)" : ""}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        disabled={launching || !selectedExamId}
+                        onClick={() => handleLaunchFullMock()}
+                        className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-5 py-2 text-xs font-bold text-white shadow-sm hover:bg-blue-800 disabled:opacity-60"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-white" />
+                        Start Selected Mock
+                      </button>
+                      <p className="w-full text-[11px] text-slate-500">{eligibilityText}</p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="col-span-12 lg:col-span-4">
@@ -1013,14 +1171,12 @@ function PracticeBuilderInner() {
               </div>
             </LiquidGlassCard>
 
+            {mockMode !== "CUSTOM" && (
+            <>
             {/* Catalog Filter Tabs */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
               <div className="flex flex-wrap items-center gap-2">
-                {[
-                  { id: "ALL", label: "All Mock Exams" },
-                  { id: "NOVEMBER_2026", label: "November 2026 SAT (Forms A–D)" },
-                  { id: "BLUEBOOK", label: "Bluebook Official (4–11)" },
-                ].map((tab) => {
+                {categoryTabs.map((tab) => {
                   const active = examCategoryFilter === tab.id;
                   return (
                     <button
@@ -1040,14 +1196,12 @@ function PracticeBuilderInner() {
                 })}
               </div>
               <span className="text-xs font-medium text-slate-500">
-                {exams.filter((ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter).length} Exams Available
+                {visibleExams.length} Exams Available
               </span>
             </div>
 
             <div className="grid grid-cols-12 gap-6">
-            {exams
-              .filter((ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter)
-              .map((ex, idx) => {
+            {visibleExams.map((ex, idx) => {
               const latest = ex.attempts[0];
               const isInProgress =
                 latest && (latest.status === "IN_PROGRESS" || latest.status === "BREAK");
@@ -1067,6 +1221,11 @@ function PracticeBuilderInner() {
                             {ex.sourceLabel && (
                               <span className="rounded-full bg-slate-900/5 px-2.5 py-0.5 text-[10px] font-bold text-slate-700">
                                 {ex.sourceLabel}
+                              </span>
+                            )}
+                            {ex.completedByMe && (
+                              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                                Taken
                               </span>
                             )}
                             {ex.category === "NOVEMBER_2026" && (
@@ -1127,21 +1286,21 @@ function PracticeBuilderInner() {
               );
             })}
 
-            {exams.filter((ex) => examCategoryFilter === "ALL" || ex.category === examCategoryFilter).length === 0 && (
+            {visibleExams.length === 0 && (
               <div className="col-span-12">
                 <LiquidGlassCard className="p-8 text-center">
                   <p className="text-sm font-semibold text-slate-700">
                     No mock exams found for this category.
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
-                    {examCategoryFilter === "BLUEBOOK"
-                      ? "Place Bluebook Practice Test PDFs (4–11) into data/exam-pdfs/bluebook/ and run npm run import:exams to ingest them."
-                      : "Check other categories or try again later."}
+                    Check other categories or try again later.
                   </p>
                 </LiquidGlassCard>
               </div>
             )}
             </div>
+            </>
+            )}
           </div>
         )}
       </main>

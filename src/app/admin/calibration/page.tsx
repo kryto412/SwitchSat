@@ -22,7 +22,125 @@ interface CalibrationItem {
   calibrationFlag: "TOO_HARD_FOR_EASY" | "TOO_EASY_FOR_HARD" | null;
 }
 
+interface ErrorStats {
+  count: number;
+  meanError: number | null;
+  meanAbsError: number | null;
+}
+
+interface RealVsEstimateReport {
+  rows: {
+    userName: string;
+    testDate: string;
+    real: number;
+    estimate: number;
+    error: number;
+  }[];
+  summary: ErrorStats & { byBand: Record<string, ErrorStats> };
+}
+
+function fmt(n: number | null): string {
+  if (n === null) return "–";
+  return `${n > 0 ? "+" : ""}${n}`;
+}
+
+function RealVsEstimate() {
+  const [report, setReport] = useState<RealVsEstimateReport | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin/calibration?view=real-vs-estimate")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("failed"))))
+      .then((d) => setReport({ rows: d.rows ?? [], summary: d.summary }))
+      .catch(() => setFailed(true))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex h-48 items-center justify-center">
+        <Loader2 className="h-7 w-7 animate-spin text-blue-700" />
+      </div>
+    );
+  }
+  if (failed || !report) {
+    return (
+      <p className="py-10 text-center text-sm text-slate-500">
+        Could not load the report.
+      </p>
+    );
+  }
+  if (report.rows.length === 0) {
+    return (
+      <p className="py-10 text-center text-sm text-slate-500">
+        No real scores with a matching estimate yet.
+      </p>
+    );
+  }
+
+  const { summary } = report;
+  const bands: [string, ErrorStats][] = [
+    ["Overall", summary],
+    ...Object.entries(summary.byBand),
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th className="py-2 pr-3">Real score band</th>
+              <th className="py-2 pr-3 text-right">Count</th>
+              <th className="py-2 pr-3 text-right">Mean error</th>
+              <th className="py-2 text-right">Mean abs error</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200/70">
+            {bands.map(([label, s]) => (
+              <tr key={label}>
+                <td className="py-2 pr-3 font-semibold">{label}</td>
+                <td className="py-2 pr-3 text-right">{s.count}</td>
+                <td className="py-2 pr-3 text-right">{fmt(s.meanError)}</td>
+                <td className="py-2 text-right">
+                  {s.meanAbsError === null ? "–" : s.meanAbsError}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-xs sm:text-sm">
+          <thead>
+            <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th className="py-2 pr-3">Student</th>
+              <th className="py-2 pr-3">Test date</th>
+              <th className="py-2 pr-3 text-right">Real</th>
+              <th className="py-2 pr-3 text-right">Estimate</th>
+              <th className="py-2 text-right">Error</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200/70">
+            {report.rows.map((r, i) => (
+              <tr key={`${r.userName}-${r.testDate}-${i}`}>
+                <td className="py-2 pr-3 font-semibold">{r.userName}</td>
+                <td className="py-2 pr-3">{r.testDate.slice(0, 10)}</td>
+                <td className="py-2 pr-3 text-right">{r.real}</td>
+                <td className="py-2 pr-3 text-right">{r.estimate}</td>
+                <td className="py-2 text-right font-bold">{fmt(r.error)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export default function AdminCalibrationPage() {
+  const [view, setView] = useState<"questions" | "real">("questions");
   const [items, setItems] = useState<CalibrationItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [section, setSection] = useState("ALL");
@@ -53,6 +171,33 @@ export default function AdminCalibrationPage() {
 
         <AdminNav />
 
+        <div className="flex gap-2">
+          {(
+            [
+              ["questions", "Question calibration"],
+              ["real", "Real vs. estimate"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setView(key)}
+              className={`rounded-full px-4 py-2 text-xs font-semibold ${
+                view === key
+                  ? "bg-blue-900 text-white"
+                  : "border border-slate-300 bg-white/85 text-slate-700"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {view === "real" ? (
+          <div className="liquid-glass rounded-[28px] p-6">
+            <RealVsEstimate />
+          </div>
+        ) : (
         <div className="liquid-glass rounded-[28px] p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <select
@@ -133,6 +278,7 @@ export default function AdminCalibrationPage() {
             </div>
           )}
         </div>
+        )}
       </main>
     </div>
   );
