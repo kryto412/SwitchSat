@@ -22,6 +22,37 @@ import { safeJsonParse } from "@/lib/utils";
 import { decideScoreKind } from "@/lib/score-kind";
 import { SCORE_CURVE_VERSION } from "@/lib/score-curves";
 import { unreservedWhere } from "@/lib/question-pool";
+import { customMixFor, isCustomLevel } from "@/lib/custom-mock";
+
+type CustomMockFields = {
+  attemptType: string;
+  customDifficulty?: string | null;
+  rwModule1QuestionIdsJson?: string | null;
+  mathModule1QuestionIdsJson?: string | null;
+};
+
+/** CUSTOM_MOCK Module 1 ids for a section, or null (use the exam module). */
+function getModule1QuestionIds(
+  attempt: CustomMockFields,
+  section: "RW" | "MATH"
+): string[] | null {
+  if (attempt.attemptType !== "CUSTOM_MOCK") return null;
+  return safeJsonParse<string[]>(
+    (section === "RW"
+      ? attempt.rwModule1QuestionIdsJson
+      : attempt.mathModule1QuestionIdsJson) ?? "[]",
+    []
+  );
+}
+
+/** Module 2 difficulty mix for a CUSTOM_MOCK (undefined = default tier ratios). */
+function customModule2Mix(attempt: CustomMockFields) {
+  if (attempt.attemptType !== "CUSTOM_MOCK") return undefined;
+  const level = isCustomLevel(attempt.customDifficulty)
+    ? attempt.customDifficulty
+    : "STANDARD";
+  return customMixFor(level).m2 ?? undefined;
+}
 
 async function completionScoreFields(
   tx: any,
@@ -502,6 +533,16 @@ export async function submitAttemptStage(
           m.difficultyTier === tier
       );
 
+    const isCustomMock = attempt.attemptType === "CUSTOM_MOCK";
+    const loadModule1Questions = async (section: "RW" | "MATH") => {
+      const ids = getModule1QuestionIds(attempt, section);
+      if (ids === null) return findModule(section, 1, "BASE")?.questions ?? [];
+      return tx.question.findMany({
+        where: { id: { in: ids } },
+        select: { id: true, questionType: true, correctAnswer: true, difficulty: true },
+      });
+    };
+
     if (attempt.currentStage === "RW_M1") {
       let questions: Array<{ id: string; questionType: string; correctAnswer: string; difficulty: string }> = [];
       if (attempt.attemptType === "FULL_SECTION" && attempt.customQuestionIdsJson) {
@@ -511,8 +552,7 @@ export async function submitAttemptStage(
           select: { id: true, questionType: true, correctAnswer: true, difficulty: true },
         });
       } else {
-        const rwM1 = findModule("RW", 1, "BASE");
-        questions = rwM1?.questions ?? [];
+        questions = await loadModule1Questions("RW");
       }
       const correctCount = await gradeQuestionsInTx(questions);
 
@@ -531,14 +571,15 @@ export async function submitAttemptStage(
 
       // If pre-built Module 2 is short or empty (or FULL_SECTION), dynamically assemble Module 2
       let dynamicQuestionIds: string[] | null = null;
-      if (attempt.attemptType === "FULL_SECTION" || !nextMod || nextMod.questions.length < 15) {
+      if (attempt.attemptType === "FULL_SECTION" || isCustomMock || !nextMod || nextMod.questions.length < 15) {
         const usedIds = questions.map((q) => q.id);
         dynamicQuestionIds = await assembleDynamicModule2QuestionIds(
           tx,
           "RW",
           tier,
           usedIds,
-          attempt.examId
+          attempt.examId,
+          customModule2Mix(attempt)
         );
       }
 
@@ -656,8 +697,7 @@ export async function submitAttemptStage(
           select: { id: true, questionType: true, correctAnswer: true, difficulty: true },
         });
       } else {
-        const mathM1 = findModule("MATH", 1, "BASE");
-        questions = mathM1?.questions ?? [];
+        questions = await loadModule1Questions("MATH");
       }
       const correctCount = await gradeQuestionsInTx(questions);
 
@@ -675,14 +715,15 @@ export async function submitAttemptStage(
       const nextMod = findModule("MATH", 2, tier);
 
       let dynamicQuestionIds: string[] | null = null;
-      if (attempt.attemptType === "FULL_SECTION" || !nextMod || nextMod.questions.length < 15) {
+      if (attempt.attemptType === "FULL_SECTION" || isCustomMock || !nextMod || nextMod.questions.length < 15) {
         const usedIds = questions.map((q) => q.id);
         dynamicQuestionIds = await assembleDynamicModule2QuestionIds(
           tx,
           "MATH",
           tier,
           usedIds,
-          attempt.examId
+          attempt.examId,
+          customModule2Mix(attempt)
         );
       }
 
@@ -761,7 +802,7 @@ export async function submitAttemptStage(
       }
 
       const rwTier = attempt.rwModule2Tier === "HARD" ? "HARD" : "EASY";
-      const rwM1 = findModule("RW", 1, "BASE");
+      const rwM1Questions = await loadModule1Questions("RW");
       let rwM2Questions: Array<{ id: string; questionType: string; correctAnswer: string; difficulty: string }> = [];
       if (attempt.rwModule2QuestionIdsJson) {
         const ids = safeJsonParse<string[]>(attempt.rwModule2QuestionIdsJson, []);
@@ -773,10 +814,10 @@ export async function submitAttemptStage(
         const rwM2 = findModule("RW", 2, rwTier);
         rwM2Questions = rwM2?.questions ?? [];
       }
-      const mathM1 = findModule("MATH", 1, "BASE");
+      const mathM1Questions = await loadModule1Questions("MATH");
 
-      const allRwQuestions = [...(rwM1?.questions ?? []), ...rwM2Questions];
-      const allMathQuestions = [...(mathM1?.questions ?? []), ...mathM2Questions];
+      const allRwQuestions = [...rwM1Questions, ...rwM2Questions];
+      const allMathQuestions = [...mathM1Questions, ...mathM2Questions];
 
       const refreshedAnswers = await tx.userAnswer.findMany({
         where: { attemptId: attempt.id },
@@ -851,17 +892,21 @@ export async function getAttemptState(
   const isMathM2WithDynamic =
     attempt.currentStage === "MATH_M2" && Boolean(attempt.mathModule2QuestionIdsJson);
 
+  const usesCustomQuestionIds =
+    (attempt.attemptType === "SINGLE_MODULE" || attempt.attemptType === "FULL_SECTION") &&
+    Boolean(attempt.customQuestionIdsJson);
+  const customMockM1Ids =
+    attempt.currentStage === "RW_M1" || attempt.currentStage === "MATH_M1"
+      ? getModule1QuestionIds(attempt, attempt.currentStage === "RW_M1" ? "RW" : "MATH")
+      : null;
   const isRwM1WithCustom =
-    attempt.currentStage === "RW_M1" &&
-    (attempt.attemptType === "SINGLE_MODULE" || attempt.attemptType === "FULL_SECTION") &&
-    Boolean(attempt.customQuestionIdsJson);
+    attempt.currentStage === "RW_M1" && (usesCustomQuestionIds || customMockM1Ids !== null);
   const isMathM1WithCustom =
-    attempt.currentStage === "MATH_M1" &&
-    (attempt.attemptType === "SINGLE_MODULE" || attempt.attemptType === "FULL_SECTION") &&
-    Boolean(attempt.customQuestionIdsJson);
+    attempt.currentStage === "MATH_M1" && (usesCustomQuestionIds || customMockM1Ids !== null);
 
   if (isRwM1WithCustom || isMathM1WithCustom) {
-    const customIds = safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
+    const customIds =
+      customMockM1Ids ?? safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
     const rawQs = await prisma.question.findMany({
       where: { id: { in: customIds } },
       select: ACTIVE_QUESTION_SELECT,
@@ -951,12 +996,15 @@ export async function getAttemptState(
     rwModule1WeightedPct: isCompleted ? attempt.rwModule1WeightedPct : null,
     mathModule1RawScore: isCompleted ? attempt.mathModule1RawScore : null,
     mathModule1WeightedPct: isCompleted ? attempt.mathModule1WeightedPct : null,
-    exam: attempt.exam ?? {
+    exam: attempt.exam ?? (attempt.attemptType === "CUSTOM_MOCK" ? {
+      id: "custom-mock",
+      title: `Custom Mock (${attempt.customDifficulty ?? "STANDARD"})`,
+    } : {
       id: "single-module",
       title: `Single Module Test: ${
         attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"
       } (${attempt.singleModuleTier ?? "BASE"})`,
-    },
+    }),
   };
 
   return {
