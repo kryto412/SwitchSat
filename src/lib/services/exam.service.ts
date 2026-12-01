@@ -19,6 +19,42 @@ import {
   serializeActiveQuestion,
 } from "@/lib/serializers";
 import { safeJsonParse } from "@/lib/utils";
+import { decideScoreKind } from "@/lib/score-kind";
+import { SCORE_CURVE_VERSION } from "@/lib/score-curves";
+
+async function completionScoreFields(
+  tx: any,
+  attempt: {
+    id: string;
+    userId: string;
+    examId: string | null;
+    attemptType: string;
+    module2Mode: string;
+    examMode: string;
+    exam?: { category?: string | null } | null;
+  }
+) {
+  const earlier = attempt.examId
+    ? await tx.testAttempt.count({
+        where: {
+          userId: attempt.userId,
+          examId: attempt.examId,
+          status: "COMPLETED",
+          id: { not: attempt.id },
+        },
+      })
+    : 0;
+  return {
+    scoreCurveVersion: SCORE_CURVE_VERSION,
+    scoreKind: decideScoreKind({
+      attemptType: attempt.attemptType,
+      module2Mode: attempt.module2Mode,
+      examMode: attempt.examMode,
+      examCategory: attempt.exam?.category ?? null,
+      hasEarlierCompletedOnSameExam: earlier > 0,
+    }),
+  };
+}
 
 /**
  * Dynamically assembles Module 2 question IDs following real DSAT difficulty ratios
@@ -436,6 +472,7 @@ export async function submitAttemptStage(
         data: {
           status: "COMPLETED",
           currentStage: "DONE",
+          ...(await completionScoreFields(tx, attempt)),
           stageTimeRemainingSec: 0,
           rwScore: attempt.singleModuleSection === "RW" ? sectionScore : null,
           mathScore: attempt.singleModuleSection === "MATH" ? sectionScore : null,
@@ -562,6 +599,7 @@ export async function submitAttemptStage(
           data: {
             status: "COMPLETED",
             currentStage: "DONE",
+            ...(await completionScoreFields(tx, attempt)),
             stageTimeRemainingSec: 0,
             rwScore,
             mathScore: null,
@@ -705,6 +743,7 @@ export async function submitAttemptStage(
           data: {
             status: "COMPLETED",
             currentStage: "DONE",
+            ...(await completionScoreFields(tx, attempt)),
             stageTimeRemainingSec: 0,
             rwScore: null,
             mathScore,
@@ -758,6 +797,7 @@ export async function submitAttemptStage(
         data: {
           status: "COMPLETED",
           currentStage: "DONE",
+          ...(await completionScoreFields(tx, attempt)),
           stageTimeRemainingSec: 0,
           rwScore,
           mathScore,
