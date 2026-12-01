@@ -86,7 +86,12 @@ async function main() {
         mathScore: true,
         totalScore: true,
         ...(newColumns
-          ? { rwModule1QuestionIdsJson: true, mathModule1QuestionIdsJson: true }
+          ? {
+              rwModule1QuestionIdsJson: true,
+              mathModule1QuestionIdsJson: true,
+              scoreKind: true,
+              scoreCurveVersion: true,
+            }
           : {}),
         exam: {
           select: {
@@ -112,12 +117,21 @@ async function main() {
     fs.writeFileSync(
       backupPath,
       JSON.stringify(
-        attempts.map((a) => ({
-          id: a.id,
-          rwScore: a.rwScore,
-          mathScore: a.mathScore,
-          totalScore: a.totalScore,
-        })),
+        attempts.map((a) => {
+          const old = a as typeof a & {
+            scoreKind?: string | null;
+            scoreCurveVersion?: string | null;
+          };
+          return {
+            id: a.id,
+            rwScore: a.rwScore,
+            mathScore: a.mathScore,
+            totalScore: a.totalScore,
+            // Null when the columns don't exist in the DB yet (dry run only).
+            scoreKind: newColumns ? (old.scoreKind ?? null) : null,
+            scoreCurveVersion: newColumns ? (old.scoreCurveVersion ?? null) : null,
+          };
+        }),
         null,
         2
       )
