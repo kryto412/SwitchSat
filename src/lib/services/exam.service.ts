@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { ApiError } from "@/lib/api-utils";
+import { customLevelLabel } from "@/lib/mock-ui";
 import {
   BREAK_TIME_LIMIT_SECONDS,
   MATH_TIME_LIMIT_SECONDS,
@@ -1008,7 +1009,7 @@ export async function getAttemptState(
     mathModule1WeightedPct: isCompleted ? attempt.mathModule1WeightedPct : null,
     exam: attempt.exam ?? (attempt.attemptType === "CUSTOM_MOCK" ? {
       id: "custom-mock",
-      title: `Custom Mock (${attempt.customDifficulty ?? "STANDARD"})`,
+      title: `Custom Mock: ${customLevelLabel(attempt.customDifficulty) ?? "Standard"}`,
     } : {
       id: "single-module",
       title: `Single Module Test: ${
