@@ -21,6 +21,7 @@ import {
 import { safeJsonParse } from "@/lib/utils";
 import { decideScoreKind } from "@/lib/score-kind";
 import { SCORE_CURVE_VERSION } from "@/lib/score-curves";
+import { unreservedWhere } from "@/lib/question-pool";
 
 async function completionScoreFields(
   tx: any,
@@ -67,43 +68,45 @@ export async function assembleDynamicModule2QuestionIds(
   section: "RW" | "MATH",
   tier: "EASY" | "HARD",
   excludeQuestionIds: string[],
-  examId?: string | null
+  examId?: string | null,
+  mix?: { EASY: number; MEDIUM: number; HARD: number }
 ): Promise<string[]> {
   const targetCount = section === "RW" ? 27 : 22;
 
-  // Real DSAT targets
-  const targetEasy = tier === "HARD"
-    ? Math.max(1, Math.round(targetCount * 0.10))
-    : Math.max(1, Math.round(targetCount * 0.55));
-  const targetMed = Math.max(1, Math.round(targetCount * 0.35));
-  const targetHard = targetCount - targetEasy - targetMed;
+  // Real DSAT targets by default; an explicit mix overrides the tier ratios.
+  const targetEasy = mix
+    ? Math.round(targetCount * mix.EASY)
+    : tier === "HARD"
+      ? Math.max(1, Math.round(targetCount * 0.10))
+      : Math.max(1, Math.round(targetCount * 0.55));
+  const targetMed = mix
+    ? Math.round(targetCount * mix.MEDIUM)
+    : Math.max(1, Math.round(targetCount * 0.35));
+  const targetHard = Math.max(0, targetCount - targetEasy - targetMed);
 
   const [easyPool, medPool, hardPool] = await Promise.all([
     tx.question.findMany({
-      where: {
+      where: unreservedWhere({
         section,
         difficulty: "EASY",
-        status: "PUBLISHED",
         id: { notIn: excludeQuestionIds },
-      },
+      }),
       select: { id: true, domain: true },
     }),
     tx.question.findMany({
-      where: {
+      where: unreservedWhere({
         section,
         difficulty: "MEDIUM",
-        status: "PUBLISHED",
         id: { notIn: excludeQuestionIds },
-      },
+      }),
       select: { id: true, domain: true },
     }),
     tx.question.findMany({
-      where: {
+      where: unreservedWhere({
         section,
         difficulty: "HARD",
-        status: "PUBLISHED",
         id: { notIn: excludeQuestionIds },
-      },
+      }),
       select: { id: true, domain: true },
     }),
   ]);
@@ -120,6 +123,7 @@ export async function assembleDynamicModule2QuestionIds(
   const selectedIds = new Set<string>();
 
   const pickFromPool = (pool: Array<{ id: string }>, count: number) => {
+    if (selectedIds.size >= count) return;
     const shuffled = shuffle(pool);
     for (const q of shuffled) {
       if (selectedIds.size >= targetCount) break;

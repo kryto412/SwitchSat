@@ -15,6 +15,7 @@ import {
   serializeActiveQuestion,
 } from "@/lib/serializers";
 import { safeJsonParse } from "@/lib/utils";
+import { unreservedWhere } from "@/lib/question-pool";
 
 export async function getPracticeCounts(params: {
   userId: string;
@@ -35,7 +36,7 @@ export async function getPracticeCounts(params: {
     new Set(userAnswers.filter((a) => a.isCorrect === false).map((a) => a.questionId))
   );
 
-  const baseWhere: Record<string, unknown> = { section, status: "PUBLISHED" };
+  const baseWhere: Record<string, unknown> = { section };
   if (filterMode === "unseen" && seenIds.length > 0) {
     baseWhere.id = { notIn: seenIds };
   } else if (filterMode === "mistakes") {
@@ -56,17 +57,17 @@ export async function getPracticeCounts(params: {
   const [domainGroups, skillGroups, diffGroups] = await Promise.all([
     prisma.question.groupBy({
       by: ["domain"],
-      where: baseWhere,
+      where: unreservedWhere(baseWhere),
       _count: { _all: true },
     }),
     prisma.question.groupBy({
       by: ["skill"],
-      where: { ...baseWhere, domain: { in: activeDomains } },
+      where: unreservedWhere({ ...baseWhere, domain: { in: activeDomains } }),
       _count: { _all: true },
     }),
     prisma.question.groupBy({
       by: ["difficulty"],
-      where: diffWhere,
+      where: unreservedWhere(diffWhere),
       _count: { _all: true },
     }),
   ]);
@@ -127,7 +128,6 @@ export async function startPracticeDrill(
 
   const where: Record<string, unknown> = {
     section: input.section,
-    status: "PUBLISHED",
     difficulty: { in: input.difficulties },
   };
   if (input.domains.length > 0) where.domain = { in: input.domains };
@@ -135,7 +135,7 @@ export async function startPracticeDrill(
   if (input.filterMode === "mistakes") where.id = { in: mistakeIds };
 
   const candidates = await prisma.question.findMany({
-    where,
+    where: unreservedWhere(where),
     select: { id: true },
   });
 
@@ -229,7 +229,7 @@ export async function startFullSectionAdaptive(
   const seenIds = new Set(userAnswers.map((a) => a.questionId));
 
   const allSectionQuestions = await prisma.question.findMany({
-    where: { section: input.section, status: "PUBLISHED" },
+    where: unreservedWhere({ section: input.section }),
     select: { id: true, difficulty: true },
   });
 
@@ -318,7 +318,7 @@ export async function startSingleModule(
   const seenIds = new Set(userAnswers.map((a) => a.questionId));
 
   const allSectionQuestions = await prisma.question.findMany({
-    where: { section: input.section, status: "PUBLISHED" },
+    where: unreservedWhere({ section: input.section }),
     select: { id: true, difficulty: true },
   });
 
