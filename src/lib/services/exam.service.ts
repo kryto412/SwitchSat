@@ -22,7 +22,7 @@ import { safeJsonParse } from "@/lib/utils";
 import { decideScoreKind } from "@/lib/score-kind";
 import { SCORE_CURVE_VERSION } from "@/lib/score-curves";
 import { unreservedWhere } from "@/lib/question-pool";
-import { customMixFor, isCustomLevel } from "@/lib/custom-mock";
+import { customMixFor, isCustomLevel, pickByMix } from "@/lib/custom-mock";
 
 type CustomMockFields = {
   attemptType: string;
@@ -141,6 +141,16 @@ export async function assembleDynamicModule2QuestionIds(
       select: { id: true, domain: true },
     }),
   ]);
+
+  // An explicit mix fills shortages in difficulty order (nearest harder, then easier).
+  if (mix) {
+    const tagged = [
+      ...easyPool.map((q: { id: string }) => ({ id: q.id, difficulty: "EASY" })),
+      ...medPool.map((q: { id: string }) => ({ id: q.id, difficulty: "MEDIUM" })),
+      ...hardPool.map((q: { id: string }) => ({ id: q.id, difficulty: "HARD" })),
+    ];
+    return pickByMix(tagged, targetCount, mix, new Set(), Math.random);
+  }
 
   const shuffle = <T>(arr: T[]): T[] => {
     const copy = [...arr];

@@ -328,3 +328,27 @@ describe("CUSTOM_MOCK stage flow", () => {
     for (const id of [...rwM1, ...rwM2, ...mathM1, ...mathM2]) expect(graded).toContain(id);
   });
 });
+
+describe("CUSTOM_MOCK Module 2 with a small HARD bank", () => {
+  it("CHALLENGE RW M2 spills the HARD shortage into MEDIUM, never EASY", async () => {
+    for (let run = 0; run < 10; run++) {
+      // 25 RW HARD: M1 takes 19, leaving 6 for an M2 that wants 22 HARD
+      const fake = makeDb(
+        bank().filter(
+          (q) =>
+            !(q.section === "RW" && q.difficulty === "HARD" && Number(q.id.split("-")[2]) >= 25)
+        )
+      );
+      db.prisma = fake.client;
+      const attempt = await startCustomMock("u1", { level: "CHALLENGE", examMode: "STRICT" });
+      const rwM1: string[] = JSON.parse(attempt.rwModule1QuestionIdsJson!);
+      await submitAttemptStage(attempt.id, "u1", "RW_M1");
+      const rwM2: string[] = JSON.parse(fake.attempts.get(attempt.id).rwModule2QuestionIdsJson);
+      expect(rwM2).toHaveLength(27);
+      expect(new Set(rwM2).size).toBe(27);
+      expect(rwM2.some((id) => rwM1.includes(id))).toBe(false);
+      expect(rwM2.filter((id) => id.includes("EASY"))).toHaveLength(0);
+      expect(rwM2.filter((id) => id.includes("HARD"))).toHaveLength(6);
+    }
+  });
+});
