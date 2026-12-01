@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  estimateEligibility,
   customLevelLabel,
   pickDefaultMockId,
   scoreBadgeText,
@@ -61,5 +62,41 @@ describe("scoreBadgeText", () => {
     expect(scoreBadgeText("ESTIMATE").text).toBe("Score estimate");
     expect(scoreBadgeText("PRACTICE").text).toBe("Practice score — not an estimate");
     expect(scoreBadgeText(undefined).estimate).toBe(false);
+  });
+});
+
+describe("estimateEligibility", () => {
+  const base = {
+    examCategory: R,
+    completedByMe: false,
+    mockMode: "ADAPTIVE" as const,
+    examMode: "STRICT" as const,
+  };
+  it("counts for a fresh adaptive strict realistic mock", () => {
+    expect(estimateEligibility(base)).toEqual({ counts: true, reason: null });
+  });
+  it("explains a retake", () => {
+    expect(estimateEligibility({ ...base, completedByMe: true })).toEqual({
+      counts: false,
+      reason: "you've already completed this mock",
+    });
+  });
+  it("explains flexible mode", () => {
+    expect(estimateEligibility({ ...base, examMode: "FLEXIBLE" }).reason).toBe("Flexible mode");
+  });
+  it("explains fixed module 2", () => {
+    expect(estimateEligibility({ ...base, mockMode: "FIXED" }).reason).toBe("Fixed Module 2");
+  });
+  it("explains non-realistic tests", () => {
+    expect(estimateEligibility({ ...base, examCategory: "OFFICIAL_PRACTICE" })).toEqual({
+      counts: false,
+      reason: "this test isn't a realistic mock",
+    });
+    expect(estimateEligibility({ ...base, examCategory: null }).reason).toBe(
+      "this test isn't a realistic mock"
+    );
+  });
+  it("explains custom difficulty", () => {
+    expect(estimateEligibility({ ...base, mockMode: "CUSTOM" }).reason).toBe("custom difficulty");
   });
 });

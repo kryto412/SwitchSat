@@ -27,6 +27,7 @@ import { CUSTOM_LEVELS, type CustomLevel } from "@/lib/custom-mock";
 import {
   CUSTOM_LEVEL_LABELS,
   REALISTIC_CATEGORY,
+  estimateEligibility,
   pickDefaultMockId,
   sortMocksRealisticFirst,
 } from "@/lib/mock-ui";
@@ -106,6 +107,16 @@ function PracticeBuilderInner() {
   const mockModule2Mode: "ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY" =
     mockMode === "FIXED" ? fixedTier : "ADAPTIVE";
   const [mockExamMode, setMockExamMode] = useState<"STRICT" | "FLEXIBLE">("STRICT");
+
+  const eligibility = estimateEligibility({
+    examCategory: exams.find((e) => e.id === selectedExamId)?.category ?? null,
+    completedByMe: exams.find((e) => e.id === selectedExamId)?.completedByMe ?? false,
+    mockMode,
+    examMode: mockExamMode,
+  });
+  const eligibilityText = eligibility.counts
+    ? "This attempt will count toward your score estimate"
+    : `This attempt won't count toward your estimate: ${eligibility.reason}`;
 
   const [launching, setLaunching] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -963,7 +974,7 @@ function PracticeBuilderInner() {
                         {
                           mode: "ADAPTIVE",
                           title: "Realistic – Adaptive",
-                          desc: "Counts toward your score estimate",
+                          desc: "Adaptive Module 2, like the real test. Eligible for your score estimate.",
                           badge: "Recommended",
                         },
                         {
@@ -1076,6 +1087,7 @@ function PracticeBuilderInner() {
                         )}
                         Start Custom Mock
                       </button>
+                      <p className="text-[11px] text-slate-500">{eligibilityText}</p>
                     </div>
                   )}
 
@@ -1109,6 +1121,7 @@ function PracticeBuilderInner() {
                         <Play className="h-3.5 w-3.5 fill-white" />
                         Start Selected Mock
                       </button>
+                      <p className="w-full text-[11px] text-slate-500">{eligibilityText}</p>
                     </div>
                   )}
                 </div>
