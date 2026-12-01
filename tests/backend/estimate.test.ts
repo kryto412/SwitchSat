@@ -4,6 +4,7 @@ import {
   estimateBefore,
   isGuestEmail,
   realScoreSchema,
+  summarizeErrors,
 } from "@/lib/estimate";
 
 const day = (n: number) => new Date(Date.UTC(2026, 5, 1) + n * 86400000);
@@ -95,5 +96,41 @@ describe("isGuestEmail", () => {
     expect(isGuestEmail("a@example.com")).toBe(false);
     expect(isGuestEmail(null)).toBe(false);
     expect(isGuestEmail(undefined)).toBe(false);
+  });
+});
+
+describe("summarizeErrors", () => {
+  it("summarizes errors overall and by real-score band", () => {
+    const s = summarizeErrors([
+      { real: 1200, estimate: 1250 },
+      { real: 1400, estimate: 1380 },
+      { real: 950, estimate: 1000 },
+    ]);
+    expect(s.count).toBe(3);
+    expect(s.meanError).toBeCloseTo(26.67, 2);
+    expect(s.meanAbsError).toBe(40);
+    expect(s.byBand["<1000"]).toEqual({ count: 1, meanError: 50, meanAbsError: 50 });
+    expect(s.byBand["1000-1290"]).toEqual({ count: 1, meanError: 50, meanAbsError: 50 });
+    expect(s.byBand["1300+"]).toEqual({ count: 1, meanError: -20, meanAbsError: 20 });
+  });
+
+  it("reports null means for empty input and empty bands", () => {
+    const empty = summarizeErrors([]);
+    expect(empty.count).toBe(0);
+    expect(empty.meanError).toBeNull();
+    expect(empty.meanAbsError).toBeNull();
+    expect(empty.byBand["1300+"]).toEqual({ count: 0, meanError: null, meanAbsError: null });
+  });
+
+  it("uses inclusive band boundaries on the real score", () => {
+    const s = summarizeErrors([
+      { real: 999, estimate: 999 },
+      { real: 1000, estimate: 1000 },
+      { real: 1290, estimate: 1290 },
+      { real: 1300, estimate: 1300 },
+    ]);
+    expect(s.byBand["<1000"].count).toBe(1);
+    expect(s.byBand["1000-1290"].count).toBe(2);
+    expect(s.byBand["1300+"].count).toBe(1);
   });
 });

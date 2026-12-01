@@ -1,4 +1,10 @@
 import { prisma } from "@/lib/prisma";
+import {
+  estimateBefore,
+  isGuestEmail,
+  summarizeErrors,
+  type EstimateAttempt,
+} from "@/lib/estimate";
 import { SAT_TAXONOMY, type SatSection } from "@/lib/sat-taxonomy";
 
 export async function getAdminAnalyticsOverview() {
@@ -248,4 +254,67 @@ export async function getQuestionCalibration(params: {
   });
 
   return items.slice(0, 100);
+}
+
+export async function getRealVsEstimateReport() {
+  const realScores = await prisma.realSatScore.findMany({
+    orderBy: { testDate: "desc" },
+    select: {
+      userId: true,
+      testDate: true,
+      totalScore: true,
+      user: { select: { name: true, email: true } },
+    },
+  });
+
+  const eligible = realScores.filter((r) => !isGuestEmail(r.user.email));
+  const userIds = Array.from(new Set(eligible.map((r) => r.userId)));
+
+  const attempts =
+    userIds.length === 0
+      ? []
+      : await prisma.testAttempt.findMany({
+          where: {
+            userId: { in: userIds },
+            scoreKind: "ESTIMATE",
+            status: "COMPLETED",
+            totalScore: { not: null },
+            completedAt: { not: null },
+          },
+          select: { userId: true, totalScore: true, completedAt: true },
+        });
+
+  const byUser = new Map<string, EstimateAttempt[]>();
+  for (const a of attempts) {
+    if (a.totalScore === null || a.completedAt === null) continue;
+    const list = byUser.get(a.userId) ?? [];
+    list.push({ totalScore: a.totalScore, completedAt: a.completedAt });
+    byUser.set(a.userId, list);
+  }
+
+  const rows: {
+    userName: string;
+    testDate: Date;
+    real: number;
+    estimate: number;
+    error: number;
+  }[] = [];
+  for (const r of eligible) {
+    const est = estimateBefore(r.testDate, byUser.get(r.userId) ?? []);
+    if (!est) continue;
+    rows.push({
+      userName: r.user.name || r.user.email,
+      testDate: r.testDate,
+      real: r.totalScore,
+      estimate: est.score,
+      error: est.score - r.totalScore,
+    });
+  }
+
+  return {
+    rows,
+    summary: summarizeErrors(
+      rows.map((x) => ({ real: x.real, estimate: x.estimate }))
+    ),
+  };
 }
