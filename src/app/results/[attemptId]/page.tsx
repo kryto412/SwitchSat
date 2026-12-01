@@ -18,6 +18,7 @@ import { MathMarkdown } from "@/components/MathMarkdown";
 import { PassageHighlighter } from "@/components/exam/PassageHighlighter";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { cn, safeJsonParse } from "@/lib/utils";
+import { customLevelLabel, scoreBadgeText } from "@/lib/mock-ui";
 import type { MCQOption, PassageHighlight } from "@/lib/constants";
 
 interface ResultAnswer {
@@ -52,6 +53,8 @@ interface ResultAnswer {
 interface ResultAttempt {
   id: string;
   attemptType: string;
+  scoreKind?: string;
+  customDifficulty?: string | null;
   singleModuleSection: string | null;
   singleModuleTier: string | null;
   module2Mode: string | null;
@@ -142,6 +145,11 @@ export default function ResultsPage() {
     );
   }
 
+  const isFullMockType =
+    attempt.attemptType === "FULL_MOCK" || attempt.attemptType === "CUSTOM_MOCK";
+  const customLabel = customLevelLabel(attempt.customDifficulty);
+  const badge = scoreBadgeText(attempt.scoreKind);
+
   return (
     <div className="relative min-h-screen">
       <AmbientBackdrop />
@@ -159,7 +167,9 @@ export default function ResultsPage() {
             </Link>
             <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-blue-950">
               {attempt.exam?.title ??
-                (attempt.attemptType === "FULL_SECTION"
+                (attempt.attemptType === "CUSTOM_MOCK"
+                  ? `Custom Mock${customLabel ? `: ${customLabel}` : ""}`
+                  : attempt.attemptType === "FULL_SECTION"
                   ? `Full Section Report: ${
                       attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"
                     }`
@@ -168,6 +178,25 @@ export default function ResultsPage() {
                     }`)}{" "}
               — Score Report
             </h1>
+            {isFullMockType && (
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <span
+                  className={cn(
+                    "rounded-full px-3 py-1 text-xs font-bold",
+                    badge.estimate
+                      ? "bg-emerald-500/15 text-emerald-800"
+                      : "bg-slate-900/5 text-slate-700"
+                  )}
+                >
+                  {badge.text}
+                </span>
+                {customLabel && (
+                  <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-800">
+                    Custom: {customLabel}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
 
           <span
@@ -396,7 +425,7 @@ export default function ResultsPage() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {(attempt.attemptType === "FULL_MOCK" || attempt.singleModuleSection === "RW") && (
+              {(isFullMockType || attempt.singleModuleSection === "RW") && (
                 <div className={cn(
                   "rounded-[20px] border border-slate-200/80 bg-white/70 p-4",
                   attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
@@ -421,7 +450,7 @@ export default function ResultsPage() {
                 </div>
               )}
 
-              {(attempt.attemptType === "FULL_MOCK" || attempt.singleModuleSection === "MATH") && (
+              {(isFullMockType || attempt.singleModuleSection === "MATH") && (
                 <div className={cn(
                   "rounded-[20px] border border-slate-200/80 bg-white/70 p-4",
                   attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"

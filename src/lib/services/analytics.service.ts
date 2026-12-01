@@ -231,6 +231,21 @@ export async function getAttemptResults(
       (a, b) =>
         (indexMap.get(a.questionId) ?? 9999) - (indexMap.get(b.questionId) ?? 9999)
     );
+  } else if (attempt.attemptType === "CUSTOM_MOCK") {
+    // Custom mock questions have no exam module: order RW then Math, Module 1 before Module 2.
+    const parse = (json: string | null) => safeJsonParse<string[]>(json ?? "[]", []);
+    const rank = new Map<string, number>();
+    [
+      parse(attempt.rwModule1QuestionIdsJson),
+      parse(attempt.rwModule2QuestionIdsJson),
+      parse(attempt.mathModule1QuestionIdsJson),
+      parse(attempt.mathModule2QuestionIdsJson),
+    ]
+      .flat()
+      .forEach((id, i) => rank.set(id, i));
+    sortedAnswers.sort(
+      (a, b) => (rank.get(a.questionId) ?? 9999) - (rank.get(b.questionId) ?? 9999)
+    );
   } else {
     sortedAnswers.sort((a, b) => {
       const secOrder = (s: string) => (s === "RW" ? 0 : 1);
