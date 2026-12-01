@@ -238,6 +238,14 @@ export async function getAttemptResults(
     throw new ApiError("NOT_FOUND", "Results not found.", 404);
   }
 
+  if (attempt.status !== "COMPLETED" && userRole !== "ADMIN") {
+    throw new ApiError(
+      "ATTEMPT_NOT_COMPLETE",
+      "Results are available after you finish the test.",
+      409
+    );
+  }
+
   const sortedAnswers = [...attempt.answers];
   if (
     (attempt.attemptType === "SINGLE_MODULE" || attempt.attemptType === "FULL_SECTION") &&

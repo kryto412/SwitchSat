@@ -78,6 +78,7 @@ export default function ResultsPage() {
   const params = useParams<{ attemptId: string }>();
   const [attempt, setAttempt] = useState<ResultAttempt | null>(null);
   const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const [sectionFilter, setSectionFilter] = useState<"ALL" | "RW" | "MATH">("ALL");
   const [statusFilter, setStatusFilter] = useState<"ALL" | "CORRECT" | "INCORRECT" | "FLAGGED">("ALL");
@@ -90,6 +91,11 @@ export default function ResultsPage() {
       if (res.ok) {
         const data = await res.json();
         setAttempt(data.attempt);
+      } else if (res.status === 409) {
+        const data = await res.json().catch(() => null);
+        setNotice(
+          data?.error ?? "Results are available after you finish the test."
+        );
       }
       setLoading(false);
     }
@@ -136,7 +142,7 @@ export default function ResultsPage() {
       <div className="min-h-screen bg-slate-50">
         <AppNavbar />
         <div className="mx-auto max-w-4xl px-4 py-12 text-center">
-          <p className="text-slate-600">Test report not found.</p>
+          <p className="text-slate-600">{notice ?? "Test report not found."}</p>
           <Link href="/dashboard" className="mt-4 inline-block text-sm font-semibold text-blue-700">
             Back to Dashboard
           </Link>
