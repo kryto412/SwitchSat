@@ -252,10 +252,15 @@ async function main() {
                   m.section === "RW" ? RW_TIME_LIMIT_SECONDS : MATH_TIME_LIMIT_SECONDS,
               },
             });
-            await tx.question.updateMany({
-              where: { id: { in: m.questionIds } },
+            const assigned = await tx.question.updateMany({
+              where: { id: { in: m.questionIds }, moduleId: null },
               data: { moduleId: mod.id },
             });
+            if (assigned.count !== m.questionIds.length) {
+              throw new Error(
+                `${formCode} ${m.section} module ${m.moduleNumber}: assigned ${assigned.count} of ${m.questionIds.length} questions (some already belong to a module); rolling back this mock`
+              );
+            }
             for (let k = 0; k < m.questionIds.length; k++) {
               await tx.question.update({
                 where: { id: m.questionIds[k] },
