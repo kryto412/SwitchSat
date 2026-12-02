@@ -128,6 +128,10 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
    - Light mode is now a white page with dark-navy text and navy buttons, built on a navy-tinted grey scale.
    - Dashboard fixes: the greeting falls back to "Welcome back" when there is no name and otherwise uses the first name. Removed a stray dash ("realistic – adaptive"). Domain mastery shows a hint when it is empty.
 
+6. **System theme removed; real-score form checks.**
+   - The theme menu now offers Dark, Light, Neon blue and Violet. Anyone who had System saved gets Dark.
+   - The "Took the real SAT?" form now accepts each section only as a number from 200 to 800 ending in 0. Bad values show a message under the field. The total shows only when both sections are valid, so it can't go above 1600, and Save stays off until then. The server already rejected these values.
+
 ## Open items
 
 - Merge PR #1 so `main` matches what is deployed. (Done.)

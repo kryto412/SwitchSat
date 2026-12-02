@@ -30,7 +30,7 @@ import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { cn } from "@/lib/utils";
-import { isGuestEmail } from "@/lib/estimate";
+import { isGuestEmail, sectionScoreError } from "@/lib/estimate";
 
 interface AnalyticsData {
   user: {
@@ -116,6 +116,11 @@ export default function DashboardPage() {
   const [startingExamId, setStartingExamId] = useState<string | null>(null);
   const [examError, setExamError] = useState<string | null>(null);
   const [realForm, setRealForm] = useState({ testDate: "", rwScore: "", mathScore: "" });
+  // Each section is 200–800 in steps of 10, so the total can't pass 1600.
+  const rwScoreError = sectionScoreError(realForm.rwScore);
+  const mathScoreError = sectionScoreError(realForm.mathScore);
+  const scoresValid =
+    realForm.rwScore !== "" && realForm.mathScore !== "" && !rwScoreError && !mathScoreError;
   const [realSaving, setRealSaving] = useState(false);
   const [realError, setRealError] = useState<string | null>(null);
 
@@ -142,6 +147,10 @@ export default function DashboardPage() {
   async function submitRealScore(e: React.FormEvent) {
     e.preventDefault();
     setRealError(null);
+    if (!scoresValid) {
+      setRealError("Enter each section score between 200 and 800, ending in 0.");
+      return;
+    }
     const rwScore = Number(realForm.rwScore);
     const mathScore = Number(realForm.mathScore);
     setRealSaving(true);
@@ -366,42 +375,56 @@ export default function DashboardPage() {
                     <label className="text-xs font-medium text-zinc-400">
                       Reading &amp; Writing
                       <input
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
                         required
-                        min={200}
-                        max={800}
-                        step={10}
+                        placeholder="200–800"
+                        maxLength={3}
                         value={realForm.rwScore}
+                        aria-invalid={!!rwScoreError}
+                        aria-describedby="rwScore-error"
                         onChange={(e) =>
-                          setRealForm({ ...realForm, rwScore: e.target.value })
+                          setRealForm({ ...realForm, rwScore: e.target.value.replace(/D/g, "").slice(0, 3) })
                         }
-                        className="mt-1 block w-32 rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2 text-sm"
+                        className={cn(
+                          "mt-1 block w-32 rounded-xl border bg-zinc-950/80 px-3 py-2 text-sm tabular-nums",
+                          rwScoreError ? "border-red-400/70" : "border-white/15"
+                        )}
                       />
+                      <span id="rwScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
+                        {rwScoreError}
+                      </span>
                     </label>
                     <label className="text-xs font-medium text-zinc-400">
                       Math
                       <input
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
                         required
-                        min={200}
-                        max={800}
-                        step={10}
+                        placeholder="200–800"
+                        maxLength={3}
                         value={realForm.mathScore}
+                        aria-invalid={!!mathScoreError}
+                        aria-describedby="mathScore-error"
                         onChange={(e) =>
-                          setRealForm({ ...realForm, mathScore: e.target.value })
+                          setRealForm({ ...realForm, mathScore: e.target.value.replace(/D/g, "").slice(0, 3) })
                         }
-                        className="mt-1 block w-32 rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2 text-sm"
+                        className={cn(
+                          "mt-1 block w-32 rounded-xl border bg-zinc-950/80 px-3 py-2 text-sm tabular-nums",
+                          mathScoreError ? "border-red-400/70" : "border-white/15"
+                        )}
                       />
+                      <span id="mathScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
+                        {mathScoreError}
+                      </span>
                     </label>
                     <p className="pb-2 text-xs font-semibold text-zinc-300">
                       Total:{" "}
-                      {realForm.rwScore && realForm.mathScore
-                        ? Number(realForm.rwScore) + Number(realForm.mathScore)
-                        : "—"}
+                      {scoresValid ? Number(realForm.rwScore) + Number(realForm.mathScore) : "—"}
                     </p>
                     <button
                       type="submit"
-                      disabled={realSaving}
+                      disabled={realSaving || !scoresValid}
                       className="spring-pill inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
                     >
                       {realSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

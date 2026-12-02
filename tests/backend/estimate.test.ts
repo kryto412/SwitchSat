@@ -4,6 +4,7 @@ import {
   estimateBefore,
   isGuestEmail,
   realScoreSchema,
+  sectionScoreError,
   summarizeErrors,
 } from "@/lib/estimate";
 
@@ -132,5 +133,26 @@ describe("summarizeErrors", () => {
     expect(s.byBand["<1000"].count).toBe(1);
     expect(s.byBand["1000-1290"].count).toBe(2);
     expect(s.byBand["1300+"].count).toBe(1);
+  });
+});
+
+describe("sectionScoreError", () => {
+  it("accepts empty and valid section scores", () => {
+    for (const v of ["", "200", "550", "800"]) expect(sectionScoreError(v)).toBeNull();
+  });
+
+  it("rejects scores outside 200-800, so the total can't pass 1600", () => {
+    expect(sectionScoreError("900")).toMatch(/200–800/);
+    expect(sectionScoreError("190")).toMatch(/200–800/);
+  });
+
+  it("rejects scores not ending in 0 and non-numbers", () => {
+    expect(sectionScoreError("555")).toMatch(/end in 0/);
+    expect(sectionScoreError("5a0")).toMatch(/Whole numbers/);
+  });
+
+  it("server schema rejects a 900 section even if the total adds up", () => {
+    const r = realScoreSchema.safeParse({ testDate: "2026-01-10", rwScore: 800, mathScore: 900, totalScore: 1700 });
+    expect(r.success).toBe(false);
   });
 });

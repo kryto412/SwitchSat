@@ -2,22 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { Menu } from "glisse";
-import { Check, Monitor, Moon, Sparkles, Sun, Zap, type LucideIcon } from "lucide-react";
+import { Check, Moon, Sparkles, Sun, Zap, type LucideIcon } from "lucide-react";
 import {
   DEFAULT_THEME,
   THEME_CHOICES,
   THEME_STORAGE_KEY,
   applyMode,
   isThemeChoice,
-  resolveMode,
   type ThemeChoice,
 } from "@/lib/theme";
 
-const LIGHT_QUERY = "(prefers-color-scheme: light)";
-
 /** Trigger icon per choice. */
 const ICONS: Record<ThemeChoice, LucideIcon> = {
-  system: Monitor,
   dark: Moon,
   light: Sun,
   neon: Zap,
@@ -26,7 +22,6 @@ const ICONS: Record<ThemeChoice, LucideIcon> = {
 
 /** Each mode's background and accent, shown as a small split swatch in the menu. */
 const SWATCH: Record<ThemeChoice, [string, string]> = {
-  system: ["#ffffff", "#09090b"],
   dark: ["#000000", "#f4f4f5"],
   light: ["#ffffff", "#0b1736"],
   neon: ["#030716", "#22d3ee"],
@@ -59,18 +54,9 @@ export function ThemeSwitcher({ className }: { className?: string }) {
     return () => cancelAnimationFrame(t);
   }, []);
 
-  // "System" tracks the device setting live.
-  useEffect(() => {
-    if (choice !== "system") return;
-    const mq = matchMedia(LIGHT_QUERY);
-    const onChange = () => applyMode(resolveMode("system", mq.matches));
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [choice]);
-
   function select(value: ThemeChoice) {
     setChoice(value);
-    applyMode(resolveMode(value, matchMedia(LIGHT_QUERY).matches));
+    applyMode(value);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, value);
     } catch {}

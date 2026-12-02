@@ -116,6 +116,20 @@ const sectionScore = z
   .max(800)
   .refine((n) => n % 10 === 0, "Score must be a multiple of 10.");
 
+/**
+ * Form-side check for one section score as typed. Mirrors `sectionScore`.
+ * Returns null when empty or valid, otherwise a short message for the field.
+ */
+export function sectionScoreError(raw: string): string | null {
+  const v = raw.trim();
+  if (v === "") return null;
+  if (!/^\d+$/.test(v)) return "Whole numbers only";
+  const n = Number(v);
+  if (n < 200 || n > 800) return "Each section is 200–800";
+  if (n % 10 !== 0) return "Scores end in 0";
+  return null;
+}
+
 function todayUtc(): string {
   return new Date().toISOString().slice(0, 10);
 }
