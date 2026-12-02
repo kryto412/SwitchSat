@@ -132,10 +132,18 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
    - The theme menu now offers Dark, Light, Neon blue and Violet. Anyone who had System saved gets Dark.
    - The "Took the real SAT?" form now accepts each section only as a number from 200 to 800 ending in 0. Bad values show a message under the field. The total shows only when both sections are valid, so it can't go above 1600, and Save stays off until then. The server already rejected these values.
 
+## Changes on 2026-12-02 (branch `glass-everything`)
+
+1. **Liquid Glass on every control (glisse).** Panels are glisse `Glass`. Buttons, inputs and checkboxes are glisse components (about 75). Pill links use a new `GlassLink` (`src/components/ui/GlassLink.tsx`), which gives a Next.js link glisse's button look. Native dropdowns became `Combobox` (admin pages, results domain filter). Tab-like switches became `SegmentedControl` (practice section and type, results filters, admin analytics). Textareas and the date field use a matching `.glass-field` style, since glisse has none.
+2. **Fixes found while checking.** Dashboard score form fields now line up. Segment labels no longer wrap and fit on phones (`.seg-wide` in `globals.css` widens glisse's fixed 84px segments). The Report form's footer only mentions "the problem" on the Problem tab. An admin textarea had white background with white text in Dark mode.
+3. **Left as they were, on purpose:** the exam player and the timed practice runner (they copy Bluebook) and the coloured question-number tiles on the practice review page.
+4. Checked in the browser: dashboard, practice (all three modes), mistakes, register and the Report form, in Dark, Light, Neon and Violet, desktop and phone. Admin pages were not checked in the browser (the test account is not an admin).
+
 ## Open items
 
 - Merge PR #1 so `main` matches what is deployed. (Done.)
-- Merge PR #2 so `main` matches production again. Do not deploy from `main` before that, or the themes and new logo would be rolled back.
+- Merge PR #2 so `main` matches production again. (Done.)
+- Click through the admin pages after the glass change, signed in as an admin.
 - Theme modes: check the exam player, results page and admin pages in Light mode with real data.
 - Visually check the dashboard with data, the results page and the exam player in the dark theme.
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.

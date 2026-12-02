@@ -4,9 +4,9 @@ import { Suspense, useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
+import { Button, Glass, Input } from "glisse";
 
 function LoginFormContent() {
   const router = useRouter();
@@ -61,7 +61,7 @@ function LoginFormContent() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop />
 
-      <div className="liquid-glass w-full max-w-md rounded-2xl p-8">
+      <Glass className="w-full max-w-md rounded-2xl p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
           <h1 className="mt-4 text-2xl font-bold text-white">
@@ -80,22 +80,25 @@ function LoginFormContent() {
           )}
 
           <div>
-            <label className="block text-sm font-semibold text-zinc-300">
+            <label htmlFor="login-email" className="block text-sm font-semibold text-zinc-300">
               Email address
             </label>
-            <input
+            <Input
+              id="login-email"
               type="email"
               required
+              autoComplete="email"
+              size="lg"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onValueChange={setEmail}
               placeholder="student@satprep.com"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
+              className="mt-1.5"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-sm font-semibold text-zinc-300">
+              <label htmlFor="login-password" className="block text-sm font-semibold text-zinc-300">
                 Password
               </label>
               <Link
@@ -105,28 +108,27 @@ function LoginFormContent() {
                 Forgot password?
               </Link>
             </div>
-            <input
+            <Input
+              id="login-password"
               type="password"
               required
+              autoComplete="current-password"
+              size="lg"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onValueChange={setPassword}
               placeholder="••••••••"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
+              className="mt-1.5"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200 disabled:opacity-60"
-          >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+          <Button type="submit" variant="filled" size="lg" loading={loading} className="w-full">
             Sign in
-          </button>
+          </Button>
 
           {googleEnabled && (
-            <button
+            <Button
               type="button"
+              size="lg"
               disabled={loading}
               onClick={async () => {
                 try {
@@ -137,9 +139,9 @@ function LoginFormContent() {
                   );
                 }
               }}
-              className="spring-pill flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-zinc-950/90 px-6 py-2.5 text-sm font-semibold text-zinc-200 shadow-sm hover:bg-white/10"
-            >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              className="w-full"
+              icon={
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
@@ -157,8 +159,10 @@ function LoginFormContent() {
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
                 />
               </svg>
+              }
+            >
               Continue with Google
-            </button>
+            </Button>
           )}
         </form>
 
@@ -168,7 +172,7 @@ function LoginFormContent() {
             Register
           </Link>
         </p>
-      </div>
+      </Glass>
     </div>
   );
 }

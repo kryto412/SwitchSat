@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
+import { Button, Glass, Input } from "glisse";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -53,7 +53,7 @@ export default function RegisterPage() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop />
 
-      <div className="liquid-glass w-full max-w-md rounded-2xl p-8">
+      <Glass className="w-full max-w-md rounded-2xl p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
           <h1 className="mt-4 text-2xl font-bold text-white">
@@ -75,60 +75,27 @@ export default function RegisterPage() {
             <label className="block text-sm font-semibold text-zinc-300">
               Full name
             </label>
-            <input
-              type="text"
-              required
-              minLength={2}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Jordan Lee"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
-            />
+            <Input type="text" required minLength={2} value={name} placeholder="Jordan Lee" onValueChange={setName} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-zinc-300">
               Email address
             </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="jordan@example.com"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
-            />
+            <Input type="email" required value={email} placeholder="jordan@example.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-zinc-300">
               Password
             </label>
-            <input
-              type="password"
-              required
-              minLength={10}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 10 characters"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
-            />
+            <Input type="password" required minLength={10} value={password} placeholder="At least 10 characters" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200 disabled:opacity-60"
-          >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Create account
-          </button>
+          <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Create account</Button>
 
           {googleEnabled && (
-            <button
-              type="button"
-              disabled={loading}
-              onClick={async () => {
+            <Button type="button" disabled={loading} onClick={async () => {
                 try {
                   await signIn("google", { callbackUrl: "/dashboard" });
                 } catch {
@@ -136,10 +103,7 @@ export default function RegisterPage() {
                     "Google sign-in is temporarily unavailable. Please use email and password."
                   );
                 }
-              }}
-              className="spring-pill flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-zinc-950/90 px-6 py-2.5 text-sm font-semibold text-zinc-200 shadow-sm hover:bg-white/10"
-            >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+              }} size="lg" className="w-full"><svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="#4285F4"
                   d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
@@ -156,9 +120,7 @@ export default function RegisterPage() {
                   fill="#EA4335"
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
                 />
-              </svg>
-              Continue with Google
-            </button>
+              </svg> Continue with Google</Button>
           )}
         </form>
 
@@ -168,7 +130,7 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
-      </div>
+      </Glass>
     </div>
   );
 }

@@ -7,6 +7,7 @@ export function AmbientBackdrop(_props: { dark?: boolean }) {
   return (
     <div
       aria-hidden="true"
+      data-glisse-backdrop=""
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black"
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_80%_10%,var(--stage-light),transparent_70%),radial-gradient(ellipse_45%_50%_at_10%_60%,var(--stage-light-2),transparent_70%)]" />

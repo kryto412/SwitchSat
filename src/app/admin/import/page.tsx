@@ -14,6 +14,7 @@ import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { MathMarkdown } from "@/components/MathMarkdown";
+import { Button, Combobox, Glass } from "glisse";
 
 interface PreviewQuestion {
   rowNumber: number;
@@ -227,22 +228,8 @@ export default function AdminImportPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => downloadTemplate("JSON")}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10"
-            >
-              <Download className="h-3.5 w-3.5" />
-              JSON template
-            </button>
-            <button
-              type="button"
-              onClick={() => downloadTemplate("CSV")}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10"
-            >
-              <Download className="h-3.5 w-3.5" />
-              CSV template
-            </button>
+            <Button type="button" onClick={() => downloadTemplate("JSON")} size="sm" icon={<Download />}>JSON template</Button>
+            <Button type="button" onClick={() => downloadTemplate("CSV")} size="sm" icon={<Download />}>CSV template</Button>
           </div>
         </div>
 
@@ -260,39 +247,25 @@ export default function AdminImportPage() {
           </div>
         )}
 
-        <div className="liquid-glass rounded-2xl p-6 space-y-5">
+        <Glass className="rounded-2xl p-6 space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label className="block text-xs font-bold text-zinc-400">
                 Format
               </label>
-              <select
-                value={format}
-                onChange={(e) => setFormat(e.target.value as "JSON" | "CSV")}
-                className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-3 py-2 text-sm font-medium"
-              >
-                <option value="JSON">JSON array</option>
-                <option value="CSV">CSV spreadsheet</option>
-              </select>
+              <Combobox size="md" items={[{ value: "JSON", label: "JSON array" }, { value: "CSV", label: "CSV spreadsheet" }]} value={String(format)} onValueChange={(v) => setFormat((v ?? "") as "JSON" | "CSV")} className="mt-1.5 w-full min-w-44" />
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-400">
                 Target status
               </label>
-              <select
-                value={targetStatus}
-                onChange={(e) => setTargetStatus(e.target.value as "DRAFT" | "PUBLISHED")}
-                className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-3 py-2 text-sm font-medium"
-              >
-                <option value="DRAFT">DRAFT (review queue)</option>
-                <option value="PUBLISHED">PUBLISHED (live immediately)</option>
-              </select>
+              <Combobox size="md" items={[{ value: "DRAFT", label: "DRAFT (review queue)" }, { value: "PUBLISHED", label: "PUBLISHED (live immediately)" }]} value={String(targetStatus)} onValueChange={(v) => setTargetStatus((v ?? "") as "DRAFT" | "PUBLISHED")} className="mt-1.5 w-full min-w-44" />
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-400">
                 Upload file (.json / .csv)
               </label>
-              <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-zinc-950/75 px-3 py-2 text-sm font-semibold text-zinc-300 hover:bg-white/10">
+              <label className="lg-glass lg-button mt-1.5 w-full cursor-pointer justify-center" data-size="lg">
                 <Upload className="h-4 w-4 text-white" />
                 <span className="truncate">{fileName}</span>
                 <input
@@ -317,45 +290,21 @@ export default function AdminImportPage() {
                 setValidation(null);
               }}
               placeholder={format === "JSON" ? JSON_TEMPLATE : CSV_TEMPLATE}
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 p-4 font-mono text-xs text-zinc-200 focus:border-white focus:outline-none"
+              className="glass-field mt-1.5 w-full p-4 font-mono text-xs"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleValidate}
-              disabled={validating || committing}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
-            >
-              {validating ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <FileUp className="h-4 w-4" />
-              )}
-              Dry-Run Validate
-            </button>
+            <Button type="button" onClick={handleValidate} disabled={validating || committing} variant="filled" size="lg" loading={validating} icon={<FileUp />}>Dry-Run Validate</Button>
 
             {validation && validation.validCount > 0 && (
-              <button
-                type="button"
-                onClick={handleCommit}
-                disabled={committing}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
-              >
-                {committing ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <CheckCircle2 className="h-4 w-4" />
-                )}
-                Commit {validation.validCount} Questions as {targetStatus}
-              </button>
+              <Button type="button" onClick={handleCommit} disabled={committing} variant="filled" size="lg" loading={committing} icon={<CheckCircle2 />}>Commit  {validation.validCount} Questions as  {targetStatus}</Button>
             )}
           </div>
-        </div>
+        </Glass>
 
         {validation && (
-          <div className="liquid-glass rounded-2xl p-6 space-y-5">
+          <Glass className="rounded-2xl p-6 space-y-5">
             <h2 className="text-lg font-bold text-white">
               Dry-run validation summary
             </h2>
@@ -428,10 +377,10 @@ export default function AdminImportPage() {
                 </div>
               </div>
             )}
-          </div>
+          </Glass>
         )}
 
-        <div className="liquid-glass rounded-2xl p-6">
+        <Glass className="rounded-2xl p-6">
           <h2 className="text-lg font-bold text-white">Import history</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -476,19 +425,11 @@ export default function AdminImportPage() {
                       </td>
                       <td className="py-3 pr-4">
                         {job.status === "COMPLETED" && (
-                          <button
-                            type="button"
-                            onClick={() => handleRollback(job.id)}
-                            disabled={rollingBackId === job.id}
-                            className="inline-flex items-center gap-1 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-300 hover:bg-red-500/15 disabled:opacity-60"
-                          >
-                            {rollingBackId === job.id ? (
+                          <Button type="button" onClick={() => handleRollback(job.id)} disabled={rollingBackId === job.id} destructive size="sm">{rollingBackId === job.id ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
                             ) : (
                               <RotateCcw className="h-3 w-3" />
-                            )}
-                            Rollback
-                          </button>
+                            )} Rollback</Button>
                         )}
                       </td>
                     </tr>
@@ -497,7 +438,7 @@ export default function AdminImportPage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Glass>
       </main>
     </div>
   );

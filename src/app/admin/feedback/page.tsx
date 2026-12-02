@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { SegmentedControl, Select } from "glisse";
+import { Button, Glass, SegmentedControl, Select } from "glisse";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminNav } from "@/components/admin/AdminNav";
@@ -97,7 +97,7 @@ export default function AdminFeedbackPage() {
         <AdminNav />
 
         <div className="flex flex-wrap items-center gap-3">
-          <SegmentedControl
+          <SegmentedControl className="seg-wide"
             aria-label="Status"
             items={[
               ...FEEDBACK_STATUSES.map((s) => ({ value: s, label: STATUS_LABEL[s] })),
@@ -124,7 +124,7 @@ export default function AdminFeedbackPage() {
           />
         </div>
 
-        <div className="liquid-glass rounded-2xl">
+        <Glass className="rounded-2xl">
           {loading ? (
             <div className="flex h-48 items-center justify-center">
               <Loader2 className="h-6 w-6 animate-spin text-zinc-400" />
@@ -170,7 +170,7 @@ export default function AdminFeedbackPage() {
                     </p>
                   </div>
                   <div className="flex shrink-0">
-                  <SegmentedControl
+                  <SegmentedControl className="seg-wide"
                     aria-label="Set status"
                     size="sm"
                     items={FEEDBACK_STATUSES.map((s) => ({ value: s, label: STATUS_LABEL[s] }))}
@@ -182,29 +182,15 @@ export default function AdminFeedbackPage() {
               ))}
             </ul>
           )}
-        </div>
+        </Glass>
 
         {totalPages > 1 && (
           <div className="flex items-center justify-end gap-3 text-sm text-zinc-400">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => setPage((p) => p - 1)}
-              className="rounded-full border border-white/10 px-3 py-1 transition-colors hover:bg-white/5 disabled:opacity-40"
-            >
-              Previous
-            </button>
+            <Button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} size="sm">Previous</Button>
             <span className="tabular-nums">
               {page} of {totalPages}
             </span>
-            <button
-              type="button"
-              disabled={page >= totalPages}
-              onClick={() => setPage((p) => p + 1)}
-              className="rounded-full border border-white/10 px-3 py-1 transition-colors hover:bg-white/5 disabled:opacity-40"
-            >
-              Next
-            </button>
+            <Button type="button" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} size="sm">Next</Button>
           </div>
         )}
       </main>

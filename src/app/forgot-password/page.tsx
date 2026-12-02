@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Loader2, MailCheck } from "lucide-react";
+import { MailCheck } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
+import { Button, Glass, Input } from "glisse";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -43,7 +45,7 @@ export default function ForgotPasswordPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop />
-      <div className="liquid-glass w-full max-w-md rounded-2xl p-8">
+      <Glass className="w-full max-w-md rounded-2xl p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
           <h1 className="mt-4 text-2xl font-bold text-white">
@@ -68,12 +70,7 @@ export default function ForgotPasswordPage() {
                 </Link>
               </div>
             )}
-            <Link
-              href="/login"
-              className="block w-full rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
-            >
-              Return to sign in
-            </Link>
+            <GlassLink href="/login" variant="filled" size="lg" className="w-full">Return to sign in</GlassLink>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -86,24 +83,10 @@ export default function ForgotPasswordPage() {
               <label className="block text-sm font-semibold text-zinc-300">
                 Email address
               </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="student@satprep.com"
-                className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
-              />
+              <Input type="email" required value={email} placeholder="student@satprep.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
-            >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              Send reset link
-            </button>
+            <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Send reset link</Button>
 
             <p className="text-center text-sm text-zinc-400">
               Remembered your password?{" "}
@@ -113,7 +96,7 @@ export default function ForgotPasswordPage() {
             </p>
           </form>
         )}
-      </div>
+      </Glass>
     </div>
   );
 }

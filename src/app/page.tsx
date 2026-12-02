@@ -6,6 +6,7 @@ import { Calculator, ChartColumn, Highlighter, Route } from "lucide-react";
 import { LandingCtas } from "@/components/LandingCtas";
 import { SwitchPrepMark, SwitchPrepWordmark } from "@/components/SwitchPrepLogo";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 const FEATURES = [
   {
@@ -118,18 +119,8 @@ export default async function HomePage() {
           </Link>
           <nav className="flex items-center gap-2">
             <ThemeSwitcher className="mr-1" />
-            <Link
-              href="/login"
-              className="rounded-full px-4 py-2 text-sm text-zinc-400 transition-colors hover:text-white"
-            >
-              Sign in
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium transition-colors hover:border-white/40 hover:bg-white/5"
-            >
-              Create account
-            </Link>
+            <GlassLink href="/login" size="md">Sign in</GlassLink>
+            <GlassLink href="/register" size="md">Create account</GlassLink>
           </nav>
         </div>
       </header>

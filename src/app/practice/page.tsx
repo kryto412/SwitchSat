@@ -31,6 +31,7 @@ import {
   pickDefaultMockId,
   sortMocksRealisticFirst,
 } from "@/lib/mock-ui";
+import { Button, Checkbox, Combobox, Glass, SegmentedControl } from "glisse";
 
 type LauncherMode = "topic" | "module" | "mock";
 type FilterMode = "unseen" | "all" | "mistakes";
@@ -359,69 +360,41 @@ function PracticeBuilderInner() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-3">
             {/* Section Switcher */}
-            <div className="liquid-glass inline-flex rounded-full p-1.5">
+            <div className="flex">
               {launcherMode === "mock" ? (
-                <span className="rounded-full bg-white px-4 py-1.5 text-xs font-bold text-black">
-                  Full test: RW + Math
-                </span>
+                <Glass className="rounded-full px-4 py-1.5 text-xs font-semibold text-white">
+                  Full test: Reading &amp; Writing + Math
+                </Glass>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => handleSectionChange("RW")}
-                    className={cn(
-                      "spring-pill rounded-full px-4 py-1.5 text-xs font-bold",
-                      section === "RW"
-                        ? "bg-white text-black shadow-sm"
-                        : "text-zinc-300 hover:bg-white/10"
-                    )}
-                  >
-                    Reading &amp; Writing
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSectionChange("MATH")}
-                    className={cn(
-                      "spring-pill rounded-full px-4 py-1.5 text-xs font-bold",
-                      section === "MATH"
-                        ? "bg-white text-black shadow-sm"
-                        : "text-zinc-300 hover:bg-white/10"
-                    )}
-                  >
-                    Math
-                  </button>
-                </>
+                <SegmentedControl className="seg-wide"
+                  aria-label="Section"
+                  items={[
+                    { value: "RW", label: "Reading & Writing" },
+                    { value: "MATH", label: "Math" },
+                  ]}
+                  value={section}
+                  onValueChange={(v) => handleSectionChange(v as "RW" | "MATH")}
+                />
               )}
             </div>
 
             {/* Mode Switcher */}
-            <div className="liquid-glass inline-flex rounded-full p-1.5">
-              {(
-                [
-                  { id: "topic", label: "Topic practice" },
-                  { id: "module", label: "Module test" },
-                  { id: "mock", label: "Full mock exam" },
-                ] as const
-              ).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => {
-                    setLauncherMode(m.id);
-                    setErrorMsg(null);
-                  }}
-                  className={cn(
-                    "spring-pill rounded-full px-4 py-1.5 text-xs font-bold",
-                    launcherMode === m.id
-                      ? "bg-white text-black shadow-sm"
-                      : "text-zinc-300 hover:bg-white/10"
-                  )}
-                >
-                  {m.label}
-                </button>
-              ))}
+            <div className="flex">
+              <SegmentedControl className="seg-wide"
+                aria-label="Practice type"
+                items={[
+                  { value: "topic", label: "Topic practice" },
+                  { value: "module", label: "Module test" },
+                  { value: "mock", label: "Full mock exam" },
+                ]}
+                value={launcherMode}
+                onValueChange={(v) => {
+                  setLauncherMode(v as typeof launcherMode);
+                  setErrorMsg(null);
+                }}
+              />
             </div>
           </div>
         </div>
@@ -445,13 +418,9 @@ function PracticeBuilderInner() {
                       Domains &amp; skills
                     </h2>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDomains(allSectionDomains)}
-                    className="text-xs font-semibold text-white hover:underline"
-                  >
+                  <Button type="button" size="sm" onClick={() => setSelectedDomains(allSectionDomains)}>
                     Select all domains
-                  </button>
+                  </Button>
                 </div>
 
                 {/* Domains */}
@@ -460,27 +429,17 @@ function PracticeBuilderInner() {
                     const active = selectedDomains.includes(d);
                     const count = counts?.domainCounts[d] ?? 0;
                     return (
-                      <button
+                      <Button
                         key={d}
                         type="button"
+                        size="sm"
+                        aria-pressed={active}
+                        variant={active ? "filled" : "glass"}
                         onClick={() => toggleDomain(d)}
-                        className={cn(
-                          "spring-pill inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold",
-                          active
-                            ? "border-white bg-white text-black shadow-sm"
-                            : "border-white/10 bg-zinc-950/75 text-zinc-300 hover:bg-white/10"
-                        )}
                       >
-                        <span>{d}</span>
-                        <span
-                          className={cn(
-                            "text-[11px]",
-                            active ? "text-zinc-600" : "text-zinc-500"
-                          )}
-                        >
-                          · {count}
-                        </span>
-                      </button>
+                        {d}
+                        <span className="tabular-nums opacity-60">· {count}</span>
+                      </Button>
                     );
                   })}
                 </div>
@@ -495,13 +454,9 @@ function PracticeBuilderInner() {
                       </span>
                     </p>
                     {selectedSkills.length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSkills([])}
-                        className="text-xs font-semibold text-white hover:underline"
-                      >
+                      <Button type="button" size="sm" onClick={() => setSelectedSkills([])}>
                         Clear ({selectedSkills.length})
-                      </button>
+                      </Button>
                     )}
                   </div>
 
@@ -510,27 +465,17 @@ function PracticeBuilderInner() {
                       const active = selectedSkills.includes(sk);
                       const count = counts?.skillCounts[sk] ?? 0;
                       return (
-                        <button
+                        <Button
                           key={sk}
                           type="button"
+                          size="sm"
+                          aria-pressed={active}
+                          variant={active ? "filled" : "glass"}
                           onClick={() => toggleSkill(sk)}
-                          className={cn(
-                            "spring-pill inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium",
-                            active
-                              ? "border-white bg-white text-black shadow-sm"
-                              : "border-white/10 bg-zinc-950/70 text-zinc-300 hover:bg-white/10"
-                          )}
                         >
-                          <span>{sk}</span>
-                          <span
-                            className={cn(
-                              "text-[11px]",
-                              active ? "text-zinc-300" : "text-zinc-500"
-                            )}
-                          >
-                            · {count}
-                          </span>
-                        </button>
+                          {sk}
+                          <span className="tabular-nums opacity-60">· {count}</span>
+                        </Button>
                       );
                     })}
                   </div>
@@ -556,27 +501,18 @@ function PracticeBuilderInner() {
                     const active = selectedDifficulties.includes(d.key);
                     const count = counts?.difficultyCounts[d.key] ?? 0;
                     return (
-                      <button
+                      <Button
                         key={d.key}
                         type="button"
+                        size="lg"
+                        aria-pressed={active}
+                        variant={active ? "filled" : "glass"}
+                        className="w-full justify-center"
                         onClick={() => toggleDifficulty(d.key)}
-                        className={cn(
-                          "spring-pill flex items-center justify-center gap-1.5 rounded-full border py-2.5 text-xs font-bold sm:text-sm",
-                          active
-                            ? "border-white bg-white text-black shadow-sm"
-                            : "border-white/10 bg-zinc-950/75 text-zinc-300 hover:bg-white/10"
-                        )}
                       >
-                        <span>{d.label}</span>
-                        <span
-                          className={cn(
-                            "text-xs",
-                            active ? "text-zinc-600" : "text-zinc-500"
-                          )}
-                        >
-                          · {count}
-                        </span>
-                      </button>
+                        {d.label}
+                        <span className="tabular-nums opacity-60">· {count}</span>
+                      </Button>
                     );
                   })}
                 </div>
@@ -593,19 +529,7 @@ function PracticeBuilderInner() {
                         { id: "mistakes", label: "My mistakes only" },
                       ] as const
                     ).map((chip) => (
-                      <button
-                        key={chip.id}
-                        type="button"
-                        onClick={() => setFilterMode(chip.id)}
-                        className={cn(
-                          "spring-pill rounded-full border px-3.5 py-1.5 text-xs font-semibold",
-                          filterMode === chip.id
-                            ? "border-white bg-white text-black shadow-sm"
-                            : "border-white/10 bg-zinc-950/75 text-zinc-300 hover:bg-white/10"
-                        )}
-                      >
-                        {chip.label}
-                      </button>
+                      <Button key={chip.id} type="button" onClick={() => setFilterMode(chip.id)} variant={filterMode === chip.id ? "filled" : "glass"} size="sm">{chip.label}</Button>
                     ))}
                   </div>
                 </div>
@@ -639,19 +563,7 @@ function PracticeBuilderInner() {
                       {[5, 10, 15, 20, 30].map((preset) => {
                         const active = questionCount === preset;
                         return (
-                          <button
-                            key={preset}
-                            type="button"
-                            onClick={() => setQuestionCount(preset)}
-                            className={cn(
-                              "spring-pill flex h-10 min-w-[2.75rem] items-center justify-center rounded-full border px-3.5 text-xs font-bold",
-                              active
-                                ? "border-white bg-white text-black"
-                                : "border-white/10 bg-zinc-950/75 text-zinc-300 hover:bg-white/10"
-                            )}
-                          >
-                            {preset}
-                          </button>
+                          <Button key={preset} type="button" onClick={() => setQuestionCount(preset)} variant={active ? "filled" : "glass"} size="lg">{preset}</Button>
                         );
                       })}
                     </div>
@@ -659,12 +571,7 @@ function PracticeBuilderInner() {
 
                   <div className="rounded-xl border border-white/10 bg-zinc-950/70 p-4">
                     <label className="flex cursor-pointer items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={isTimed}
-                        onChange={(e) => setIsTimed(e.target.checked)}
-                        className="h-4 w-4 rounded border-white/15 text-white focus:ring-white/40"
-                      />
+                      <Checkbox checked={isTimed} onCheckedChange={setIsTimed} />
                       <span className="flex items-center gap-1.5 text-sm font-bold text-white">
                         <Clock className="h-4 w-4 text-white" />
                         Timed ({timedMinutes} minutes)
@@ -676,19 +583,9 @@ function PracticeBuilderInner() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={launching || loadingCounts || activeDifficultyMatching === 0}
-                  onClick={handleLaunchTopicPractice}
-                  className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black shadow-md hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {launching ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Play className="h-4 w-4 fill-white" />
-                  )}
+                <Button type="button" loading={launching} disabled={loadingCounts || activeDifficultyMatching === 0} onClick={handleLaunchTopicPractice} variant="filled" size="lg" className="w-full" icon={<Play />}>
                   Start practice
-                </button>
+                </Button>
               </LiquidGlassCard>
             </div>
           </div>
@@ -724,7 +621,7 @@ function PracticeBuilderInner() {
                       "spring-card relative rounded-xl border p-5 text-left transition-colors",
                       sectionTestFormat === "FULL_SECTION"
                         ? "border-white bg-white text-black shadow-lg ring-2 ring-white/30"
-                        : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
+                        : "lg-glass border-transparent text-zinc-200"
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -775,7 +672,7 @@ function PracticeBuilderInner() {
                       "spring-card relative rounded-xl border p-5 text-left transition-colors",
                       sectionTestFormat === "SINGLE_MODULE"
                         ? "border-white bg-white text-black shadow-lg ring-2 ring-white/30"
-                        : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
+                        : "lg-glass border-transparent text-zinc-200"
                     )}
                   >
                     <div className="flex items-center justify-between">
@@ -862,7 +759,7 @@ function PracticeBuilderInner() {
                               "spring-card rounded-xl border p-4 text-left transition-colors",
                               active
                                 ? "border-white bg-white text-black shadow-md ring-2 ring-white/20"
-                                : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
+                                : "lg-glass border-transparent text-zinc-200"
                             )}
                           >
                             <p className="text-sm font-bold">{opt.title}</p>
@@ -922,7 +819,7 @@ function PracticeBuilderInner() {
                           "flex w-full items-center gap-3 rounded-xl border p-3.5 text-left transition-colors",
                           moduleExamMode === m.mode
                             ? "border-white bg-white/5 text-white"
-                            : "border-white/10 bg-zinc-950/70 text-zinc-300 hover:bg-white/10"
+                            : "lg-glass border-transparent text-zinc-300"
                         )}
                       >
                         <Shield className="h-4 w-4 shrink-0 text-white" />
@@ -935,21 +832,9 @@ function PracticeBuilderInner() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  disabled={launching}
-                  onClick={handleLaunchModuleTest}
-                  className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-black shadow-md hover:bg-zinc-200 disabled:opacity-60"
-                >
-                  {launching ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Play className="h-4 w-4 fill-white" />
-                  )}
-                  {sectionTestFormat === "FULL_SECTION"
-                    ? "Start Full Section Exam"
-                    : "Start Single Module Test"}
-                </button>
+                <Button type="button" loading={launching} onClick={handleLaunchModuleTest} variant="filled" size="lg" className="w-full" icon={<Play />}>
+                  {sectionTestFormat === "FULL_SECTION" ? "Start full section" : "Start single module"}
+                </Button>
               </LiquidGlassCard>
             </div>
           </div>
@@ -973,13 +858,13 @@ function PracticeBuilderInner() {
                       [
                         {
                           mode: "ADAPTIVE",
-                          title: "Realistic – adaptive",
+                          title: "Realistic, adaptive",
                           desc: "Adaptive Module 2, like the real test. Eligible for your score estimate.",
                           badge: "Recommended",
                         },
                         {
                           mode: "FIXED",
-                          title: "Realistic – fixed Module 2",
+                          title: "Realistic, fixed Module 2",
                           desc: "Choose an Easy or Hard Module 2 regardless of Module 1 performance.",
                         },
                         {
@@ -999,7 +884,7 @@ function PracticeBuilderInner() {
                             "spring-card relative rounded-xl border p-4 text-left transition-colors",
                             active
                               ? "border-white bg-white text-black shadow-md"
-                              : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
+                              : "lg-glass border-transparent text-zinc-200"
                           )}
                         >
                           {"badge" in opt && opt.badge && (
@@ -1037,19 +922,7 @@ function PracticeBuilderInner() {
                           { id: "FIXED_HARD", label: "Hard" },
                         ] as const
                       ).map((t) => (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => setFixedTier(t.id)}
-                          className={cn(
-                            "rounded-full px-4 py-1.5 text-xs font-bold transition-colors",
-                            fixedTier === t.id
-                              ? "bg-white text-black shadow-sm"
-                              : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
-                          )}
-                        >
-                          {t.label}
-                        </button>
+                        <Button key={t.id} type="button" onClick={() => setFixedTier(t.id)} variant={fixedTier === t.id ? "filled" : "glass"} size="sm">{t.label}</Button>
                       ))}
                     </div>
                   )}
@@ -1059,34 +932,12 @@ function PracticeBuilderInner() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-bold text-zinc-400">Level:</span>
                         {CUSTOM_LEVELS.map((lvl) => (
-                          <button
-                            key={lvl}
-                            type="button"
-                            onClick={() => setCustomLevel(lvl)}
-                            className={cn(
-                              "rounded-full px-4 py-1.5 text-xs font-bold transition-colors",
-                              customLevel === lvl
-                                ? "bg-white text-black shadow-sm"
-                                : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
-                            )}
-                          >
-                            {CUSTOM_LEVEL_LABELS[lvl]}
-                          </button>
+                          <Button key={lvl} type="button" onClick={() => setCustomLevel(lvl)} variant={customLevel === lvl ? "filled" : "glass"} size="sm">{CUSTOM_LEVEL_LABELS[lvl]}</Button>
                         ))}
                       </div>
-                      <button
-                        type="button"
-                        disabled={launching}
-                        onClick={handleLaunchCustomMock}
-                        className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-bold text-black shadow-sm hover:bg-zinc-200 disabled:opacity-60"
-                      >
-                        {launching ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Play className="h-3.5 w-3.5 fill-white" />
-                        )}
+                      <Button type="button" loading={launching} onClick={handleLaunchCustomMock} variant="filled" size="sm" icon={<Play />}>
                         Start custom mock
-                      </button>
+                      </Button>
                       <p className="text-[11px] text-zinc-400">{eligibilityText}</p>
                     </div>
                   )}
@@ -1099,28 +950,19 @@ function PracticeBuilderInner() {
                       >
                         Test
                       </label>
-                      <select
+                      <Combobox
                         id="mock-test-select"
-                        value={selectedExamId}
-                        onChange={(e) => setSelectedExamId(e.target.value)}
-                        className="rounded-full border border-white/10 bg-zinc-950/80 px-4 py-1.5 text-xs font-bold text-zinc-200"
-                      >
-                        {exams.map((ex) => (
-                          <option key={ex.id} value={ex.id}>
-                            {ex.title}
-                            {ex.completedByMe ? " (Taken)" : ""}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        type="button"
-                        disabled={launching || !selectedExamId}
-                        onClick={() => handleLaunchFullMock()}
-                        className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-bold text-black shadow-sm hover:bg-zinc-200 disabled:opacity-60"
-                      >
-                        <Play className="h-3.5 w-3.5 fill-white" />
-                        Start selected mock
-                      </button>
+                        size="sm"
+                        className="min-w-64"
+                        items={exams.map((ex) => ({
+                          value: ex.id,
+                          label: ex.completedByMe ? `${ex.title} (taken)` : ex.title,
+                        }))}
+                        value={selectedExamId || null}
+                        onValueChange={(v) => setSelectedExamId(v ?? "")}
+                        empty="No tests match"
+                      />
+                      <Button type="button" disabled={launching || !selectedExamId} onClick={() => handleLaunchFullMock()} variant="filled" size="sm" icon={<Play />}>Start selected mock</Button>
                       <p className="w-full text-[11px] text-zinc-400">{eligibilityText}</p>
                     </div>
                   )}
@@ -1156,7 +998,7 @@ function PracticeBuilderInner() {
                           "flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors",
                           mockExamMode === m.mode
                             ? "border-white bg-white/5 text-white"
-                            : "border-white/10 bg-zinc-950/70 text-zinc-300 hover:bg-white/10"
+                            : "lg-glass border-transparent text-zinc-300"
                         )}
                       >
                         <Shield className="h-4 w-4 shrink-0 text-white" />
@@ -1179,24 +1021,12 @@ function PracticeBuilderInner() {
                 {categoryTabs.map((tab) => {
                   const active = examCategoryFilter === tab.id;
                   return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setExamCategoryFilter(tab.id)}
-                      className={cn(
-                        "rounded-full px-4 py-1.5 text-xs font-bold transition-colors",
-                        active
-                          ? "bg-white text-black shadow-sm"
-                          : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
-                      )}
-                    >
-                      {tab.label}
-                    </button>
+                    <Button key={tab.id} type="button" onClick={() => setExamCategoryFilter(tab.id)} variant={active ? "filled" : "glass"} size="sm">{tab.label}</Button>
                   );
                 })}
               </div>
               <span className="text-xs font-medium text-zinc-400">
-                {visibleExams.length} Exams Available
+                {visibleExams.length} {visibleExams.length === 1 ? "test" : "tests"} available
               </span>
             </div>
 
@@ -1260,26 +1090,18 @@ function PracticeBuilderInner() {
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400">
-                          <Check className="h-3.5 w-3.5 text-white" />98 Questions • 2h 14m
+                          <Check className="h-3.5 w-3.5 text-white" /> 98 questions • 2h 14m
                         </span>
                       )}
 
-                      <button
-                        type="button"
-                        disabled={launching}
-                        onClick={() => {
+                      <Button type="button" disabled={launching} onClick={() => {
                           setSelectedExamId(ex.id);
                           handleLaunchFullMock(ex.id);
-                        }}
-                        className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-bold text-black shadow-sm hover:bg-zinc-200"
-                      >
-                        <Play className="h-3.5 w-3.5 fill-white" />
-                        {isInProgress
-                          ? "Resume Exam"
+                        }} variant="filled" size="sm" icon={<Play />}>{isInProgress
+                          ? "Resume"
                           : isCompleted
-                          ? "Retake Mock"
-                          : "Launch Full Mock"}
-                      </button>
+                          ? "Retake mock"
+                          : "Start mock"}</Button>
                     </div>
                   </LiquidGlassCard>
                 </div>

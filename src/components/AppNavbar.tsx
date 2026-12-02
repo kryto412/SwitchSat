@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import { SwitchPrepLogo, SwitchPrepWordmark } from "@/components/SwitchPrepLogo";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-import { Glass } from "glisse";
+import { Button, Glass } from "glisse";
 import { cn } from "@/lib/utils";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 export function AppNavbar() {
   const pathname = usePathname();
@@ -41,19 +42,7 @@ export function AppNavbar() {
               const isActive =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "spring-pill flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium lg:px-4",
-                    isActive
-                      ? "bg-white text-black"
-                      : "text-zinc-400 hover:bg-white/10 hover:text-white"
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
+                <GlassLink key={item.href} href={item.href} variant={isActive ? "filled" : "glass"} size="md" icon={<Icon />}>{item.label}</GlassLink>
               );
             })}
           </nav>
@@ -69,23 +58,10 @@ export function AppNavbar() {
                 </p>
                 <p className="text-xs capitalize text-zinc-500">{String(session.user.role ?? "").toLowerCase()}</p>
               </div>
-              <button
-                onClick={() => signOut({ callbackUrl: "/login" })}
-                aria-label="Sign out"
-                className="spring-pill flex h-9 items-center gap-2 rounded-full border border-white/10 px-4 text-sm font-medium text-zinc-300 hover:bg-white/10"
-              >
-                <LogOut className="h-4 w-4" />
-                <span className="hidden whitespace-nowrap lg:inline">Sign out</span>
-              </button>
+              <Button onClick={() => signOut({ callbackUrl: "/login" })} aria-label="Sign out" icon={<LogOut />}><span className="hidden whitespace-nowrap lg:inline">Sign out</span></Button>
             </>
           ) : (
-            <Link
-              href="/login"
-              className="spring-pill flex h-9 items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-black hover:bg-zinc-200"
-            >
-              <BookOpen className="h-4 w-4" />
-              Sign in
-            </Link>
+            <GlassLink href="/login" variant="filled" size="md" icon={<BookOpen />}>Sign in</GlassLink>
           )}
         </div>
       </div>
@@ -96,19 +72,7 @@ export function AppNavbar() {
             const Icon = item.icon;
             const isActive = pathname === item.href;
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium",
-                  isActive
-                    ? "bg-white text-black"
-                    : "text-zinc-400 hover:bg-white/10"
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                {item.label}
-              </Link>
+              <GlassLink key={item.href} href={item.href} variant={isActive ? "filled" : "glass"} size="sm" className="shrink-0" icon={<Icon />}>{item.label}</GlassLink>
             );
           })}
         </div>

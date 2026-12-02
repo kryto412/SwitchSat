@@ -155,21 +155,17 @@ export function FeedbackButton() {
                 {categories.map((c) => {
                   const active = category === c.value;
                   return (
-                    <button
+                    <Button
                       key={c.value}
                       type="button"
                       role="radio"
                       aria-checked={active}
+                      size="sm"
+                      variant={active ? "filled" : "glass"}
                       onClick={() => setCategory(c.value)}
-                      className={cn(
-                        "h-8 rounded-full border px-3 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                        active
-                          ? "border-white bg-white text-black"
-                          : "border-white/15 text-zinc-300 hover:border-white/30 hover:bg-white/5"
-                      )}
                     >
                       {c.label}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -184,7 +180,7 @@ export function FeedbackButton() {
                 onChange={(e) => setMessage(e.target.value.slice(0, MESSAGE_MAX))}
                 rows={5}
                 placeholder={PLACEHOLDER[kind]}
-                className="w-full resize-y rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm leading-relaxed text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                className="glass-field w-full resize-y px-3 py-2 text-sm leading-relaxed focus:border-white/30 focus:outline-none"
               />
               <span className="self-end text-xs tabular-nums text-zinc-500">
                 {trimmed.length < MESSAGE_MIN
@@ -209,7 +205,7 @@ export function FeedbackButton() {
             )}
 
             <p className="text-xs text-zinc-500">
-              We'll also note the page you're on ({pathname}) to help us find the problem.
+              We'll also note the page you're on ({pathname}){kind === "PROBLEM" ? " to help us find the problem" : ""}.
             </p>
 
             {error && (

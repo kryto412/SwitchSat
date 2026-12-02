@@ -25,6 +25,7 @@ import {
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { Glass, SegmentedControl } from "glisse";
 
 interface AnalyticsOverview {
   kpis: {
@@ -93,13 +94,13 @@ export default function AdminAnalyticsPage() {
         <AdminNav />
 
         {loading || !data ? (
-          <div className="liquid-glass flex h-64 items-center justify-center rounded-2xl">
+          <Glass className="flex h-64 items-center justify-center rounded-2xl">
             <Loader2 className="h-7 w-7 animate-spin text-white" />
-          </div>
+          </Glass>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-              <div className="liquid-glass rounded-2xl p-5">
+              <Glass className="rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Users</span>
                   <Users className="h-4 w-4 text-white" />
@@ -110,9 +111,9 @@ export default function AdminAnalyticsPage() {
                 <p className="mt-1 text-xs text-zinc-400">
                   {data.kpis.verifiedUsers} verified • {data.kpis.proUsers} Pro
                 </p>
-              </div>
+              </Glass>
 
-              <div className="liquid-glass rounded-2xl p-5">
+              <Glass className="rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Questions</span>
                   <BookOpen className="h-4 w-4 text-zinc-200" />
@@ -123,9 +124,9 @@ export default function AdminAnalyticsPage() {
                 <p className="mt-1 text-xs text-zinc-400">
                   {data.kpis.draftQuestions} drafts • {data.kpis.totalQuestions} total
                 </p>
-              </div>
+              </Glass>
 
-              <div className="liquid-glass rounded-2xl p-5">
+              <Glass className="rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Mock exams</span>
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
@@ -136,9 +137,9 @@ export default function AdminAnalyticsPage() {
                 <p className="mt-1 text-xs text-zinc-400">
                   Avg score: {data.kpis.averageMockScore ?? "—"}
                 </p>
-              </div>
+              </Glass>
 
-              <div className="liquid-glass rounded-2xl p-5">
+              <Glass className="rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Practice drills</span>
                   <TrendingUp className="h-4 w-4 text-amber-400" />
@@ -147,9 +148,9 @@ export default function AdminAnalyticsPage() {
                   {data.kpis.totalPracticeDrills}
                 </p>
                 <p className="mt-1 text-xs text-zinc-400">Total drills started</p>
-              </div>
+              </Glass>
 
-              <div className="liquid-glass rounded-2xl p-5">
+              <Glass className="rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Suspended</span>
                   <ShieldAlert className="h-4 w-4 text-red-400" />
@@ -158,11 +159,11 @@ export default function AdminAnalyticsPage() {
                   {data.kpis.bannedUsers}
                 </p>
                 <p className="mt-1 text-xs text-zinc-400">Banned accounts</p>
-              </div>
+              </Glass>
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="liquid-glass rounded-2xl p-6 lg:col-span-7">
+              <Glass className="rounded-2xl p-6 lg:col-span-7">
                 <h2 className="text-base font-bold text-white">
                   30-day platform activity
                 </h2>
@@ -201,9 +202,9 @@ export default function AdminAnalyticsPage() {
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-              </div>
+              </Glass>
 
-              <div className="liquid-glass rounded-2xl p-6 lg:col-span-5">
+              <Glass className="rounded-2xl p-6 lg:col-span-5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-base font-bold text-white">
                     Mock score distribution
@@ -221,10 +222,10 @@ export default function AdminAnalyticsPage() {
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
-              </div>
+              </Glass>
             </div>
 
-            <div className="liquid-glass rounded-2xl p-6">
+            <Glass className="rounded-2xl p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-base font-bold text-white">
@@ -234,21 +235,18 @@ export default function AdminAnalyticsPage() {
                     Spot thin skills or unreviewed drafts across all official SAT domains.
                   </p>
                 </div>
-                <div className="flex gap-2">
-                  {(["ALL", "RW", "MATH"] as const).map((sec) => (
-                    <button
-                      key={sec}
-                      type="button"
-                      onClick={() => setSectionFilter(sec)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
-                        sectionFilter === sec
-                          ? "bg-white text-black"
-                          : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
-                      }`}
-                    >
-                      {sec}
-                    </button>
-                  ))}
+                <div className="flex">
+                  <SegmentedControl className="seg-wide"
+                    aria-label="Section"
+                    size="sm"
+                    items={[
+                      { value: "ALL", label: "All" },
+                      { value: "RW", label: "Reading & Writing" },
+                      { value: "MATH", label: "Math" },
+                    ]}
+                    value={sectionFilter}
+                    onValueChange={(v) => setSectionFilter(v as "ALL" | "RW" | "MATH")}
+                  />
                 </div>
               </div>
 
@@ -286,7 +284,7 @@ export default function AdminAnalyticsPage() {
                   </tbody>
                 </table>
               </div>
-            </div>
+            </Glass>
           </>
         )}
       </main>
