@@ -116,6 +116,13 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 
 3. **Deployed** to production (https://switchprep-sat.vercel.app) on 2026-12-02 from branch `theme-modes`, before PR #2 was merged. No database changes.
 
+4. **Fixes after the deploy.**
+   - The Problem/Idea switch in the Report form showed its highlight in the wrong place. It was stretched to full width, and glisse places the highlight on a fixed grid. Fixed there and in the admin feedback list.
+   - The theme picker used the browser's plain dropdown. It is now a glass menu with an icon button, colour swatches and a check on the current mode.
+   - The browser tab kept showing the old logo from cache. The icon URLs are now versioned, and `/favicon.ico` serves the new icon.
+   - Reworded leftover Title Case buttons, exclamation marks and "DSAT" jargon.
+   - The phone nav row no longer shows a scrollbar line.
+
 ## Open items
 
 - Merge PR #1 so `main` matches what is deployed. (Done.)

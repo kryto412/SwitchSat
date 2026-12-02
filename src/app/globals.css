@@ -246,3 +246,11 @@ html.theme-ready body {
 /* Glisse accent follows the theme. Glisse themes the fill with --lg-fill but
    has no variable for the filled button's label, so that colour is set here. */
 .lg-button[data-variant="filled"] { color: var(--lg-fill-label); }
+
+/* Menus open over busy pages (buttons, chips); clear glass let those show
+   through the options, so menus get a dense, frosted, theme-coloured fill. */
+.lg-menu-card {
+  background-color: rgb(var(--zinc-950) / 0.9);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}

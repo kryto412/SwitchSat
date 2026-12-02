@@ -220,7 +220,7 @@ export default function AdminPage() {
       return;
     }
 
-    setEditorMsg("Question saved successfully!");
+    setEditorMsg("Question saved");
     setQPrompt("");
     setQPassage("");
     setQOptA("");

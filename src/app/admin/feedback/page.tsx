@@ -169,6 +169,7 @@ export default function AdminFeedbackPage() {
                       )}
                     </p>
                   </div>
+                  <div className="flex shrink-0">
                   <SegmentedControl
                     aria-label="Set status"
                     size="sm"
@@ -176,6 +177,7 @@ export default function AdminFeedbackPage() {
                     value={f.status}
                     onValueChange={(v) => setItemStatus(f.id, v as FeedbackStatus)}
                   />
+                  </div>
                 </li>
               ))}
             </ul>

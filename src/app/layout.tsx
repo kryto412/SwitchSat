@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   // Icons are served from /brand/* route handlers instead of app/icon.tsx:
   // Next's metadata-route loader fails on project paths containing an apostrophe.
   icons: {
-    icon: [{ url: "/brand/icon", type: "image/png", sizes: "32x32" }],
-    apple: [{ url: "/brand/apple-icon", type: "image/png", sizes: "180x180" }],
+    icon: [{ url: "/brand/icon?v=2", type: "image/png", sizes: "32x32" }],
+    apple: [{ url: "/brand/apple-icon?v=2", type: "image/png", sizes: "180x180" }],
   },
 };
 

@@ -687,7 +687,7 @@ function PracticeBuilderInner() {
                   ) : (
                     <Play className="h-4 w-4 fill-white" />
                   )}
-                  Start Practice
+                  Start practice
                 </button>
               </LiquidGlassCard>
             </div>
@@ -886,7 +886,7 @@ function PracticeBuilderInner() {
                       Automatic multi-stage adaptive engine active
                     </p>
                     <p className="mt-1.5 leading-relaxed text-white">
-                      You will take <strong>Module 1</strong> first. Scoring <strong>≥ 63%</strong> (RW) or <strong>≥ 65%</strong> (Math) automatically transitions you into <strong>Hard Module 2</strong> to compete for the maximum 800 score!
+                      You will take <strong>Module 1</strong> first. Scoring <strong>≥ 63%</strong> (RW) or <strong>≥ 65%</strong> (Math) routes you to the <strong>harder Module 2</strong>, where the full 800 is possible.
                     </p>
                   </div>
                 )}
@@ -1085,7 +1085,7 @@ function PracticeBuilderInner() {
                         ) : (
                           <Play className="h-3.5 w-3.5 fill-white" />
                         )}
-                        Start Custom Mock
+                        Start custom mock
                       </button>
                       <p className="text-[11px] text-zinc-400">{eligibilityText}</p>
                     </div>

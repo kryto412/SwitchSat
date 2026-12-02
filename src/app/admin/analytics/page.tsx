@@ -86,7 +86,7 @@ export default function AdminAnalyticsPage() {
             Platform analytics
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Live platform growth, score distribution, and DSAT taxonomy coverage.
+            Live platform growth, score distribution, and SAT skill coverage.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export default function AdminAnalyticsPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-base font-bold text-white">
-                    DSAT taxonomy coverage matrix (published questions)
+                    Published questions by domain and skill
                   </h2>
                   <p className="text-xs text-zinc-400">
                     Spot thin skills or unreviewed drafts across all official SAT domains.

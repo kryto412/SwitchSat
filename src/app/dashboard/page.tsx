@@ -686,7 +686,7 @@ export default function DashboardPage() {
                           ) : (
                             <Play className="h-3.5 w-3.5" />
                           )}
-                          Start Exam
+                          Start exam
                         </button>
                       </>
                     )}

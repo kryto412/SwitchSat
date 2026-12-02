@@ -66,7 +66,7 @@ export default function MistakesPage() {
               Mistake bank
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
-              Every missed question across mock exams and practice drills, grouped by DSAT domain.
+              Every missed question across mock exams and practice drills, grouped by SAT domain.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export default function MistakesPage() {
           <LiquidGlassCard className="p-12 text-center">
             <AlertTriangle className="mx-auto h-8 w-8 text-zinc-500" />
             <p className="mt-3 text-base font-semibold text-zinc-200">
-              No mistakes recorded yet!
+              No mistakes yet
             </p>
             <p className="mt-1 text-sm text-zinc-400">
               Take a mock exam or practice drill to start tracking missed questions.

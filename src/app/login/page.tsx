@@ -121,7 +121,7 @@ function LoginFormContent() {
             className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200 disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Sign In
+            Sign in
           </button>
 
           {googleEnabled && (

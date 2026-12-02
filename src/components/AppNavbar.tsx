@@ -91,7 +91,7 @@ export function AppNavbar() {
       </div>
 
       {session?.user && (
-        <div className="flex items-center gap-2 overflow-x-auto border-t border-white/10 px-4 py-2 md:hidden">
+        <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] border-t border-white/10 px-4 py-2 md:hidden">
           {navLinks.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;

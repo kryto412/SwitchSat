@@ -130,6 +130,9 @@ export function FeedbackButton() {
           </div>
         ) : (
           <div className="flex flex-col gap-5">
+            {/* Wrapper keeps the control at its natural width: glisse places the
+                selection pill on a fixed per-tab grid, so stretching it misplaces the pill. */}
+            <div className="flex">
             <SegmentedControl
               aria-label="Report type"
               items={[
@@ -142,6 +145,7 @@ export function FeedbackButton() {
                 setCategory(null);
               }}
             />
+            </div>
 
             <fieldset>
               <legend className="mb-2 text-sm text-zinc-300">
