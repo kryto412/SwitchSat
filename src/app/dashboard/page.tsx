@@ -31,6 +31,7 @@ import { AppNavbar } from "@/components/AppNavbar";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { cn } from "@/lib/utils";
 import { isGuestEmail, sectionScoreError } from "@/lib/estimate";
+import { Button, Glass, Input } from "glisse";
 
 interface AnalyticsData {
   user: {
@@ -167,7 +168,8 @@ export default function DashboardPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setRealError(data.error ?? "Unable to save your score. Please try again.");
+        const detailMsg = Array.isArray(data.details) && data.details[0]?.message;
+        setRealError(detailMsg || data.error || "Unable to save your score. Please try again.");
         return;
       }
       setRealForm({ testDate: "", rwScore: "", mathScore: "" });
@@ -323,7 +325,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Score Estimate + Real SAT score (12 cols) */}
-          <div className="liquid-glass col-span-12 rounded-2xl p-6">
+          <Glass className="col-span-12 rounded-2xl p-6">
             {isGuestEmail(analytics?.user?.email) ? (
               <div className="flex items-center justify-between gap-4">
                 <p className="text-sm font-semibold text-white">
@@ -365,6 +367,7 @@ export default function DashboardPage() {
                       <input
                         type="date"
                         required
+                        max={new Date().toISOString().slice(0, 10)}
                         value={realForm.testDate}
                         onChange={(e) =>
                           setRealForm({ ...realForm, testDate: e.target.value })
@@ -374,46 +377,14 @@ export default function DashboardPage() {
                     </label>
                     <label className="text-xs font-medium text-zinc-400">
                       Reading &amp; Writing
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        required
-                        placeholder="200–800"
-                        maxLength={3}
-                        value={realForm.rwScore}
-                        aria-invalid={!!rwScoreError}
-                        aria-describedby="rwScore-error"
-                        onChange={(e) =>
-                          setRealForm({ ...realForm, rwScore: e.target.value.replace(/D/g, "").slice(0, 3) })
-                        }
-                        className={cn(
-                          "mt-1 block w-32 rounded-xl border bg-zinc-950/80 px-3 py-2 text-sm tabular-nums",
-                          rwScoreError ? "border-red-400/70" : "border-white/15"
-                        )}
-                      />
+                      <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.rwScore} aria-invalid={!!rwScoreError} aria-describedby="rwScore-error" onValueChange={(v) => setRealForm({ ...realForm, rwScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1" />
                       <span id="rwScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
                         {rwScoreError}
                       </span>
                     </label>
                     <label className="text-xs font-medium text-zinc-400">
                       Math
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        required
-                        placeholder="200–800"
-                        maxLength={3}
-                        value={realForm.mathScore}
-                        aria-invalid={!!mathScoreError}
-                        aria-describedby="mathScore-error"
-                        onChange={(e) =>
-                          setRealForm({ ...realForm, mathScore: e.target.value.replace(/D/g, "").slice(0, 3) })
-                        }
-                        className={cn(
-                          "mt-1 block w-32 rounded-xl border bg-zinc-950/80 px-3 py-2 text-sm tabular-nums",
-                          mathScoreError ? "border-red-400/70" : "border-white/15"
-                        )}
-                      />
+                      <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.mathScore} aria-invalid={!!mathScoreError} aria-describedby="mathScore-error" onValueChange={(v) => setRealForm({ ...realForm, mathScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1" />
                       <span id="mathScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
                         {mathScoreError}
                       </span>
@@ -422,14 +393,7 @@ export default function DashboardPage() {
                       Total:{" "}
                       {scoresValid ? Number(realForm.rwScore) + Number(realForm.mathScore) : "—"}
                     </p>
-                    <button
-                      type="submit"
-                      disabled={realSaving || !scoresValid}
-                      className="spring-pill inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
-                    >
-                      {realSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                      Save score
-                    </button>
+                    <Button type="submit" disabled={realSaving || !scoresValid} variant="filled" size="sm" loading={realSaving}>Save score</Button>
                   </form>
                   {realError && (
                     <p className="mt-2 text-xs font-medium text-red-300">{realError}</p>
@@ -465,10 +429,10 @@ export default function DashboardPage() {
                 </div>
               </>
             )}
-          </div>
+          </Glass>
 
           {/* Score Progression Chart (8 cols) */}
-          <div className="liquid-glass col-span-12 rounded-2xl p-6 lg:col-span-8">
+          <Glass className="col-span-12 rounded-2xl p-6 lg:col-span-8">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-white">
@@ -522,10 +486,10 @@ export default function DashboardPage() {
                 </div>
               )}
             </div>
-          </div>
+          </Glass>
 
           {/* Top 3 Weakest Skills (4 cols) */}
-          <div className="liquid-glass col-span-12 rounded-2xl p-6 lg:col-span-4">
+          <Glass className="col-span-12 rounded-2xl p-6 lg:col-span-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-white">
                 Top 3 weakest skills
@@ -575,10 +539,10 @@ export default function DashboardPage() {
                 </p>
               )}
             </div>
-          </div>
+          </Glass>
 
           {/* Domain Mastery Breakdown (12 cols) */}
-          <div className="liquid-glass col-span-12 rounded-2xl p-6">
+          <Glass className="col-span-12 rounded-2xl p-6">
             <h2 className="text-lg font-bold text-white">
               Domain mastery breakdown
             </h2>
@@ -623,7 +587,7 @@ export default function DashboardPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Glass>
         </div>
 
         {/* Available Mock Exams */}
@@ -640,9 +604,9 @@ export default function DashboardPage() {
               const isCompleted = latest && latest.status === "COMPLETED";
 
               return (
-                <div
+                <Glass
                   key={exam.id}
-                  className="liquid-glass spring-card col-span-12 flex flex-col justify-between rounded-2xl p-6 md:col-span-6"
+                  className="spring-card col-span-12 flex flex-col justify-between rounded-2xl p-6 md:col-span-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -666,14 +630,7 @@ export default function DashboardPage() {
                         <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
                           In Progress ({latest.currentStage})
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => router.push(`/exam/${latest.id}`)}
-                          className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200"
-                        >
-                          <Play className="h-3.5 w-3.5" />
-                          Resume exam
-                        </button>
+                        <Button type="button" onClick={() => router.push(`/exam/${latest.id}`)} variant="filled" size="sm" icon={<Play />}>Resume exam</Button>
                       </>
                     ) : isCompleted ? (
                       <>
@@ -687,15 +644,7 @@ export default function DashboardPage() {
                           >
                             View results
                           </Link>
-                          <button
-                            type="button"
-                            disabled={startingExamId === exam.id}
-                            onClick={() => startOrResumeExam(exam.id, true)}
-                            className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-zinc-200"
-                          >
-                            <RotateCcw className="h-3.5 w-3.5" />
-                            Retake
-                          </button>
+                          <Button type="button" disabled={startingExamId === exam.id} onClick={() => startOrResumeExam(exam.id, true)} variant="filled" size="sm" icon={<RotateCcw />}>Retake</Button>
                         </div>
                       </>
                     ) : (
@@ -703,23 +652,15 @@ export default function DashboardPage() {
                         <span className="text-xs font-medium text-zinc-400">
                           Not started • 4 adaptive modules
                         </span>
-                        <button
-                          type="button"
-                          disabled={startingExamId === exam.id}
-                          onClick={() => startOrResumeExam(exam.id, false)}
-                          className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200"
-                        >
-                          {startingExamId === exam.id ? (
+                        <Button type="button" disabled={startingExamId === exam.id} onClick={() => startOrResumeExam(exam.id, false)} variant="filled" size="sm">{startingExamId === exam.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
                           ) : (
                             <Play className="h-3.5 w-3.5" />
-                          )}
-                          Start exam
-                        </button>
+                          )} Start exam</Button>
                       </>
                     )}
                   </div>
-                </div>
+                </Glass>
               );
             })}
           </div>

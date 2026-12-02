@@ -9,7 +9,7 @@ export const THEME_CHOICES = [
 export type ThemeChoice = (typeof THEME_CHOICES)[number]["value"];
 
 export const THEME_STORAGE_KEY = "sp-theme";
-export const DEFAULT_THEME: ThemeChoice = "dark";
+export const DEFAULT_THEME: ThemeChoice = "light";
 
 /** Anything else saved (including the retired "system" choice) falls back to the default. */
 export function isThemeChoice(v: unknown): v is ThemeChoice {
