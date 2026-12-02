@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { signIn, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { Loader2, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
+import { Button, Glass, Input } from "glisse";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -50,7 +51,7 @@ export default function AdminLoginPage() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop dark />
 
-      <div className="liquid-glass-dark w-full max-w-md rounded-2xl p-8 text-white">
+      <Glass className="w-full max-w-md rounded-2xl p-8 text-white">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
           <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-zinc-300">
@@ -76,40 +77,19 @@ export default function AdminLoginPage() {
             <label className="block text-xs font-semibold text-zinc-600">
               Admin email
             </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@satprep.com"
-              className="mt-1.5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/30"
-            />
+            <Input type="email" required value={email} placeholder="admin@satprep.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-zinc-600">
               Password
             </label>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="mt-1.5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/30"
-            />
+            <Input type="password" required value={password} placeholder="••••••••" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-lg hover:bg-zinc-200 disabled:opacity-60"
-          >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Unlock Admin CMS
-          </button>
+          <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Unlock Admin CMS</Button>
         </form>
-      </div>
+      </Glass>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { Ban, CheckCircle2, Crown, Loader2, RefreshCw, Search, Shield } from "lu
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { Button, Combobox, Glass, Input } from "glisse";
 
 interface AdminUserRow {
   id: string;
@@ -104,48 +105,25 @@ export default function AdminUsersPage() {
           </div>
         )}
 
-        <div className="liquid-glass rounded-2xl p-6 space-y-4">
+        <Glass className="rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
               <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-500" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
+              <Input type="text" value={search} placeholder="Search by name or email..." onValueChange={(v) => {
+                  setSearch(v);
                   setPage(1);
-                }}
-                placeholder="Search by name or email..."
-                className="w-full rounded-full border border-white/15 bg-zinc-950/85 py-2 pl-10 pr-4 text-xs font-medium focus:border-white focus:outline-none"
-              />
+                }} size="sm" className="w-full" />
             </div>
 
-            <select
-              value={role}
-              onChange={(e) => {
-                setRole(e.target.value);
+            <Combobox size="sm" items={[{ value: "ALL", label: "All roles" }, { value: "STUDENT", label: "Students" }, { value: "ADMIN", label: "Admins" }]} value={String(role)} onValueChange={(v) => {
+                setRole((v ?? ""));
                 setPage(1);
-              }}
-              className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
-            >
-              <option value="ALL">All roles</option>
-              <option value="STUDENT">Students</option>
-              <option value="ADMIN">Admins</option>
-            </select>
+              }} className="min-w-44" />
 
-            <select
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
+            <Combobox size="sm" items={[{ value: "ALL", label: "All statuses" }, { value: "VERIFIED", label: "Verified" }, { value: "UNVERIFIED", label: "Unverified" }, { value: "BANNED", label: "Suspended" }]} value={String(status)} onValueChange={(v) => {
+                setStatus((v ?? ""));
                 setPage(1);
-              }}
-              className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
-            >
-              <option value="ALL">All statuses</option>
-              <option value="VERIFIED">Verified</option>
-              <option value="UNVERIFIED">Unverified</option>
-              <option value="BANNED">Suspended</option>
-            </select>
+              }} className="min-w-44" />
           </div>
 
           {loading ? (
@@ -203,52 +181,25 @@ export default function AdminUsersPage() {
                         </td>
                         <td className="py-3">
                           <div className="flex flex-wrap gap-1.5">
-                            <button
-                              type="button"
-                              disabled={busyId === u.id}
-                              onClick={() =>
+                            <Button type="button" disabled={busyId === u.id} onClick={() =>
                                 runAction(
                                   u.id,
                                   { action: "SET_PRO_OVERRIDE", days: hasProOverride ? 0 : 30 },
                                   hasProOverride ? "Cleared Pro override" : "Granted 30-day Pro"
                                 )
-                              }
-                              className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/15"
-                            >
-                              <Crown className="h-3 w-3" />
-                              {hasProOverride ? "Clear Pro" : "+30d Pro"}
-                            </button>
+                              } size="sm" icon={<Crown />}>{hasProOverride ? "Clear Pro" : "+30d Pro"}</Button>
 
                             {!u.emailVerified && (
-                              <button
-                                type="button"
-                                disabled={busyId === u.id}
-                                onClick={() =>
+                              <Button type="button" disabled={busyId === u.id} onClick={() =>
                                   runAction(u.id, { action: "VERIFY_EMAIL" }, "Email verified")
-                                }
-                                className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500/15"
-                              >
-                                <CheckCircle2 className="h-3 w-3" />
-                                Verify
-                              </button>
+                                } size="sm" icon={<CheckCircle2 />}>Verify</Button>
                             )}
 
-                            <button
-                              type="button"
-                              disabled={busyId === u.id}
-                              onClick={() =>
+                            <Button type="button" disabled={busyId === u.id} onClick={() =>
                                 runAction(u.id, { action: "RESET_QUOTA" }, "Quota reset")
-                              }
-                              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:bg-white/5"
-                            >
-                              <RefreshCw className="h-3 w-3" />
-                              Reset quota
-                            </button>
+                              } size="sm" icon={<RefreshCw />}>Reset quota</Button>
 
-                            <button
-                              type="button"
-                              disabled={busyId === u.id}
-                              onClick={() =>
+                            <Button type="button" disabled={busyId === u.id} onClick={() =>
                                 runAction(
                                   u.id,
                                   {
@@ -257,16 +208,14 @@ export default function AdminUsersPage() {
                                   },
                                   u.role === "ADMIN" ? "Set STUDENT" : "Set ADMIN"
                                 )
-                              }
-                              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-white/10"
-                            >
-                              <Shield className="h-3 w-3" />
-                              {u.role === "ADMIN" ? "Demote" : "Make Admin"}
-                            </button>
+                              } size="sm" icon={<Shield />}>{u.role === "ADMIN" ? "Demote" : "Make Admin"}</Button>
 
-                            <button
+                            <Button
                               type="button"
-                              disabled={busyId === u.id}
+                              size="sm"
+                              loading={busyId === u.id}
+                              destructive={!u.isBanned}
+                              icon={<Ban />}
                               onClick={() =>
                                 runAction(
                                   u.id,
@@ -274,15 +223,9 @@ export default function AdminUsersPage() {
                                   u.isBanned ? "Unbanned" : "Suspended"
                                 )
                               }
-                              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
-                                u.isBanned
-                                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                                  : "border-red-500/30 bg-red-500/10 text-red-300"
-                              }`}
                             >
-                              <Ban className="h-3 w-3" />
                               {u.isBanned ? "Unban" : "Ban"}
-                            </button>
+                            </Button>
                           </div>
                         </td>
                       </tr>
@@ -298,25 +241,11 @@ export default function AdminUsersPage() {
               Page {page} of {totalPages}
             </span>
             <div className="flex gap-2">
-              <button
-                type="button"
-                disabled={page <= 1}
-                onClick={() => setPage((p) => p - 1)}
-                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                disabled={page >= totalPages}
-                onClick={() => setPage((p) => p + 1)}
-                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
-              >
-                Next
-              </button>
+              <Button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} size="sm">Previous</Button>
+              <Button type="button" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} size="sm">Next</Button>
             </div>
           </div>
-        </div>
+        </Glass>
       </main>
     </div>
   );

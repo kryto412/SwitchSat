@@ -20,6 +20,7 @@ import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { cn, safeJsonParse } from "@/lib/utils";
 import { customLevelLabel, scoreBadgeText } from "@/lib/mock-ui";
 import type { MCQOption, PassageHighlight } from "@/lib/constants";
+import { Button, Combobox, SegmentedControl } from "glisse";
 
 interface ResultAnswer {
   id: string;
@@ -488,45 +489,44 @@ export default function ResultsPage() {
         <LiquidGlassCard>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
             <h2 className="text-lg font-bold text-white">
-              Question-by-Question Review ({filteredAnswers.length})
+              Question review ({filteredAnswers.length})
             </h2>
 
             <div className="flex flex-wrap items-center gap-2">
-              <select
+              <SegmentedControl className="seg-wide"
+                aria-label="Section"
+                size="sm"
+                items={[
+                  { value: "ALL", label: "All" },
+                  { value: "RW", label: "Reading & Writing" },
+                  { value: "MATH", label: "Math" },
+                ]}
                 value={sectionFilter}
-                onChange={(e) => setSectionFilter(e.target.value as "ALL" | "RW" | "MATH")}
-                className="rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5 text-xs font-semibold"
-              >
-                <option value="ALL">All sections</option>
-                <option value="RW">Reading &amp; Writing</option>
-                <option value="MATH">Math</option>
-              </select>
+                onValueChange={(v) => setSectionFilter(v as "ALL" | "RW" | "MATH")}
+              />
 
-              <select
+              <SegmentedControl
+                aria-label="Answer status"
+                size="sm"
+                items={[
+                  { value: "ALL", label: "All" },
+                  { value: "CORRECT", label: "Correct" },
+                  { value: "INCORRECT", label: "Incorrect" },
+                  { value: "FLAGGED", label: "Flagged" },
+                ]}
                 value={statusFilter}
-                onChange={(e) =>
-                  setStatusFilter(e.target.value as "ALL" | "CORRECT" | "INCORRECT" | "FLAGGED")
-                }
-                className="rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5 text-xs font-semibold"
-              >
-                <option value="ALL">All statuses</option>
-                <option value="CORRECT">Correct only</option>
-                <option value="INCORRECT">Incorrect only</option>
-                <option value="FLAGGED">Flagged only</option>
-              </select>
+                onValueChange={(v) => setStatusFilter(v as "ALL" | "CORRECT" | "INCORRECT" | "FLAGGED")}
+              />
 
-              <select
+              <Combobox
+                aria-label="Domain"
+                size="sm"
+                className="min-w-56"
+                items={[{ value: "ALL", label: "All domains" }, ...domains.map((d) => ({ value: d, label: d }))]}
                 value={domainFilter}
-                onChange={(e) => setDomainFilter(e.target.value)}
-                className="rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5 text-xs font-semibold"
-              >
-                <option value="ALL">All domains</option>
-                {domains.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
+                onValueChange={(v) => setDomainFilter(v ?? "ALL")}
+                empty="No domains match"
+              />
             </div>
           </div>
 
@@ -608,13 +608,7 @@ export default function ResultsPage() {
                   {selectedRow.question.skill} ({selectedRow.question.difficulty})
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedRow(null)}
-                className="rounded-lg p-1.5 text-zinc-400 hover:bg-white/10"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <Button type="button" onClick={() => setSelectedRow(null)} aria-label="Close" icon={<X />} />
             </div>
 
             <div className="mt-5 space-y-5">

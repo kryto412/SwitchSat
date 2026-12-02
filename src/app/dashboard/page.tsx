@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import {
@@ -32,6 +31,7 @@ import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { cn } from "@/lib/utils";
 import { isGuestEmail, sectionScoreError } from "@/lib/estimate";
 import { Button, Glass, Input } from "glisse";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 interface AnalyticsData {
   user: {
@@ -236,13 +236,7 @@ export default function DashboardPage() {
               Track your adaptive Digital SAT performance and target your weakest domains.
             </p>
           </div>
-          <Link
-            href="/practice"
-            className="spring-pill inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200"
-          >
-            <Zap className="h-4 w-4" />
-            Custom practice drill
-          </Link>
+          <GlassLink href="/practice" variant="filled" size="lg" icon={<Zap />}>Custom practice drill</GlassLink>
         </div>
 
         {examError && (
@@ -360,7 +354,7 @@ export default function DashboardPage() {
                   </h3>
                   <form
                     onSubmit={submitRealScore}
-                    className="mt-3 flex flex-wrap items-end gap-3"
+                    className="mt-3 flex flex-wrap items-start gap-3"
                   >
                     <label className="text-xs font-medium text-zinc-400">
                       Test date
@@ -372,28 +366,28 @@ export default function DashboardPage() {
                         onChange={(e) =>
                           setRealForm({ ...realForm, testDate: e.target.value })
                         }
-                        className="mt-1 block rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2 text-sm"
+                        className="glass-field mt-1 block h-8 px-3 text-sm"
                       />
                     </label>
                     <label className="text-xs font-medium text-zinc-400">
                       Reading &amp; Writing
-                      <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.rwScore} aria-invalid={!!rwScoreError} aria-describedby="rwScore-error" onValueChange={(v) => setRealForm({ ...realForm, rwScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1" />
+                      <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.rwScore} aria-invalid={!!rwScoreError} aria-describedby="rwScore-error" size="md" onValueChange={(v) => setRealForm({ ...realForm, rwScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1 w-32" />
                       <span id="rwScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
                         {rwScoreError}
                       </span>
                     </label>
                     <label className="text-xs font-medium text-zinc-400">
                       Math
-                      <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.mathScore} aria-invalid={!!mathScoreError} aria-describedby="mathScore-error" onValueChange={(v) => setRealForm({ ...realForm, mathScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1" />
+                      <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.mathScore} aria-invalid={!!mathScoreError} aria-describedby="mathScore-error" size="md" onValueChange={(v) => setRealForm({ ...realForm, mathScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1 w-32" />
                       <span id="mathScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
                         {mathScoreError}
                       </span>
                     </label>
-                    <p className="pb-2 text-xs font-semibold text-zinc-300">
+                    <p className="mt-5 flex h-8 items-center text-xs font-semibold tabular-nums text-zinc-300">
                       Total:{" "}
                       {scoresValid ? Number(realForm.rwScore) + Number(realForm.mathScore) : "—"}
                     </p>
-                    <Button type="submit" disabled={realSaving || !scoresValid} variant="filled" size="sm" loading={realSaving}>Save score</Button>
+                    <Button type="submit" disabled={realSaving || !scoresValid} variant="filled" size="md" loading={realSaving} className="mt-5">Save score</Button>
                   </form>
                   {realError && (
                     <p className="mt-2 text-xs font-medium text-red-300">{realError}</p>
@@ -524,12 +518,7 @@ export default function DashboardPage() {
                       <span className="text-xs text-zinc-400">
                         {sk.correct}/{sk.total} correct
                       </span>
-                      <Link
-                        href={`/practice?skill=${encodeURIComponent(sk.skill)}`}
-                        className="spring-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-black hover:bg-zinc-200"
-                      >
-                        Drill this skill
-                      </Link>
+                      <GlassLink href={`/practice?skill=${encodeURIComponent(sk.skill)}`} variant="filled" size="sm">Drill this skill</GlassLink>
                     </div>
                   </div>
                 ))
@@ -638,13 +627,8 @@ export default function DashboardPage() {
                           Last Score: {latest.totalScore}
                         </span>
                         <div className="flex items-center gap-2">
-                          <Link
-                            href={`/results/${latest.id}`}
-                            className="spring-pill rounded-full border border-white/15 bg-zinc-950/80 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10"
-                          >
-                            View results
-                          </Link>
-                          <Button type="button" disabled={startingExamId === exam.id} onClick={() => startOrResumeExam(exam.id, true)} variant="filled" size="sm" icon={<RotateCcw />}>Retake</Button>
+                          <GlassLink href={`/results/${latest.id}`} size="sm">View results</GlassLink>
+                          <Button type="button" loading={startingExamId === exam.id} onClick={() => startOrResumeExam(exam.id, true)} variant="filled" size="sm" icon={<RotateCcw />}>Retake</Button>
                         </div>
                       </>
                     ) : (
@@ -652,11 +636,7 @@ export default function DashboardPage() {
                         <span className="text-xs font-medium text-zinc-400">
                           Not started • 4 adaptive modules
                         </span>
-                        <Button type="button" disabled={startingExamId === exam.id} onClick={() => startOrResumeExam(exam.id, false)} variant="filled" size="sm">{startingExamId === exam.id ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Play className="h-3.5 w-3.5" />
-                          )} Start exam</Button>
+                        <Button type="button" loading={startingExamId === exam.id} onClick={() => startOrResumeExam(exam.id, false)} variant="filled" size="sm" icon={<Play />}>Start exam</Button>
                       </>
                     )}
                   </div>

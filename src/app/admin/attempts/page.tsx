@@ -5,6 +5,7 @@ import { Loader2 } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { Button, Glass } from "glisse";
 
 interface AttemptRow {
   id: string;
@@ -59,7 +60,7 @@ export default function AdminAttemptsPage() {
 
         <AdminNav />
 
-        <div className="liquid-glass rounded-2xl p-6">
+        <Glass className="rounded-2xl p-6">
           {loading ? (
             <div className="flex h-48 items-center justify-center">
               <Loader2 className="h-7 w-7 animate-spin text-white" />
@@ -118,25 +119,11 @@ export default function AdminAttemptsPage() {
               Page {page} of {totalPages}
             </span>
             <div className="flex gap-2">
-              <button
-                type="button"
-                disabled={page <= 1}
-                onClick={() => setPage((p) => p - 1)}
-                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                disabled={page >= totalPages}
-                onClick={() => setPage((p) => p + 1)}
-                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
-              >
-                Next
-              </button>
+              <Button type="button" disabled={page <= 1} onClick={() => setPage((p) => p - 1)} size="sm">Previous</Button>
+              <Button type="button" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} size="sm">Next</Button>
             </div>
           </div>
-        </div>
+        </Glass>
       </main>
     </div>
   );

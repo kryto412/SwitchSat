@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { AlertTriangle, Loader2, Play, X } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MathMarkdown } from "@/components/MathMarkdown";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { Button, Glass } from "glisse";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 interface MistakeItem {
   answerId: string;
@@ -71,13 +72,7 @@ export default function MistakesPage() {
           </div>
 
           {mistakes.length > 0 && (
-            <Link
-              href="/practice?mode=mistakes"
-              className="spring-pill inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200"
-            >
-              <Play className="h-4 w-4" />
-              Practice My Mistakes ({mistakes.length})
-            </Link>
+            <GlassLink href="/practice?mode=mistakes" variant="filled" size="lg" icon={<Play />}>Practice My Mistakes ( {mistakes.length} )</GlassLink>
           )}
         </div>
 
@@ -150,7 +145,7 @@ export default function MistakesPage() {
 
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="liquid-glass max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-zinc-950/90 p-6 shadow-2xl">
+          <Glass className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-zinc-950/90 p-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-xs font-bold text-white">
@@ -160,13 +155,7 @@ export default function MistakesPage() {
                   {selected.question.skill}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="spring-pill rounded-full p-2 text-zinc-400 hover:bg-white/10"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <Button type="button" onClick={() => setSelected(null)} aria-label="Close" icon={<X />} />
             </div>
 
             <div className="mt-4 space-y-4">
@@ -187,7 +176,7 @@ export default function MistakesPage() {
                 <MathMarkdown content={selected.question.explanation} />
               </div>
             </div>
-          </div>
+          </Glass>
         </div>
       )}
     </div>

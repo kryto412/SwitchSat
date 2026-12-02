@@ -1,11 +1,12 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
+import { Button, Glass, Input } from "glisse";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -55,7 +56,7 @@ function ResetPasswordForm() {
   }
 
   return (
-    <div className="liquid-glass w-full max-w-md rounded-2xl p-8">
+    <Glass className="w-full max-w-md rounded-2xl p-8">
       <div className="flex flex-col items-center text-center">
         <SwitchPrepLogo size="lg" />
         <h1 className="mt-4 text-2xl font-bold text-white">
@@ -72,12 +73,7 @@ function ResetPasswordForm() {
             <CheckCircle2 className="mx-auto mb-2 h-6 w-6 text-emerald-400" />
             Password updated! Redirecting to sign in...
           </div>
-          <Link
-            href="/login"
-            className="block w-full rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
-          >
-            Sign in now
-          </Link>
+          <GlassLink href="/login" variant="filled" size="lg" className="w-full">Sign in now</GlassLink>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -90,43 +86,20 @@ function ResetPasswordForm() {
             <label className="block text-sm font-semibold text-zinc-300">
               New password
             </label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 6 characters"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
-            />
+            <Input type="password" required minLength={6} value={password} placeholder="At least 6 characters" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-zinc-300">
               Confirm password
             </label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              placeholder="Re-enter password"
-              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
-            />
+            <Input type="password" required minLength={6} value={confirm} placeholder="Re-enter password" onValueChange={setConfirm} size="lg" className="mt-1.5 w-full" />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
-          >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Update password
-          </button>
+          <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Update password</Button>
         </form>
       )}
-    </div>
+    </Glass>
   );
 }
 

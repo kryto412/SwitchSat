@@ -18,6 +18,7 @@ import { AdminNav } from "@/components/admin/AdminNav";
 import { MathMarkdown } from "@/components/MathMarkdown";
 import { MATH_DOMAINS, RW_DOMAINS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { Button, Checkbox, Combobox, Input } from "glisse";
 
 interface AdminModule {
   id: string;
@@ -338,19 +339,7 @@ export default function AdminPage() {
                 { id: "bank", label: `Question Bank (${questions.length})` },
               ] as const
             ).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTab(t.id)}
-                className={cn(
-                  "spring-pill rounded-full px-4 py-2 text-xs font-semibold",
-                  tab === t.id
-                    ? "bg-white text-black shadow-sm"
-                    : "text-zinc-300 hover:bg-white/10"
-                )}
-              >
-                {t.label}
-              </button>
+              <Button key={t.id} type="button" onClick={() => setTab(t.id)} variant={tab === t.id ? "filled" : "glass"} size="sm">{t.label}</Button>
             ))}
           </div>
         </div>
@@ -378,14 +367,7 @@ export default function AdminPage() {
                 <label className="block text-xs font-semibold text-zinc-300">
                   Exam title
                 </label>
-                <input
-                  type="text"
-                  required
-                  value={examTitle}
-                  onChange={(e) => setExamTitle(e.target.value)}
-                  placeholder="Official-style practice Test 2"
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-sm"
-                />
+                <Input type="text" required value={examTitle} placeholder="Official-style practice Test 2" onValueChange={setExamTitle} className="mt-1 w-full" />
               </div>
 
               <div>
@@ -398,27 +380,16 @@ export default function AdminPage() {
                   value={examDesc}
                   onChange={(e) => setExamDesc(e.target.value)}
                   placeholder="Full-length adaptive Digital SAT simulation..."
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-sm"
+                  className="glass-field mt-1 w-full px-3 py-2 text-sm"
                 />
               </div>
 
               <label className="flex items-center gap-2 text-xs font-medium text-zinc-300">
-                <input
-                  type="checkbox"
-                  checked={examPublished}
-                  onChange={(e) => setExamPublished(e.target.checked)}
-                />
+                <Checkbox checked={examPublished} onCheckedChange={setExamPublished} />
                 Publish immediately to students
               </label>
 
-              <button
-                type="submit"
-                disabled={creatingExam}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
-              >
-                <Plus className="h-4 w-4" />
-                Create exam + 6 modules
-              </button>
+              <Button type="submit" disabled={creatingExam} variant="filled" size="lg" className="w-full" icon={<Plus />}>Create exam + 6 modules</Button>
             </form>
 
             <div className="space-y-4 lg:col-span-2">
@@ -434,17 +405,7 @@ export default function AdminPage() {
                       </h3>
                       <p className="mt-1 text-xs text-zinc-400">{ex.description}</p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => togglePublish(ex)}
-                      className={cn(
-                        "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold",
-                        ex.isPublished
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/15 bg-white/5 text-zinc-300"
-                      )}
-                    >
-                      {ex.isPublished ? (
+                    <Button type="button" onClick={() => togglePublish(ex)} size="sm">{ex.isPublished ? (
                         <>
                           <Eye className="h-3.5 w-3.5" /> Published
                         </>
@@ -452,8 +413,7 @@ export default function AdminPage() {
                         <>
                           <EyeOff className="h-3.5 w-3.5" /> Draft
                         </>
-                      )}
-                    </button>
+                      )}</Button>
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -503,18 +463,7 @@ export default function AdminPage() {
                 <label className="block text-xs font-semibold text-zinc-300">
                   Assign to module (or leave as standalone practice bank)
                 </label>
-                <select
-                  value={qModuleId}
-                  onChange={(e) => setQModuleId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
-                >
-                  <option value="">Standalone practice bank</option>
-                  {allModules.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </select>
+                <Combobox size="sm" items={[{ value: "", label: "Standalone practice bank" }, ...allModules.map((m) => ({ value: String(m.id), label: String(m.label) }))]} value={String(qModuleId)} onValueChange={(v) => setQModuleId((v ?? ""))} className="mt-1 w-full min-w-44" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -522,35 +471,18 @@ export default function AdminPage() {
                   <label className="block text-xs font-semibold text-zinc-300">
                     Section
                   </label>
-                  <select
-                    value={qSection}
-                    onChange={(e) => {
-                      const sec = e.target.value as "RW" | "MATH";
+                  <Combobox size="sm" items={[{ value: "RW", label: "Reading & Writing" }, { value: "MATH", label: "Math" }]} value={String(qSection)} onValueChange={(v) => {
+                      const sec = (v ?? "") as "RW" | "MATH";
                       setQSection(sec);
                       setQDomain(sec === "RW" ? RW_DOMAINS[0] : MATH_DOMAINS[0]);
-                    }}
-                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  >
-                    <option value="RW">Reading &amp; Writing</option>
-                    <option value="MATH">Math</option>
-                  </select>
+                    }} className="mt-1 w-full min-w-44" />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-zinc-300">
                     Domain
                   </label>
-                  <select
-                    value={qDomain}
-                    onChange={(e) => setQDomain(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  >
-                    {domainOptions.map((d) => (
-                      <option key={d} value={d}>
-                        {d}
-                      </option>
-                    ))}
-                  </select>
+                  <Combobox size="sm" items={[...domainOptions.map((d) => ({ value: String(d), label: String(d) }))]} value={String(qDomain)} onValueChange={(v) => setQDomain((v ?? ""))} className="mt-1 w-full min-w-44" />
                 </div>
               </div>
 
@@ -559,47 +491,23 @@ export default function AdminPage() {
                   <label className="block text-xs font-semibold text-zinc-300">
                     Skill
                   </label>
-                  <input
-                    type="text"
-                    required
-                    value={qSkill}
-                    onChange={(e) => setQSkill(e.target.value)}
-                    placeholder="e.g., circles"
-                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  />
+                  <Input type="text" required value={qSkill} placeholder="e.g., circles" onValueChange={setQSkill} size="sm" className="mt-1 w-full" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-300">
                     Difficulty
                   </label>
-                  <select
-                    value={qDifficulty}
-                    onChange={(e) =>
-                      setQDifficulty(e.target.value as "EASY" | "MEDIUM" | "HARD")
-                    }
-                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  >
-                    <option value="EASY">EASY</option>
-                    <option value="MEDIUM">MEDIUM</option>
-                    <option value="HARD">HARD</option>
-                  </select>
+                  <Combobox size="sm" items={[{ value: "EASY", label: "EASY" }, { value: "MEDIUM", label: "MEDIUM" }, { value: "HARD", label: "HARD" }]} value={String(qDifficulty)} onValueChange={(v) => setQDifficulty((v ?? "") as "EASY" | "MEDIUM" | "HARD")} className="mt-1 w-full min-w-44" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-300">
                     Type
                   </label>
-                  <select
-                    value={qType}
-                    onChange={(e) => {
-                      const t = e.target.value as "MCQ" | "SPR";
+                  <Combobox size="sm" items={[{ value: "MCQ", label: "MCQ" }, { value: "SPR", label: "SPR (grid-in)" }]} value={String(qType)} onValueChange={(v) => {
+                      const t = (v ?? "") as "MCQ" | "SPR";
                       setQType(t);
                       setQCorrect(t === "MCQ" ? "A" : "");
-                    }}
-                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  >
-                    <option value="MCQ">MCQ</option>
-                    <option value="SPR">SPR (grid-in)</option>
-                  </select>
+                    }} className="mt-1 w-full min-w-44" />
                 </div>
               </div>
 
@@ -611,7 +519,7 @@ export default function AdminPage() {
                   rows={3}
                   value={qPassage}
                   onChange={(e) => setQPassage(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
+                  className="glass-field mt-1 w-full px-3 py-2 text-xs"
                 />
               </div>
 
@@ -620,14 +528,8 @@ export default function AdminPage() {
                   Diagram image (upload or URL)
                 </label>
                 <div className="mt-1 flex items-center gap-2">
-                  <input
-                    type="text"
-                    value={qImageUrl}
-                    onChange={(e) => setQImageUrl(e.target.value)}
-                    placeholder="/uploads/diagram.png or https://..."
-                    className="flex-1 rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  />
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                  <Input type="text" value={qImageUrl} placeholder="/uploads/diagram.png or https://..." onValueChange={setQImageUrl} size="sm" className="flex-1" />
+                  <label className="lg-glass lg-button cursor-pointer" data-size="sm">
                     <Upload className="h-3.5 w-3.5" />
                     Upload
                     <input
@@ -650,40 +552,16 @@ export default function AdminPage() {
                   value={qPrompt}
                   onChange={(e) => setQPrompt(e.target.value)}
                   placeholder="If $2x + 5 = 17$, what is $x$?"
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
+                  className="glass-field mt-1 w-full px-3 py-2 text-xs"
                 />
               </div>
 
               {qType === "MCQ" && (
                 <div className="grid grid-cols-2 gap-2.5">
-                  <input
-                    required
-                    value={qOptA}
-                    onChange={(e) => setQOptA(e.target.value)}
-                    placeholder="Option A"
-                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  />
-                  <input
-                    required
-                    value={qOptB}
-                    onChange={(e) => setQOptB(e.target.value)}
-                    placeholder="Option B"
-                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  />
-                  <input
-                    required
-                    value={qOptC}
-                    onChange={(e) => setQOptC(e.target.value)}
-                    placeholder="Option C"
-                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  />
-                  <input
-                    required
-                    value={qOptD}
-                    onChange={(e) => setQOptD(e.target.value)}
-                    placeholder="Option D"
-                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
-                  />
+                  <Input required value={qOptA} placeholder="Option A" onValueChange={setQOptA} size="sm" />
+                  <Input required value={qOptB} placeholder="Option B" onValueChange={setQOptB} size="sm" />
+                  <Input required value={qOptC} placeholder="Option C" onValueChange={setQOptC} size="sm" />
+                  <Input required value={qOptD} placeholder="Option D" onValueChange={setQOptD} size="sm" />
                 </div>
               )}
 
@@ -694,12 +572,7 @@ export default function AdminPage() {
                     ? "(A, B, C, or D)"
                     : "(Pipe-delimited equivalents, e.g. 1/2|0.5|.5)"}
                 </label>
-                <input
-                  required
-                  value={qCorrect}
-                  onChange={(e) => setQCorrect(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs font-mono"
-                />
+                <Input required value={qCorrect} onValueChange={setQCorrect} size="sm" className="mt-1 w-full" />
               </div>
 
               <div>
@@ -711,17 +584,11 @@ export default function AdminPage() {
                   rows={3}
                   value={qExplanation}
                   onChange={(e) => setQExplanation(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
+                  className="glass-field mt-1 w-full px-3 py-2 text-xs"
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={savingQ}
-                className="w-full rounded-lg bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
-              >
-                {savingQ ? "Saving..." : "Save Question"}
-              </button>
+              <Button type="submit" disabled={savingQ} variant="filled" size="lg" className="w-full">{savingQ ? "Saving..." : "Save Question"}</Button>
             </form>
 
             {/* Right Live KaTeX Preview */}
@@ -796,25 +663,14 @@ export default function AdminPage() {
               <label className="block text-xs font-semibold text-zinc-300">
                 Target module (optional)
               </label>
-              <select
-                value={bulkModuleId}
-                onChange={(e) => setBulkModuleId(e.target.value)}
-                className="mt-1 w-full max-w-md rounded-lg border border-white/15 px-3 py-2 text-xs"
-              >
-                <option value="">Standalone practice bank</option>
-                {allModules.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
+              <Combobox size="sm" items={[{ value: "", label: "Standalone practice bank" }, ...allModules.map((m) => ({ value: String(m.id), label: String(m.label) }))]} value={String(bulkModuleId)} onValueChange={(v) => setBulkModuleId((v ?? ""))} className="mt-1 w-full min-w-44" />
             </div>
 
             <textarea
               rows={14}
               value={bulkJson}
               onChange={(e) => setBulkJson(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-white p-4 font-mono text-xs text-zinc-100"
+              className="glass-field w-full p-4 font-mono text-xs"
             />
 
             {bulkResult && (
@@ -842,15 +698,7 @@ export default function AdminPage() {
               </div>
             )}
 
-            <button
-              type="button"
-              disabled={importingBulk}
-              onClick={handleBulkImport}
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
-            >
-              {importingBulk && <Loader2 className="h-4 w-4 animate-spin" />}
-              Validate &amp; Import Questions
-            </button>
+            <Button type="button" disabled={importingBulk} onClick={handleBulkImport} variant="filled" size="lg" loading={importingBulk}>Validate &amp; Import Questions</Button>
           </div>
         ) : (
           <div className="rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm">
@@ -860,33 +708,15 @@ export default function AdminPage() {
               </h2>
               <div className="flex flex-wrap items-center gap-2">
                 {(["ALL", "DRAFT", "PUBLISHED", "ARCHIVED"] as const).map((st) => (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => setBankStatus(st)}
-                    className={cn(
-                      "rounded-full px-3 py-1 text-xs font-semibold border",
-                      bankStatus === st
-                        ? "border-white bg-white text-black"
-                        : "border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10"
-                    )}
-                  >
-                    {st}
-                  </button>
+                  <Button key={st} type="button" onClick={() => setBankStatus(st)} variant={bankStatus === st ? "filled" : "glass"} size="sm">{st}</Button>
                 ))}
                 {questions.some((q) => q.status === "DRAFT") && (
-                  <button
-                    type="button"
-                    onClick={() =>
+                  <Button type="button" onClick={() =>
                       handleBulkStatusChange(
                         questions.filter((q) => q.status === "DRAFT").map((q) => q.id),
                         "PUBLISHED"
                       )
-                    }
-                    className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
-                  >
-                    Publish visible drafts
-                  </button>
+                    } size="sm">Publish visible drafts</Button>
                 )}
               </div>
             </div>
@@ -938,30 +768,10 @@ export default function AdminPage() {
                       </td>
                       <td className="py-2.5 flex items-center gap-1">
                         {q.status === "DRAFT" && (
-                          <button
-                            type="button"
-                            onClick={() => handleBulkStatusChange([q.id], "PUBLISHED")}
-                            className="rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-semibold text-emerald-300 hover:bg-emerald-500/15"
-                          >
-                            Publish
-                          </button>
+                          <Button type="button" onClick={() => handleBulkStatusChange([q.id], "PUBLISHED")} size="sm">Publish</Button>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => handleDuplicateQuestion(q)}
-                          className="rounded p-1 text-zinc-500 hover:bg-white/5 hover:text-white"
-                          title="Duplicate question into editor"
-                        >
-                          <Copy className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteQuestion(q.id)}
-                          className="rounded p-1 text-zinc-500 hover:bg-rose-500/10 hover:text-rose-400"
-                          title="Delete question"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </button>
+                        <Button type="button" onClick={() => handleDuplicateQuestion(q)} title="Duplicate question into editor" aria-label="Duplicate question" icon={<Copy />} />
+                        <Button type="button" onClick={() => handleDeleteQuestion(q.id)} title="Delete question" aria-label="Delete question" icon={<Trash2 />} />
                       </td>
                     </tr>
                   ))}

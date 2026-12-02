@@ -5,6 +5,7 @@ import { AlertTriangle, Loader2 } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { AdminNav } from "@/components/admin/AdminNav";
+import { Button, Combobox, Glass } from "glisse";
 
 interface CalibrationItem {
   id: string;
@@ -178,48 +179,28 @@ export default function AdminCalibrationPage() {
               ["real", "Real vs. estimate"],
             ] as const
           ).map(([key, label]) => (
-            <button
+            <Button
               key={key}
               type="button"
+              size="sm"
+              aria-pressed={view === key}
+              variant={view === key ? "filled" : "glass"}
               onClick={() => setView(key)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold ${
-                view === key
-                  ? "bg-white text-black"
-                  : "border border-white/15 bg-zinc-950/85 text-zinc-300"
-              }`}
             >
               {label}
-            </button>
+            </Button>
           ))}
         </div>
 
         {view === "real" ? (
-          <div className="liquid-glass rounded-2xl p-6">
+          <Glass className="rounded-2xl p-6">
             <RealVsEstimate />
-          </div>
+          </Glass>
         ) : (
-        <div className="liquid-glass rounded-2xl p-6 space-y-4">
+        <Glass className="rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={section}
-              onChange={(e) => setSection(e.target.value)}
-              className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
-            >
-              <option value="ALL">All sections</option>
-              <option value="RW">Reading &amp; Writing</option>
-              <option value="MATH">Math</option>
-            </select>
-            <select
-              value={sortBy}
-              onChange={(e) =>
-                setSortBy(e.target.value as "hardest" | "easiest" | "most_answered")
-              }
-              className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
-            >
-              <option value="hardest">Hardest first (lowest %)</option>
-              <option value="easiest">Easiest first (highest %)</option>
-              <option value="most_answered">Most attempted</option>
-            </select>
+            <Combobox size="sm" items={[{ value: "ALL", label: "All sections" }, { value: "RW", label: "Reading & Writing" }, { value: "MATH", label: "Math" }]} value={String(section)} onValueChange={(v) => setSection((v ?? ""))} className="min-w-44" />
+            <Combobox size="sm" items={[{ value: "hardest", label: "Hardest first (lowest %)" }, { value: "easiest", label: "Easiest first (highest %)" }, { value: "most_answered", label: "Most attempted" }]} value={String(sortBy)} onValueChange={(v) => setSortBy((v ?? "") as "hardest" | "easiest" | "most_answered")} className="min-w-44" />
           </div>
 
           {loading ? (
@@ -277,7 +258,7 @@ export default function AdminCalibrationPage() {
               </table>
             </div>
           )}
-        </div>
+        </Glass>
         )}
       </main>
     </div>

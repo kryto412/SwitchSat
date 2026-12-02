@@ -21,6 +21,8 @@ import { ZoomableDiagram } from "@/components/exam/ZoomableDiagram";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import type { MCQOption, PassageHighlight } from "@/lib/constants";
 import { cn, formatSecondsToMMSS, safeJsonParse } from "@/lib/utils";
+import { Button } from "glisse";
+import { GlassLink } from "@/components/ui/GlassLink";
 
 interface ReviewItem {
   index: number;
@@ -127,21 +129,9 @@ export default function PracticeReviewPage() {
 
           <div className="flex flex-wrap gap-3">
             {stats.incorrect > 0 && (
-              <Link
-                href="/practice?mode=mistakes"
-                className="spring-pill inline-flex items-center gap-1.5 rounded-full border border-rose-500/50 bg-rose-500/10 px-5 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/15"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                Practice mistakes again
-              </Link>
+              <GlassLink href="/practice?mode=mistakes" size="lg" icon={<RotateCcw />}>Practice mistakes again</GlassLink>
             )}
-            <Link
-              href="/practice"
-              className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-[#F97316] px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#EA580C]"
-            >
-              <Play className="h-3.5 w-3.5 fill-white" />
-              New practice session
-            </Link>
+            <GlassLink href="/practice" size="lg" icon={<Play />}>New practice session</GlassLink>
           </div>
         </div>
 
@@ -207,19 +197,7 @@ export default function PracticeReviewPage() {
                 },
               ] as const
             ).map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setFilter(f.id)}
-                className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
-                  filter === f.id
-                    ? "border-white bg-white text-black"
-                    : "border-white/10 bg-zinc-950 text-zinc-300 hover:bg-white/5"
-                )}
-              >
-                {f.label}
-              </button>
+              <Button key={f.id} type="button" onClick={() => setFilter(f.id)} variant={filter === f.id ? "filled" : "glass"} size="sm">{f.label}</Button>
             ))}
           </div>
 
