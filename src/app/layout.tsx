@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "glisse/styles.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { FeedbackButton } from "@/components/FeedbackButton";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -47,7 +48,10 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark">
       <body className="min-h-screen bg-black font-sans text-white">
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <FeedbackButton />
+        </Providers>
       </body>
     </html>
   );

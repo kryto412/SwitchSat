@@ -95,3 +95,9 @@
 
 /* Silver text selection to match the dark stage */
 ::selection { background: rgba(255, 255, 255, 0.85); color: #000; }
+
+/* Glisse accent: the site's primary action is white with black text.
+   Glisse themes the fill with --lg-fill but has no variable for the label,
+   so the filled button's label colour is set here. */
+:root { --lg-fill: #f4f4f5; }
+.lg-button[data-variant="filled"] { color: #09090b; }

@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   FileUp,
   History,
+  MessageSquareWarning,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ const ADMIN_TABS = [
   { href: "/admin/attempts", label: "Attempts", icon: ClipboardCheck },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/calibration", label: "Calibration", icon: Activity },
+  { href: "/admin/feedback", label: "Feedback", icon: MessageSquareWarning },
   { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/audit-logs", label: "Audit logs", icon: History },
 ];
