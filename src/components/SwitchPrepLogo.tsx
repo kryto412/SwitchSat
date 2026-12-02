@@ -4,7 +4,8 @@ import { cn } from "@/lib/utils";
 /**
  * The SwitchPrep mark: an "S" drawn as a bent toggle switch. The lower end is
  * the switch knob (a ring); the upper end shoots off as an arrow, up and right.
- * Stroked with the brand gradient (violet → blue → cyan) in every theme; the
+ * Stroked with a gradient that follows the colour mode (silver, navy, cyan or
+ * purple); generated images use the violet → cyan brand stops. The
  * neon and violet modes add a glow through the .brand-glow class.
  * Geometry is shared with the generated favicon / link-preview images.
  */
@@ -38,9 +39,10 @@ export function SwitchPrepMark({ className }: { className?: string }) {
     <svg viewBox={MARK.viewBox} fill="none" aria-hidden className={cn("brand-glow", className)}>
       <defs>
         <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2}>
-          <stop offset="0" stopColor={MARK.stops[0]} />
-          <stop offset="0.5" stopColor={MARK.stops[1]} />
-          <stop offset="1" stopColor={MARK.stops[2]} />
+          {/* Colours follow the mode (--logo-a/b/c in globals.css); brand stops as fallback. */}
+          <stop offset="0" style={{ stopColor: `var(--logo-a, ${MARK.stops[0]})` }} />
+          <stop offset="0.5" style={{ stopColor: `var(--logo-b, ${MARK.stops[1]})` }} />
+          <stop offset="1" style={{ stopColor: `var(--logo-c, ${MARK.stops[2]})` }} />
         </linearGradient>
       </defs>
       <g stroke={`url(#${id})`} strokeLinecap="round" strokeLinejoin="round">
@@ -67,7 +69,7 @@ export function SwitchPrepLogo({ size = "md", className }: SwitchPrepLogoProps) 
   return <SwitchPrepMark className={cn("shrink-0", dims, className)} />;
 }
 
-/** Wordmark: "Switch" in the text colour, "Prep" in violet, and a cyan "SAT" tag. */
+/** Wordmark: "Switch" in the text colour; "Prep" and the "SAT" tag in the mode's logo accent. */
 export function SwitchPrepWordmark({
   size = "md",
   showSat = true,
@@ -82,10 +84,10 @@ export function SwitchPrepWordmark({
     <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", text, className)}>
       <span>
         <span className="text-white">Switch</span>
-        <span className="text-brand-violet">Prep</span>
+        <span className="text-logo">Prep</span>
       </span>
       {showSat && (
-        <span className="rounded-full border border-brand-cyan/40 bg-brand-cyan/10 px-1.5 py-px text-[0.68em] font-semibold leading-tight text-brand-cyan">
+        <span className="rounded-full border border-logo/40 bg-logo/10 px-1.5 py-px text-[0.68em] font-semibold leading-tight text-logo">
           SAT
         </span>
       )}

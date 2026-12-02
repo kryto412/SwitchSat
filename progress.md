@@ -123,6 +123,11 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
    - Reworded leftover Title Case buttons, exclamation marks and "DSAT" jargon.
    - The phone nav row no longer shows a scrollbar line.
 
+5. **Logo follows the mode; navy Light mode.**
+   - The mark's gradient, "Prep" and the "SAT" tag now take each mode's colours: silver in Dark, navy in Light, cyan in Neon blue and purple in Violet. They are set by `--logo-a/b/c` and `--logo-accent` in `globals.css`. The favicon and link preview keep the violet → cyan brand gradient.
+   - Light mode is now a white page with dark-navy text and navy buttons, built on a navy-tinted grey scale.
+   - Dashboard fixes: the greeting falls back to "Welcome back" when there is no name and otherwise uses the first name. Removed a stray dash ("realistic – adaptive"). Domain mastery shows a hint when it is empty.
+
 ## Open items
 
 - Merge PR #1 so `main` matches what is deployed. (Done.)

@@ -37,23 +37,28 @@
     --chart-1: rgb(244 244 245);
     --chart-2: rgb(161 161 170);
     --chart-grid: rgb(39 39 42);
+    --logo-a: #8a8a94;
+    --logo-b: #d4d4d8;
+    --logo-c: #ffffff;
+    --logo-accent: 212 212 216;
     color-scheme: dark;
   }
 
+  /* Light: white page, dark-navy text, navy accents. The neutral ramp is navy-tinted. */
   [data-mode="light"] {
-    --c-white: 9 9 11;
+    --c-white: 11 23 54;
     --c-black: 255 255 255;
-    --zinc-50: 9 9 11;
-    --zinc-100: 24 24 27;
-    --zinc-200: 39 39 42;
-    --zinc-300: 63 63 70;
-    --zinc-400: 82 82 91;
-    --zinc-500: 113 113 122;
-    --zinc-600: 161 161 170;
-    --zinc-700: 212 212 216;
-    --zinc-800: 228 228 231;
-    --zinc-900: 244 244 245;
-    --zinc-950: 250 250 250;
+    --zinc-50: 11 23 54;
+    --zinc-100: 17 31 68;
+    --zinc-200: 30 45 85;
+    --zinc-300: 45 62 105;
+    --zinc-400: 71 85 125;
+    --zinc-500: 100 116 150;
+    --zinc-600: 148 160 190;
+    --zinc-700: 200 208 225;
+    --zinc-800: 222 228 240;
+    --zinc-900: 238 242 249;
+    --zinc-950: 247 249 253;
     --emerald-200: 4 120 87;
     --emerald-300: 4 120 87;
     --emerald-400: 5 150 105;
@@ -66,17 +71,21 @@
     --amber-200: 180 83 9;
     --amber-300: 180 83 9;
     --amber-400: 217 119 6;
-    --stage-light: rgb(124 58 237 / 0.07);
-    --stage-light-2: rgb(34 211 238 / 0.08);
-    --stage-floor: rgb(244 244 245 / 1);
-    --glass-tint: 9 9 11;
-    --glass-shadow: rgb(24 24 27 / 0.08);
+    --stage-light: rgb(29 78 216 / 0.07);
+    --stage-light-2: rgb(11 23 54 / 0.04);
+    --stage-floor: rgb(238 242 249 / 0.6);
+    --glass-tint: 11 23 54;
+    --glass-shadow: rgb(11 23 54 / 0.1);
     --brand-glow: 0;
-    --lg-fill: #18181b;
-    --lg-fill-label: #fafafa;
-    --chart-1: rgb(24 24 27);
-    --chart-2: rgb(113 113 122);
-    --chart-grid: rgb(228 228 231);
+    --lg-fill: #0b1736;
+    --lg-fill-label: #ffffff;
+    --chart-1: rgb(11 23 54);
+    --chart-2: rgb(100 116 150);
+    --chart-grid: rgb(222 228 240);
+    --logo-a: #0b1736;
+    --logo-b: #1e3a8a;
+    --logo-c: #2563eb;
+    --logo-accent: 30 58 138;
     color-scheme: light;
   }
 
@@ -105,6 +114,10 @@
     --chart-1: rgb(34 211 238);
     --chart-2: rgb(167 139 250);
     --chart-grid: rgb(22 40 76);
+    --logo-a: #2563eb;
+    --logo-b: #22d3ee;
+    --logo-c: #a5f3fc;
+    --logo-accent: 34 211 238;
     color-scheme: dark;
   }
 
@@ -133,6 +146,10 @@
     --chart-1: rgb(196 181 253);
     --chart-2: rgb(34 211 238);
     --chart-grid: rgb(38 28 66);
+    --logo-a: #6d28d9;
+    --logo-b: #a78bfa;
+    --logo-c: #e9d5ff;
+    --logo-accent: 167 139 250;
     color-scheme: dark;
   }
 
@@ -148,10 +165,11 @@
     --radius: 0.5rem;
   }
 
-  /* Brand text needs more contrast on white (comes after :root so it wins). */
+  /* Brand colours (exam stripe) in light mode: navy and blues. Comes after :root so it wins. */
   [data-mode="light"] {
-    --brand-violet: 124 58 237;
-    --brand-cyan: 8 145 178;
+    --brand-violet: 11 23 54;
+    --brand-blue: 30 58 138;
+    --brand-cyan: 37 99 235;
   }
 
   * {
@@ -205,8 +223,8 @@ html.theme-ready body {
 
 /* Brand mark glow: on in the neon and violet modes only */
 .brand-glow {
-  filter: drop-shadow(0 0 calc(var(--brand-glow) * 6px) rgb(var(--brand-cyan) / calc(var(--brand-glow) * 0.55)))
-    drop-shadow(0 0 calc(var(--brand-glow) * 14px) rgb(var(--brand-violet) / calc(var(--brand-glow) * 0.35)));
+  filter: drop-shadow(0 0 calc(var(--brand-glow) * 6px) rgb(var(--logo-accent) / calc(var(--brand-glow) * 0.55)))
+    drop-shadow(0 0 calc(var(--brand-glow) * 14px) rgb(var(--logo-accent) / calc(var(--brand-glow) * 0.3)));
 }
 
 /* Motion: one easing, colour/surface changes only, a small press on pills */

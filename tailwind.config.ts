@@ -46,6 +46,7 @@ const config: Config = {
         red: status("red"),
         rose: status("rose"),
         amber: status("amber"),
+        logo: v("logo-accent"),
         brand: {
           violet: v("brand-violet"),
           blue: v("brand-blue"),

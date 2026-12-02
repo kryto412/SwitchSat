@@ -138,7 +138,7 @@ export default async function HomePage() {
         <section className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center gap-16 px-6 pb-24 pt-4 lg:grid-cols-[1fr_1.1fr] lg:px-10">
           <div className="landing-rise">
             <h1 className="text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
-              Switch<span className="text-brand-violet">Prep</span> SAT
+              Switch<span className="text-logo">Prep</span> SAT
             </h1>
             <p className="mt-3 text-base text-zinc-400">Adaptive Digital SAT mock exams</p>
             <p className="mt-8 text-2xl font-medium tracking-tight text-zinc-100 sm:text-3xl">

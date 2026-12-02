@@ -28,7 +28,7 @@ const ICONS: Record<ThemeChoice, LucideIcon> = {
 const SWATCH: Record<ThemeChoice, [string, string]> = {
   system: ["#ffffff", "#09090b"],
   dark: ["#000000", "#f4f4f5"],
-  light: ["#fafafa", "#18181b"],
+  light: ["#ffffff", "#0b1736"],
   neon: ["#030716", "#22d3ee"],
   violet: ["#090514", "#a78bfa"],
 };

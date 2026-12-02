@@ -219,7 +219,7 @@ export default function DashboardPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-              Welcome back, {analytics?.user?.name}
+              {analytics?.user?.name?.trim() ? `Welcome back, ${analytics.user.name.trim().split(/\s+/)[0]}` : "Welcome back"}
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
               Track your adaptive Digital SAT performance and target your weakest domains.
@@ -339,7 +339,7 @@ export default function DashboardPage() {
                   </p>
                 ) : (
                   <p className="mt-3 text-sm text-zinc-400">
-                    Take a realistic – adaptive mock to get your estimate
+                    Take a realistic adaptive mock to get your estimate
                   </p>
                 )}
 
@@ -563,6 +563,11 @@ export default function DashboardPage() {
               Accuracy across all 8 official Digital SAT domains
             </p>
 
+            {!analytics?.domainMastery?.length && (
+              <p className="mt-6 text-sm text-zinc-400">
+                Answer a few questions in a mock or drill to see accuracy by domain.
+              </p>
+            )}
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {analytics?.domainMastery.map((d) => (
                 <div key={d.domain} className="space-y-2">
