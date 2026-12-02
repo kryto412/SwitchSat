@@ -735,7 +735,7 @@ function PracticeBuilderInner() {
                         className={cn(
                           "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
                           sectionTestFormat === "FULL_SECTION"
-                            ? "bg-white text-black"
+                            ? "bg-black/10 text-black"
                             : "bg-white/10 text-white"
                         )}
                       >
@@ -747,7 +747,7 @@ function PracticeBuilderInner() {
                       className={cn(
                         "mt-2 text-xs font-semibold",
                         sectionTestFormat === "FULL_SECTION"
-                          ? "text-zinc-300"
+                          ? "text-zinc-700"
                           : "text-white"
                       )}
                     >
@@ -786,7 +786,7 @@ function PracticeBuilderInner() {
                         className={cn(
                           "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
                           sectionTestFormat === "SINGLE_MODULE"
-                            ? "bg-white text-black"
+                            ? "bg-black/10 text-black"
                             : "bg-white/10 text-white"
                         )}
                       >
@@ -798,7 +798,7 @@ function PracticeBuilderInner() {
                       className={cn(
                         "mt-2 text-xs font-semibold",
                         sectionTestFormat === "SINGLE_MODULE"
-                          ? "text-zinc-300"
+                          ? "text-zinc-700"
                           : "text-white"
                       )}
                     >
@@ -1007,7 +1007,7 @@ function PracticeBuilderInner() {
                               className={cn(
                                 "absolute right-3 top-3 rounded-full px-2 py-0.5 text-[10px] font-bold",
                                 active
-                                  ? "bg-white/15 text-zinc-300"
+                                  ? "bg-black/10 text-black"
                                   : "bg-white/5 text-white"
                               )}
                             >
