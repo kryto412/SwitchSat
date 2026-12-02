@@ -6,9 +6,7 @@ import { FeedbackButton } from "@/components/FeedbackButton";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "https://switchprep-sat.vercel.app"
-  ),
+  metadataBase: new URL("https://switchprep-sat.vercel.app"),
   title: {
     default: "SwitchPrep SAT",
     template: "%s | SwitchPrep SAT",
@@ -17,13 +15,13 @@ export const metadata: Metadata = {
     "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
   openGraph: {
     type: "website",
-    url: "/",
+    url: "https://switchprep-sat.vercel.app",
     siteName: "SwitchPrep SAT",
     title: "SwitchPrep SAT",
     description:
       "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
     images: [
-      { url: "/brand/og", width: 1200, height: 630, alt: "SwitchPrep SAT", type: "image/png" },
+      { url: "/og-image.png", width: 1200, height: 630, alt: "SwitchPrep SAT" },
     ],
   },
   twitter: {
@@ -31,7 +29,7 @@ export const metadata: Metadata = {
     title: "SwitchPrep SAT",
     description:
       "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
-    images: ["/brand/og"],
+    images: ["/og-image.png"],
   },
   // Icons are served from /brand/* route handlers instead of app/icon.tsx:
   // Next's metadata-route loader fails on project paths containing an apostrophe.
