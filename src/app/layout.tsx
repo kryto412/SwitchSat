@@ -19,12 +19,22 @@ export const metadata: Metadata = {
     title: "SwitchPrep SAT",
     description:
       "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
+    images: [
+      { url: "/brand/og", width: 1200, height: 630, alt: "SwitchPrep SAT", type: "image/png" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "SwitchPrep SAT",
     description:
       "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
+    images: ["/brand/og"],
+  },
+  // Icons are served from /brand/* route handlers instead of app/icon.tsx:
+  // Next's metadata-route loader fails on project paths containing an apostrophe.
+  icons: {
+    icon: [{ url: "/brand/icon", type: "image/png", sizes: "32x32" }],
+    apple: [{ url: "/brand/apple-icon", type: "image/png", sizes: "180x180" }],
   },
 };
 
@@ -35,7 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 font-sans text-blue-950">
+      <body className="min-h-screen bg-black font-sans text-white">
         <Providers>{children}</Providers>
       </body>
     </html>

@@ -1,10 +1,7 @@
 import { ImageResponse } from "next/og";
 
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-export const alt = "SwitchPrep SAT";
-
-export default function Image() {
+// Shared Open Graph / Twitter card image.
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -43,6 +40,6 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size }
+    { width: 1200, height: 630 }
   );
 }
