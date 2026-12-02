@@ -44,23 +44,23 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
       {/* Top dimmed region */}
       <div
         style={{ height: topY }}
-        className="w-full bg-blue-950/35 transition-none"
+        className="w-full bg-black/60 transition-none"
       />
 
       {/* Active reading window */}
       <div
         style={{ height: bandHeight }}
-        className="relative w-full border-y-2 border-blue-600/80 bg-transparent"
+        className="relative w-full border-y-2 border-white/80 bg-transparent"
       >
         {/* Drag handle & close controls */}
         <div
           onMouseDown={(e) => {
             dragRef.current = { startY: e.clientY, origTop: topY };
           }}
-          className="pointer-events-auto absolute right-6 top-1 flex cursor-ns-resize items-center gap-1.5 rounded-md bg-blue-950/90 px-2.5 py-1 text-[11px] font-semibold text-white shadow"
+          className="pointer-events-auto absolute right-6 top-1 flex cursor-ns-resize items-center gap-1.5 rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-black shadow"
           title="Drag vertically to move Line Reader"
         >
-          <GripHorizontal className="h-3.5 w-3.5 text-slate-300" />
+          <GripHorizontal className="h-3.5 w-3.5 text-zinc-600" />
           <span>Line Reader</span>
           <button
             type="button"
@@ -68,7 +68,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
               e.stopPropagation();
               onClose();
             }}
-            className="ml-1 rounded p-0.5 text-slate-300 hover:bg-slate-700 hover:text-white"
+            className="ml-1 rounded p-0.5 text-zinc-600 hover:bg-zinc-700 hover:text-white"
             title="Close Line Reader"
           >
             <X className="h-3 w-3" />
@@ -81,7 +81,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
             e.stopPropagation();
             resizeRef.current = { startY: e.clientY, origHeight: bandHeight };
           }}
-          className="pointer-events-auto absolute bottom-0 right-6 h-3 w-12 cursor-ns-resize rounded-t bg-blue-600/90 hover:bg-blue-700"
+          className="pointer-events-auto absolute bottom-0 right-6 h-3 w-12 cursor-ns-resize rounded-t bg-white hover:bg-zinc-200"
           title="Drag to resize band height"
         />
       </div>
@@ -89,7 +89,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
       {/* Bottom dimmed region */}
       <div
         style={{ height: `calc(100vh - ${topY + bandHeight}px)` }}
-        className="w-full bg-blue-950/35 transition-none"
+        className="w-full bg-black/60 transition-none"
       />
     </div>
   );

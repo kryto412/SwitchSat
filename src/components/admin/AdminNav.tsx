@@ -42,8 +42,8 @@ export function AdminNav() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors",
                 active
-                  ? "bg-blue-950 text-white shadow-sm"
-                  : "text-slate-700 hover:bg-white/70 hover:text-blue-950"
+                  ? "bg-white text-black shadow-sm"
+                  : "text-zinc-300 hover:bg-white/10 hover:text-white"
               )}
             >
               <Icon className="h-3.5 w-3.5" />

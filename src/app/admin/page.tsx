@@ -321,10 +321,10 @@ export default function AdminPage() {
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
               Admin CMS &amp; Question Importer
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-zinc-400">
               Manage adaptive exams, author KaTeX questions with live preview, or bulk import JSON.
             </p>
           </div>
@@ -345,8 +345,8 @@ export default function AdminPage() {
                 className={cn(
                   "spring-pill rounded-full px-4 py-2 text-xs font-semibold",
                   tab === t.id
-                    ? "bg-blue-950 text-white shadow-sm"
-                    : "text-slate-700 hover:bg-white/70"
+                    ? "bg-white text-black shadow-sm"
+                    : "text-zinc-300 hover:bg-white/10"
                 )}
               >
                 {t.label}
@@ -359,23 +359,23 @@ export default function AdminPage() {
 
         {loading ? (
           <div className="flex h-48 items-center justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-blue-700" />
+            <Loader2 className="h-6 w-6 animate-spin text-white" />
           </div>
         ) : tab === "exams" ? (
           <div className="grid gap-6 lg:grid-cols-3">
             <form
               onSubmit={handleCreateExam}
-              className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4"
+              className="rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm space-y-4"
             >
-              <h2 className="text-base font-bold text-blue-950">
+              <h2 className="text-base font-bold text-white">
                 Create Adaptive Exam
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-zinc-400">
                 Automatically generates all 6 required adaptive modules (RW M1/M2E/M2H &amp; Math M1/M2E/M2H).
               </p>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Exam Title
                 </label>
                 <input
@@ -384,12 +384,12 @@ export default function AdminPage() {
                   value={examTitle}
                   onChange={(e) => setExamTitle(e.target.value)}
                   placeholder="Official-Style Practice Test 2"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Description
                 </label>
                 <textarea
@@ -398,11 +398,11 @@ export default function AdminPage() {
                   value={examDesc}
                   onChange={(e) => setExamDesc(e.target.value)}
                   placeholder="Full-length adaptive Digital SAT simulation..."
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-sm"
                 />
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-medium text-slate-700">
+              <label className="flex items-center gap-2 text-xs font-medium text-zinc-300">
                 <input
                   type="checkbox"
                   checked={examPublished}
@@ -414,7 +414,7 @@ export default function AdminPage() {
               <button
                 type="submit"
                 disabled={creatingExam}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
               >
                 <Plus className="h-4 w-4" />
                 Create Exam + 6 Modules
@@ -425,14 +425,14 @@ export default function AdminPage() {
               {exams.map((ex) => (
                 <div
                   key={ex.id}
-                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                  className="rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="text-base font-bold text-blue-950">
+                      <h3 className="text-base font-bold text-white">
                         {ex.title}
                       </h3>
-                      <p className="mt-1 text-xs text-slate-600">{ex.description}</p>
+                      <p className="mt-1 text-xs text-zinc-400">{ex.description}</p>
                     </div>
                     <button
                       type="button"
@@ -440,8 +440,8 @@ export default function AdminPage() {
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold",
                         ex.isPublished
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : "border-slate-300 bg-slate-50 text-slate-700"
+                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                          : "border-white/15 bg-white/5 text-zinc-300"
                       )}
                     >
                       {ex.isPublished ? (
@@ -460,12 +460,12 @@ export default function AdminPage() {
                     {ex.modules.map((m) => (
                       <div
                         key={m.id}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+                        className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs"
                       >
-                        <p className="font-bold text-slate-800">
+                        <p className="font-bold text-zinc-200">
                           {m.section} M{m.moduleNumber} ({m.difficultyTier})
                         </p>
-                        <p className="text-slate-500">
+                        <p className="text-zinc-400">
                           {m._count.questions} questions
                         </p>
                       </div>
@@ -480,9 +480,9 @@ export default function AdminPage() {
             {/* Left Form */}
             <form
               onSubmit={handleCreateQuestion}
-              className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="space-y-4 rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm"
             >
-              <h2 className="text-base font-bold text-blue-950">
+              <h2 className="text-base font-bold text-white">
                 Create Question
               </h2>
 
@@ -491,8 +491,8 @@ export default function AdminPage() {
                   className={cn(
                     "rounded-lg border px-3 py-2 text-xs font-medium",
                     editorMsg.startsWith("Error")
-                      ? "border-rose-200 bg-rose-50 text-rose-700"
-                      : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                      ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
                   )}
                 >
                   {editorMsg}
@@ -500,13 +500,13 @@ export default function AdminPage() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Assign to Module (or leave as Standalone Practice Bank)
                 </label>
                 <select
                   value={qModuleId}
                   onChange={(e) => setQModuleId(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                 >
                   <option value="">Standalone Practice Bank</option>
                   {allModules.map((m) => (
@@ -519,7 +519,7 @@ export default function AdminPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-zinc-300">
                     Section
                   </label>
                   <select
@@ -529,7 +529,7 @@ export default function AdminPage() {
                       setQSection(sec);
                       setQDomain(sec === "RW" ? RW_DOMAINS[0] : MATH_DOMAINS[0]);
                     }}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   >
                     <option value="RW">Reading &amp; Writing</option>
                     <option value="MATH">Math</option>
@@ -537,13 +537,13 @@ export default function AdminPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-zinc-300">
                     Domain
                   </label>
                   <select
                     value={qDomain}
                     onChange={(e) => setQDomain(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   >
                     {domainOptions.map((d) => (
                       <option key={d} value={d}>
@@ -556,7 +556,7 @@ export default function AdminPage() {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-zinc-300">
                     Skill
                   </label>
                   <input
@@ -565,11 +565,11 @@ export default function AdminPage() {
                     value={qSkill}
                     onChange={(e) => setQSkill(e.target.value)}
                     placeholder="e.g., Circles"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-zinc-300">
                     Difficulty
                   </label>
                   <select
@@ -577,7 +577,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setQDifficulty(e.target.value as "EASY" | "MEDIUM" | "HARD")
                     }
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   >
                     <option value="EASY">EASY</option>
                     <option value="MEDIUM">MEDIUM</option>
@@ -585,7 +585,7 @@ export default function AdminPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-zinc-300">
                     Type
                   </label>
                   <select
@@ -595,7 +595,7 @@ export default function AdminPage() {
                       setQType(t);
                       setQCorrect(t === "MCQ" ? "A" : "");
                     }}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   >
                     <option value="MCQ">MCQ</option>
                     <option value="SPR">SPR (Grid-In)</option>
@@ -604,19 +604,19 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Passage Text (Optional, Markdown + LaTeX)
                 </label>
                 <textarea
                   rows={3}
                   value={qPassage}
                   onChange={(e) => setQPassage(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Diagram Image (Upload or URL)
                 </label>
                 <div className="mt-1 flex items-center gap-2">
@@ -625,9 +625,9 @@ export default function AdminPage() {
                     value={qImageUrl}
                     onChange={(e) => setQImageUrl(e.target.value)}
                     placeholder="/uploads/diagram.png or https://..."
-                    className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="flex-1 rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
-                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold hover:bg-slate-100">
+                  <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold hover:bg-white/10">
                     <Upload className="h-3.5 w-3.5" />
                     Upload
                     <input
@@ -641,7 +641,7 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Prompt Text (Markdown + LaTeX $...$ / $$...$$)
                 </label>
                 <textarea
@@ -650,7 +650,7 @@ export default function AdminPage() {
                   value={qPrompt}
                   onChange={(e) => setQPrompt(e.target.value)}
                   placeholder="If $2x + 5 = 17$, what is $x$?"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                 />
               </div>
 
@@ -661,34 +661,34 @@ export default function AdminPage() {
                     value={qOptA}
                     onChange={(e) => setQOptA(e.target.value)}
                     placeholder="Option A"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
                   <input
                     required
                     value={qOptB}
                     onChange={(e) => setQOptB(e.target.value)}
                     placeholder="Option B"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
                   <input
                     required
                     value={qOptC}
                     onChange={(e) => setQOptC(e.target.value)}
                     placeholder="Option C"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
                   <input
                     required
                     value={qOptD}
                     onChange={(e) => setQOptD(e.target.value)}
                     placeholder="Option D"
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Correct Answer{" "}
                   {qType === "MCQ"
                     ? "(A, B, C, or D)"
@@ -698,12 +698,12 @@ export default function AdminPage() {
                   required
                   value={qCorrect}
                   onChange={(e) => setQCorrect(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-zinc-300">
                   Step-by-Step Explanation (LaTeX supported)
                 </label>
                 <textarea
@@ -711,27 +711,27 @@ export default function AdminPage() {
                   rows={3}
                   value={qExplanation}
                   onChange={(e) => setQExplanation(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={savingQ}
-                className="w-full rounded-lg bg-blue-700 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+                className="w-full rounded-lg bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
               >
                 {savingQ ? "Saving..." : "Save Question"}
               </button>
             </form>
 
             {/* Right Live KaTeX Preview */}
-            <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-bold text-blue-950">
+            <div className="space-y-4 rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm">
+              <h2 className="text-base font-bold text-white">
                 Live KaTeX + Markdown Preview
               </h2>
 
               {qImageUrl && (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={qImageUrl}
@@ -742,13 +742,13 @@ export default function AdminPage() {
               )}
 
               {qPassage && (
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 font-serif text-sm">
+                <div className="rounded-lg border border-white/10 bg-white/5 p-4 font-serif text-sm">
                   <MathMarkdown content={qPassage} />
                 </div>
               )}
 
-              <div className="rounded-lg border border-slate-200 p-4 text-sm">
-                <p className="mb-1 text-[11px] font-bold uppercase text-slate-400">
+              <div className="rounded-lg border border-white/10 p-4 text-sm">
+                <p className="mb-1 text-[11px] font-bold uppercase text-zinc-500">
                   Prompt
                 </p>
                 <MathMarkdown content={qPrompt || "*Prompt preview will appear here...*"} />
@@ -764,7 +764,7 @@ export default function AdminPage() {
                   ].map((o) => (
                     <div
                       key={o.label}
-                      className="flex items-start gap-2 rounded-lg border border-slate-200 px-3 py-2"
+                      className="flex items-start gap-2 rounded-lg border border-white/10 px-3 py-2"
                     >
                       <span className="font-bold">{o.label}.</span>
                       <MathMarkdown content={o.text || "..."} />
@@ -773,8 +773,8 @@ export default function AdminPage() {
                 </div>
               )}
 
-              <div className="rounded-lg border border-blue-100 bg-blue-50/70 p-4 text-sm">
-                <p className="mb-1 text-[11px] font-bold uppercase text-blue-700">
+              <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm">
+                <p className="mb-1 text-[11px] font-bold uppercase text-white">
                   Explanation Preview
                 </p>
                 <MathMarkdown
@@ -784,22 +784,22 @@ export default function AdminPage() {
             </div>
           </div>
         ) : tab === "bulk" ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+          <div className="rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
-              <FileJson className="h-5 w-5 text-blue-700" />
-              <h2 className="text-base font-bold text-blue-950">
+              <FileJson className="h-5 w-5 text-white" />
+              <h2 className="text-base font-bold text-white">
                 JSON Bulk Question Importer (Zod-Validated)
               </h2>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-zinc-300">
                 Target Module (Optional)
               </label>
               <select
                 value={bulkModuleId}
                 onChange={(e) => setBulkModuleId(e.target.value)}
-                className="mt-1 w-full max-w-md rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="mt-1 w-full max-w-md rounded-lg border border-white/15 px-3 py-2 text-xs"
               >
                 <option value="">Standalone Practice Bank</option>
                 {allModules.map((m) => (
@@ -814,7 +814,7 @@ export default function AdminPage() {
               rows={14}
               value={bulkJson}
               onChange={(e) => setBulkJson(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-blue-950 p-4 font-mono text-xs text-slate-100"
+              className="w-full rounded-lg border border-white/15 bg-white p-4 font-mono text-xs text-zinc-100"
             />
 
             {bulkResult && (
@@ -822,8 +822,8 @@ export default function AdminPage() {
                 className={cn(
                   "rounded-lg border p-3 text-xs",
                   bulkResult.ok
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                    : "border-rose-200 bg-rose-50 text-rose-800"
+                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                    : "border-rose-500/30 bg-rose-500/10 text-rose-300"
                 )}
               >
                 <p className="flex items-center gap-1.5 font-bold">
@@ -846,16 +846,16 @@ export default function AdminPage() {
               type="button"
               disabled={importingBulk}
               onClick={handleBulkImport}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
             >
               {importingBulk && <Loader2 className="h-4 w-4 animate-spin" />}
               Validate &amp; Import Questions
             </button>
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-base font-bold text-blue-950">
+              <h2 className="text-base font-bold text-white">
                 Question Bank ({questions.length} shown)
               </h2>
               <div className="flex flex-wrap items-center gap-2">
@@ -867,8 +867,8 @@ export default function AdminPage() {
                     className={cn(
                       "rounded-full px-3 py-1 text-xs font-semibold border",
                       bankStatus === st
-                        ? "border-blue-950 bg-blue-950 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                        ? "border-white bg-white text-black"
+                        : "border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10"
                     )}
                   >
                     {st}
@@ -893,7 +893,7 @@ export default function AdminPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 text-slate-500 uppercase">
+                  <tr className="border-b border-white/10 text-zinc-400 uppercase">
                     <th className="py-2 pr-4">Section</th>
                     <th className="py-2 pr-4">Domain / Skill</th>
                     <th className="py-2 pr-4">Assignment</th>
@@ -903,15 +903,15 @@ export default function AdminPage() {
                     <th className="py-2">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-white/5">
                   {questions.map((q) => (
                     <tr key={q.id}>
                       <td className="py-2.5 pr-4 font-bold">{q.section}</td>
                       <td className="py-2.5 pr-4">
-                        <p className="font-semibold text-blue-950">{q.domain}</p>
-                        <p className="text-slate-500">{q.skill}</p>
+                        <p className="font-semibold text-white">{q.domain}</p>
+                        <p className="text-zinc-400">{q.skill}</p>
                       </td>
-                      <td className="py-2.5 pr-4 text-slate-600">
+                      <td className="py-2.5 pr-4 text-zinc-400">
                         {q.module
                           ? `${q.module.exam.title} (${q.module.section} M${q.module.moduleNumber} ${q.module.difficultyTier})`
                           : "Practice Bank"}
@@ -924,16 +924,16 @@ export default function AdminPage() {
                           className={cn(
                             "rounded-full px-2 py-0.5 text-[10px] font-bold",
                             q.status === "DRAFT"
-                              ? "bg-amber-100 text-amber-800"
+                              ? "bg-amber-500/15 text-amber-300"
                               : q.status === "ARCHIVED"
-                              ? "bg-slate-200 text-slate-700"
-                              : "bg-emerald-100 text-emerald-800"
+                              ? "bg-white/15 text-zinc-300"
+                              : "bg-emerald-500/15 text-emerald-300"
                           )}
                         >
                           {q.status ?? "PUBLISHED"}
                         </span>
                       </td>
-                      <td className="max-w-xs truncate py-2.5 pr-4 text-slate-700">
+                      <td className="max-w-xs truncate py-2.5 pr-4 text-zinc-300">
                         {q.promptText}
                       </td>
                       <td className="py-2.5 flex items-center gap-1">
@@ -941,7 +941,7 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => handleBulkStatusChange([q.id], "PUBLISHED")}
-                            className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                            className="rounded-full bg-emerald-500/10 px-2 py-1 text-[10px] font-semibold text-emerald-300 hover:bg-emerald-500/15"
                           >
                             Publish
                           </button>
@@ -949,7 +949,7 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleDuplicateQuestion(q)}
-                          className="rounded p-1 text-slate-400 hover:bg-blue-50 hover:text-blue-700"
+                          className="rounded p-1 text-zinc-500 hover:bg-white/5 hover:text-white"
                           title="Duplicate question into editor"
                         >
                           <Copy className="h-4 w-4" />
@@ -957,7 +957,7 @@ export default function AdminPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteQuestion(q.id)}
-                          className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded p-1 text-zinc-500 hover:bg-rose-500/10 hover:text-rose-400"
                           title="Delete question"
                         >
                           <Trash2 className="h-4 w-4" />

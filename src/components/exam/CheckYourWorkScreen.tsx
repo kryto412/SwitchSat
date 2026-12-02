@@ -28,25 +28,25 @@ export function CheckYourWorkScreen({
   const flaggedCount = items.filter((i) => i.isFlagged).length;
 
   return (
-    <main className="flex-1 overflow-y-auto bg-slate-50 p-6 sm:p-10">
-      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-xl font-bold text-blue-950">Check Your Work</h2>
-        <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
+    <main className="flex-1 overflow-y-auto bg-white/5 p-6 sm:p-10">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-zinc-950 p-6 shadow-sm sm:p-8">
+        <h2 className="text-xl font-bold text-white">Check Your Work</h2>
+        <p className="mt-1 text-sm text-zinc-400">{subtitle}</p>
 
         {/* Status Summary Pill */}
-        <div className="mt-4 inline-flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700">
-          <span className="text-blue-700">{answeredCount} Answered</span>
-          <span className="text-slate-300">·</span>
-          <span className={unansweredCount > 0 ? "text-amber-700" : "text-slate-600"}>
+        <div className="mt-4 inline-flex flex-wrap items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-300">
+          <span className="text-white">{answeredCount} Answered</span>
+          <span className="text-zinc-600">·</span>
+          <span className={unansweredCount > 0 ? "text-amber-300" : "text-zinc-400"}>
             {unansweredCount} Unanswered
           </span>
-          <span className="text-slate-300">·</span>
-          <span className="text-rose-700">{flaggedCount} Marked for Review</span>
+          <span className="text-zinc-600">·</span>
+          <span className="text-rose-300">{flaggedCount} Marked for Review</span>
         </div>
 
         {unansweredCount > 0 && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs font-medium text-amber-300">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" />
             <span>
               You still have {unansweredCount} unanswered{" "}
               {unansweredCount === 1 ? "question" : "questions"}. Click any tile
@@ -55,16 +55,16 @@ export function CheckYourWorkScreen({
           </div>
         )}
 
-        <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-zinc-400">
           <span className="flex items-center gap-1.5">
-            <span className="h-4 w-4 rounded bg-[#1D4ED8]" /> Answered
+            <span className="h-4 w-4 rounded bg-white" /> Answered
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-4 w-4 rounded border border-dashed border-slate-400 bg-white" />{" "}
+            <span className="h-4 w-4 rounded border border-dashed border-white/25 bg-zinc-950" />{" "}
             Unanswered
           </span>
           <span className="flex items-center gap-1.5">
-            <Bookmark className="h-4 w-4 fill-rose-600 text-rose-600" /> For Review
+            <Bookmark className="h-4 w-4 fill-rose-600 text-rose-400" /> For Review
           </span>
         </div>
 
@@ -77,23 +77,23 @@ export function CheckYourWorkScreen({
               className={cn(
                 "relative flex h-12 items-center justify-center rounded-lg text-sm font-bold transition-transform hover:scale-105",
                 item.isAnswered
-                  ? "bg-[#1D4ED8] text-white"
-                  : "border border-dashed border-slate-400 bg-white text-slate-700"
+                  ? "bg-white text-black"
+                  : "border border-dashed border-white/25 bg-zinc-950 text-zinc-300"
               )}
             >
               {idx + 1}
               {item.isFlagged && (
-                <Bookmark className="absolute -right-1 -top-1 h-4 w-4 fill-rose-600 text-rose-600" />
+                <Bookmark className="absolute -right-1 -top-1 h-4 w-4 fill-rose-600 text-rose-400" />
               )}
             </button>
           ))}
         </div>
 
-        <div className="mt-8 flex items-center justify-between border-t border-slate-200 pt-6">
+        <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-6">
           <button
             type="button"
             onClick={onReturnToQuestions}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+            className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-zinc-300 hover:bg-white/10"
           >
             Return to Questions
           </button>
@@ -101,7 +101,7 @@ export function CheckYourWorkScreen({
             type="button"
             disabled={submitting}
             onClick={onSubmit}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-black shadow-sm hover:bg-zinc-200 disabled:opacity-60"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

@@ -60,20 +60,20 @@ function RealVsEstimate() {
   if (loading) {
     return (
       <div className="flex h-48 items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-700" />
+        <Loader2 className="h-7 w-7 animate-spin text-white" />
       </div>
     );
   }
   if (failed || !report) {
     return (
-      <p className="py-10 text-center text-sm text-slate-500">
+      <p className="py-10 text-center text-sm text-zinc-400">
         Could not load the report.
       </p>
     );
   }
   if (report.rows.length === 0) {
     return (
-      <p className="py-10 text-center text-sm text-slate-500">
+      <p className="py-10 text-center text-sm text-zinc-400">
         No real scores with a matching estimate yet.
       </p>
     );
@@ -90,14 +90,14 @@ function RealVsEstimate() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+            <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
               <th className="py-2 pr-3">Real score band</th>
               <th className="py-2 pr-3 text-right">Count</th>
               <th className="py-2 pr-3 text-right">Mean error</th>
               <th className="py-2 text-right">Mean abs error</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200/70">
+          <tbody className="divide-y divide-white/10">
             {bands.map(([label, s]) => (
               <tr key={label}>
                 <td className="py-2 pr-3 font-semibold">{label}</td>
@@ -114,7 +114,7 @@ function RealVsEstimate() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+            <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
               <th className="py-2 pr-3">Student</th>
               <th className="py-2 pr-3">Test date</th>
               <th className="py-2 pr-3 text-right">Real</th>
@@ -122,7 +122,7 @@ function RealVsEstimate() {
               <th className="py-2 text-right">Error</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200/70">
+          <tbody className="divide-y divide-white/10">
             {report.rows.map((r, i) => (
               <tr key={`${r.userName}-${r.testDate}-${i}`}>
                 <td className="py-2 pr-3 font-semibold">{r.userName}</td>
@@ -161,10 +161,10 @@ export default function AdminCalibrationPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
             Item Calibration &amp; Difficulty Audit
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Empirical accuracy and time-on-question statistics across student responses.
           </p>
         </div>
@@ -184,8 +184,8 @@ export default function AdminCalibrationPage() {
               onClick={() => setView(key)}
               className={`rounded-full px-4 py-2 text-xs font-semibold ${
                 view === key
-                  ? "bg-blue-900 text-white"
-                  : "border border-slate-300 bg-white/85 text-slate-700"
+                  ? "bg-white text-black"
+                  : "border border-white/15 bg-zinc-950/85 text-zinc-300"
               }`}
             >
               {label}
@@ -203,7 +203,7 @@ export default function AdminCalibrationPage() {
             <select
               value={section}
               onChange={(e) => setSection(e.target.value)}
-              className="rounded-full border border-slate-300 bg-white/85 px-4 py-2 text-xs font-semibold"
+              className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
             >
               <option value="ALL">All Sections</option>
               <option value="RW">Reading &amp; Writing</option>
@@ -214,7 +214,7 @@ export default function AdminCalibrationPage() {
               onChange={(e) =>
                 setSortBy(e.target.value as "hardest" | "easiest" | "most_answered")
               }
-              className="rounded-full border border-slate-300 bg-white/85 px-4 py-2 text-xs font-semibold"
+              className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
             >
               <option value="hardest">Hardest First (Lowest %)</option>
               <option value="easiest">Easiest First (Highest %)</option>
@@ -224,17 +224,17 @@ export default function AdminCalibrationPage() {
 
           {loading ? (
             <div className="flex h-48 items-center justify-center">
-              <Loader2 className="h-7 w-7 animate-spin text-blue-700" />
+              <Loader2 className="h-7 w-7 animate-spin text-white" />
             </div>
           ) : items.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">
+            <p className="py-10 text-center text-sm text-zinc-400">
               No student response data recorded yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
                     <th className="py-2 pr-3">Section</th>
                     <th className="py-2 pr-3">Skill</th>
                     <th className="py-2 pr-3">Tagged Diff</th>
@@ -245,11 +245,11 @@ export default function AdminCalibrationPage() {
                     <th className="py-2">Prompt</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/70">
+                <tbody className="divide-y divide-white/10">
                   {items.map((item) => (
                     <tr key={item.id}>
                       <td className="py-3 pr-3 font-semibold">{item.section}</td>
-                      <td className="py-3 pr-3 text-slate-700">{item.skill}</td>
+                      <td className="py-3 pr-3 text-zinc-300">{item.skill}</td>
                       <td className="py-3 pr-3">{item.difficulty}</td>
                       <td className="py-3 pr-3 text-right font-medium">{item.attempts}</td>
                       <td className="py-3 pr-3 text-right font-bold">
@@ -258,17 +258,17 @@ export default function AdminCalibrationPage() {
                       <td className="py-3 pr-3 text-right">{item.avgTimeSec}s</td>
                       <td className="py-3 pr-3">
                         {item.calibrationFlag ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
                             <AlertTriangle className="h-3 w-3" />
                             {item.calibrationFlag === "TOO_HARD_FOR_EASY"
                               ? "Too Hard for Easy"
                               : "Too Easy for Hard"}
                           </span>
                         ) : (
-                          <span className="text-xs text-slate-400">Calibrated</span>
+                          <span className="text-xs text-zinc-500">Calibrated</span>
                         )}
                       </td>
-                      <td className="py-3 max-w-xs truncate text-slate-600">
+                      <td className="py-3 max-w-xs truncate text-zinc-400">
                         {item.promptText}
                       </td>
                     </tr>

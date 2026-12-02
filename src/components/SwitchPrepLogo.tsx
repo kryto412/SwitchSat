@@ -16,7 +16,7 @@ export function SwitchPrepLogo({ size = "md", className }: SwitchPrepLogoProps) 
   return (
     <div
       className={cn(
-        "relative flex shrink-0 items-center justify-center bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white shadow-md",
+        "relative flex shrink-0 items-center justify-center bg-gradient-to-br from-zinc-100 via-zinc-400 to-zinc-600 text-black shadow-md",
         dims,
         className
       )}

@@ -180,7 +180,7 @@ export function DesmosModal({
     <div
       style={modalStyle}
       className={cn(
-        "fixed z-50 flex flex-col overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl",
+        "fixed z-50 flex flex-col overflow-hidden rounded-xl border border-white/15 bg-zinc-950 shadow-2xl",
         !isOpen && "hidden"
       )}
     >
@@ -194,17 +194,17 @@ export function DesmosModal({
             origY: pos.y,
           };
         }}
-        className="flex cursor-move select-none items-center justify-between border-b border-slate-200 bg-blue-950 px-3 py-2 text-white"
+        className="flex cursor-move select-none items-center justify-between border-b border-white/10 bg-white px-3 py-2 text-black"
       >
         <div className="flex items-center gap-3">
-          <GripHorizontal className="h-4 w-4 text-slate-400" />
-          <div className="flex rounded-md bg-slate-800 p-0.5 text-[11px] font-semibold">
+          <GripHorizontal className="h-4 w-4 text-zinc-500" />
+          <div className="flex rounded-md bg-zinc-800 p-0.5 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => setMode("graphing")}
               className={cn(
                 "rounded px-2.5 py-1 transition-colors",
-                mode === "graphing" ? "bg-blue-600 text-white" : "text-slate-300 hover:text-white"
+                mode === "graphing" ? "bg-white text-black" : "text-zinc-600 hover:text-white"
               )}
             >
               Graphing
@@ -214,7 +214,7 @@ export function DesmosModal({
               onClick={() => setMode("scientific")}
               className={cn(
                 "rounded px-2.5 py-1 transition-colors",
-                mode === "scientific" ? "bg-blue-600 text-white" : "text-slate-300 hover:text-white"
+                mode === "scientific" ? "bg-white text-black" : "text-zinc-600 hover:text-white"
               )}
             >
               Scientific
@@ -229,7 +229,7 @@ export function DesmosModal({
               setIsExpanded((v) => !v);
               setTimeout(() => graphingInstRef.current?.resize(), 50);
             }}
-            className="rounded px-2 py-1 text-[11px] font-medium text-slate-300 hover:bg-blue-900 hover:text-white"
+            className="rounded px-2 py-1 text-[11px] font-medium text-zinc-600 hover:bg-zinc-200 hover:text-white"
             title={isExpanded ? "Compact Width" : "Expand"}
           >
             {isExpanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
@@ -237,7 +237,7 @@ export function DesmosModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-300 hover:bg-blue-900 hover:text-white"
+            className="rounded p-1 text-zinc-600 hover:bg-zinc-200 hover:text-white"
             title="Close calculator"
           >
             <X className="h-4 w-4" />
@@ -245,13 +245,13 @@ export function DesmosModal({
         </div>
       </div>
 
-      <div className="relative flex-1 bg-white">
+      <div className="relative flex-1 bg-zinc-950">
         {scriptError ? (
-          <div className="flex h-full flex-col items-center justify-center p-6 text-center text-sm text-slate-600">
-            <p className="font-semibold text-slate-800">
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center text-sm text-zinc-400">
+            <p className="font-semibold text-zinc-200">
               Unable to load Desmos Calculator
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-zinc-400">
               Ensure internet access is available to load desmos.com/api/v1.9/calculator.js.
             </p>
           </div>
@@ -279,7 +279,7 @@ export function DesmosModal({
                 origH: size.height,
               };
             }}
-            className="absolute bottom-0 right-0 h-4 w-4 cursor-nwse-resize bg-slate-200/80 hover:bg-blue-500/50"
+            className="absolute bottom-0 right-0 h-4 w-4 cursor-nwse-resize bg-white/15 hover:bg-white/15"
             title="Drag to resize"
           />
         )}

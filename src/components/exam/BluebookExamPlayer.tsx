@@ -86,7 +86,7 @@ function BluebookDashedDivider() {
       className="h-[3px] w-full shrink-0"
       style={{
         backgroundImage:
-          "repeating-linear-gradient(to right, #1d4ed8 0 14px, transparent 14px 18px, #64748b 18px 32px, transparent 32px 36px, #0b1f3a 36px 50px, transparent 50px 54px)",
+          "repeating-linear-gradient(to right, #e4e4e7 0 14px, transparent 14px 18px, #71717a 18px 32px, transparent 32px 36px, #3f3f46 36px 50px, transparent 50px 54px)",
       }}
     />
   );
@@ -542,9 +542,9 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
 
   if (loading || !attempt) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
-        <div className="flex items-center gap-3 text-slate-600">
-          <Loader2 className="h-5 w-5 animate-spin text-blue-700" />
+      <div className="flex min-h-screen items-center justify-center bg-zinc-950">
+        <div className="flex items-center gap-3 text-zinc-400">
+          <Loader2 className="h-5 w-5 animate-spin text-white" />
           <span className="text-sm font-medium">Loading Bluebook Exam Engine...</span>
         </div>
       </div>
@@ -554,12 +554,12 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
   // 4-SECOND IRREVERSIBLE MODULE TRANSITION SCREEN
   if (moduleTransitioning) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-blue-950 px-4 text-center text-white">
-        <Loader2 className="h-10 w-10 animate-spin text-blue-400" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center text-black">
+        <Loader2 className="h-10 w-10 animate-spin text-zinc-200" />
         <h1 className="mt-5 text-2xl font-bold">
           This Module Is Over — Saving Your Answers...
         </h1>
-        <p className="mt-2 max-w-md text-sm text-slate-300">
+        <p className="mt-2 max-w-md text-sm text-zinc-600">
           Your responses for {getStageLabel(attempt.currentStage)} are locked and
           being scored. Please wait while we prepare the next stage.
         </p>
@@ -570,15 +570,15 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
   // PRE-TEST LAUNCH MODAL
   if (!launchConfirmed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-        <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+      <div className="flex min-h-screen items-center justify-center bg-white/10 p-4">
+        <div className="w-full max-w-xl rounded-2xl border border-white/10 bg-zinc-950 p-8 shadow-xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-white">
             Bluebook Exam Setup
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-blue-950">
+          <h1 className="mt-1 text-2xl font-bold text-white">
             {attempt.exam.title}
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-zinc-400">
             Choose your testing environment before Section 1 begins. Once a
             module is submitted, you cannot return to it.
           </p>
@@ -590,19 +590,19 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
               className={cn(
                 "w-full rounded-xl border p-4 text-left transition-all",
                 selectedLaunchMode === "STRICT"
-                  ? "border-blue-700 bg-blue-50/70 ring-2 ring-blue-700/20"
-                  : "border-slate-200 hover:bg-slate-50"
+                  ? "border-white bg-white/5 ring-2 ring-white/20"
+                  : "border-white/10 hover:bg-white/5"
               )}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-blue-950">
+                <span className="text-sm font-bold text-white">
                   Strict Exam Mode (Recommended)
                 </span>
-                <span className="rounded-full bg-blue-700 px-2.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase text-black">
                   Test-Day Authentic
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-zinc-400">
                 Enters fullscreen, tracks tab switches and window focus, locks the
                 10-minute break countdown, and disables external copy-paste.
               </p>
@@ -614,37 +614,37 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
               className={cn(
                 "w-full rounded-xl border p-4 text-left transition-all",
                 selectedLaunchMode === "FLEXIBLE"
-                  ? "border-blue-700 bg-blue-50/70 ring-2 ring-blue-700/20"
-                  : "border-slate-200 hover:bg-slate-50"
+                  ? "border-white bg-white/5 ring-2 ring-white/20"
+                  : "border-white/10 hover:bg-white/5"
               )}
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-blue-950">
+                <span className="text-sm font-bold text-white">
                   Flexible Practice Mode
                 </span>
-                <span className="rounded-full bg-slate-200 px-2.5 py-0.5 text-[10px] font-bold uppercase text-slate-700">
+                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-zinc-300">
                   Windowed
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-zinc-400">
                 Allows windowed viewing, skipping the 10-minute break, and saving
                 &amp; exiting anytime.
               </p>
             </button>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
+          <div className="mt-6 flex items-center justify-between border-t border-white/5 pt-5">
             <button
               type="button"
               onClick={() => router.push("/dashboard")}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/5"
             >
               Back to Dashboard
             </button>
             <button
               type="button"
               onClick={confirmLaunchMode}
-              className="rounded-lg bg-blue-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800"
+              className="rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-black shadow-sm hover:bg-zinc-200"
             >
               Begin Section 1
             </button>
@@ -658,19 +658,19 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
   if (attempt.currentStage === "BREAK") {
     const isStrict = attempt.examMode === "STRICT";
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-blue-950 px-4 text-white">
-        <div className="w-full max-w-lg rounded-2xl border border-slate-700 bg-slate-800/90 p-8 text-center shadow-2xl">
-          <span className="inline-block rounded-full bg-blue-600/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-300">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-black">
+        <div className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-800/90 p-8 text-center shadow-2xl">
+          <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-300">
             Section 1 Complete
           </span>
           <h1 className="mt-4 text-2xl font-bold">Take a 10-Minute Break</h1>
-          <p className="mt-2 text-sm text-slate-300">
+          <p className="mt-2 text-sm text-zinc-600">
             You have completed Reading and Writing. Do not open other
             applications or study materials during the break.
           </p>
 
-          <div className="my-8 rounded-xl border border-slate-700 bg-blue-950/80 py-6">
-            <p className="text-xs uppercase tracking-widest text-slate-400">
+          <div className="my-8 rounded-xl border border-zinc-700 bg-white py-6">
+            <p className="text-xs uppercase tracking-widest text-zinc-500">
               Break Time Remaining
             </p>
             <p className="mt-1 font-mono text-5xl font-bold text-white">
@@ -679,9 +679,9 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
           </div>
 
           {isStrict ? (
-            <div className="space-y-2 rounded-xl border border-slate-700 bg-blue-950/60 p-4 text-xs text-slate-300">
+            <div className="space-y-2 rounded-xl border border-zinc-700 bg-black/60 p-4 text-xs text-zinc-600">
               <p className="flex items-center justify-center gap-1.5 font-semibold text-white">
-                <Lock className="h-3.5 w-3.5 text-blue-400" />
+                <Lock className="h-3.5 w-3.5 text-zinc-200" />
                 Your test will resume automatically when the break ends
               </p>
               <p>
@@ -694,7 +694,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
               type="button"
               disabled={submitting}
               onClick={handleResumeFromBreak}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
               Resume Testing Now (Start Math Section)
@@ -723,21 +723,21 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
         }
       }}
       className={cn(
-        "flex h-screen flex-col overflow-hidden bg-white text-blue-950",
+        "flex h-screen flex-col overflow-hidden bg-zinc-950 text-white",
         attempt.examMode === "STRICT" && !highlightMode && "select-none"
       )}
     >
       {/* TOP BLUEBOOK HEADER */}
-      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between bg-slate-50 px-4 sm:px-6">
+      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between bg-white/5 px-4 sm:px-6">
         <div className="flex items-center gap-3">
           <div>
-            <h1 className="text-sm font-bold text-blue-950 sm:text-base">
+            <h1 className="text-sm font-bold text-white sm:text-base">
               {getStageLabel(attempt.currentStage)}
             </h1>
             <button
               type="button"
               onClick={() => setDirectionsOpen((v) => !v)}
-              className="flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-blue-700"
+              className="flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-white"
             >
               Directions
               <ChevronDown className="h-3.5 w-3.5" />
@@ -751,20 +751,20 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
             <div
               className={cn(
                 "flex items-center gap-1.5 font-mono text-lg font-bold tracking-tight",
-                underFiveMinutes ? "text-red-600" : "text-blue-950"
+                underFiveMinutes ? "text-red-400" : "text-white"
               )}
             >
               <Clock className="h-4 w-4" />
               <span>{formatSecondsToMMSS(secondsLeft)}</span>
             </div>
           ) : (
-            <div className="text-xs font-medium text-slate-400">Timer Hidden</div>
+            <div className="text-xs font-medium text-zinc-500">Timer Hidden</div>
           )}
           {!underFiveMinutes && (
             <button
               type="button"
               onClick={() => setTimerHidden((v) => !v)}
-              className="mt-0.5 flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+              className="mt-0.5 flex items-center gap-1 rounded border border-white/15 bg-zinc-950 px-2 py-0.5 text-[11px] font-medium text-zinc-400 hover:bg-white/10"
             >
               {timerHidden ? (
                 <>
@@ -787,8 +787,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
             className={cn(
               "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors",
               lineReaderOpen
-                ? "border-blue-600 bg-blue-50 text-blue-700"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                ? "border-white bg-white/5 text-white"
+                : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
             )}
             title="Line Reader (Ctrl/Cmd + L)"
           >
@@ -803,8 +803,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
               className={cn(
                 "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
                 highlightMode
-                  ? "border-amber-400 bg-amber-100 text-amber-900"
-                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                  ? "border-amber-500/50 bg-amber-500/15 text-amber-300"
+                  : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
               )}
             >
               <Highlighter className="h-4 w-4" />
@@ -820,8 +820,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
                   desmosOpen
-                    ? "border-blue-600 bg-blue-50 text-blue-700"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    ? "border-white bg-white/5 text-white"
+                    : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
                 )}
               >
                 <Calculator className="h-4 w-4" />
@@ -833,8 +833,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
                   referenceOpen
-                    ? "border-blue-600 bg-blue-50 text-blue-700"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    ? "border-white bg-white/5 text-white"
+                    : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
                 )}
               >
                 <FileText className="h-4 w-4" />
@@ -847,31 +847,31 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
             <button
               type="button"
               onClick={() => setMoreMenuOpen((v) => !v)}
-              className="flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="flex items-center gap-1 rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10"
             >
               <MoreVertical className="h-4 w-4" />
               <span className="hidden sm:inline">More</span>
             </button>
 
             {moreMenuOpen && (
-              <div className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
+              <div className="absolute right-0 mt-2 w-52 rounded-xl border border-white/10 bg-zinc-950 p-1.5 shadow-xl">
                 <button
                   type="button"
                   onClick={() => {
                     setMoreMenuOpen(false);
                     setShortcutsOpen(true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-300 hover:bg-white/10"
                 >
-                  <Keyboard className="h-4 w-4 text-slate-500" />
+                  <Keyboard className="h-4 w-4 text-zinc-400" />
                   Keyboard Shortcuts
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveAndExit}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-100"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-zinc-300 hover:bg-white/10"
                 >
-                  <LogOut className="h-4 w-4 text-slate-500" />
+                  <LogOut className="h-4 w-4 text-zinc-400" />
                   Save &amp; Exit Exam
                 </button>
               </div>
@@ -884,15 +884,15 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
 
       {/* PROCTOR / 5-MIN ALERT BANNERS */}
       {proctorBanner && (
-        <div className="flex items-center justify-between border-b border-amber-200 bg-amber-50 px-6 py-2 text-xs text-amber-900">
+        <div className="flex items-center justify-between border-b border-amber-500/30 bg-amber-500/10 px-6 py-2 text-xs text-amber-300">
           <span className="flex items-center gap-2 font-medium">
-            <ShieldAlert className="h-4 w-4 text-amber-700" />
+            <ShieldAlert className="h-4 w-4 text-amber-300" />
             {proctorBanner} (Recorded focus events: {attempt.focusLossCount})
           </span>
           <button
             type="button"
             onClick={() => setProctorBanner(null)}
-            className="rounded px-2 py-0.5 font-semibold hover:bg-amber-100"
+            className="rounded px-2 py-0.5 font-semibold hover:bg-amber-500/15"
           >
             Dismiss
           </button>
@@ -900,15 +900,15 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
       )}
 
       {underFiveMinutes && !fiveMinBannerDismissed && (
-        <div className="flex items-center justify-between border-b border-red-200 bg-red-50 px-6 py-2 text-xs text-red-900">
+        <div className="flex items-center justify-between border-b border-red-500/30 bg-red-500/10 px-6 py-2 text-xs text-red-300">
           <span className="flex items-center gap-2 font-semibold">
-            <AlertTriangle className="h-4 w-4 text-red-600" />
+            <AlertTriangle className="h-4 w-4 text-red-400" />
             5 minutes remaining in this module. The timer is now locked visible.
           </span>
           <button
             type="button"
             onClick={() => setFiveMinBannerDismissed(true)}
-            className="rounded px-2 py-0.5 font-semibold hover:bg-red-100"
+            className="rounded px-2 py-0.5 font-semibold hover:bg-red-500/15"
           >
             Dismiss
           </button>
@@ -917,13 +917,13 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
 
       {/* DIRECTIONS DROPDOWN */}
       {directionsOpen && (
-        <div className="border-b border-blue-200 bg-blue-50/90 px-6 py-4 text-sm text-slate-800">
+        <div className="border-b border-white/10 bg-white/5 px-6 py-4 text-sm text-zinc-200">
           <div className="mx-auto flex max-w-4xl items-start justify-between gap-4">
             <div className="space-y-1">
-              <p className="font-bold text-blue-900">
+              <p className="font-bold text-white">
                 {isRW ? "Reading and Writing Directions" : "Math Directions"}
               </p>
-              <p className="text-xs leading-relaxed text-slate-700">
+              <p className="text-xs leading-relaxed text-zinc-300">
                 {isRW
                   ? "The questions in this section address a number of important reading and writing skills. Each question includes one or more passages, which may include a table or graph. Read each passage and question carefully, and then choose the best answer to the question based on the passage(s)."
                   : "The questions in this section address a number of important math skills. Use of a calculator is permitted for all questions. For Student-Produced Response (grid-in) questions, enter your numerical answer cleanly."}
@@ -932,7 +932,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
             <button
               type="button"
               onClick={() => setDirectionsOpen(false)}
-              className="rounded-md bg-white px-3 py-1 text-xs font-semibold text-blue-700 shadow-sm hover:bg-blue-100"
+              className="rounded-md bg-zinc-950 px-3 py-1 text-xs font-semibold text-white shadow-sm hover:bg-white/10"
             >
               Close
             </button>
@@ -960,7 +960,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
             <>
               <div
                 style={{ width: `${splitPercent}%` }}
-                className="h-full overflow-y-auto border-r border-slate-200 bg-white p-6 sm:p-8"
+                className="h-full overflow-y-auto border-r border-white/10 bg-zinc-950 p-6 sm:p-8"
               >
                 {currentQuestion.imageUrl && (
                   <ZoomableDiagram src={currentQuestion.imageUrl} />
@@ -997,7 +997,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                 onMouseDown={() => {
                   isResizingSplit.current = true;
                 }}
-                className="w-1.5 cursor-col-resize bg-slate-100 transition-colors hover:bg-blue-400"
+                className="w-1.5 cursor-col-resize bg-white/10 transition-colors hover:bg-white/20"
                 title="Drag to resize panes"
               />
             </>
@@ -1006,15 +1006,15 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
           <div
             style={showSplitPane ? { width: `${100 - splitPercent}%` } : undefined}
             className={cn(
-              "h-full overflow-y-auto bg-white p-6 sm:p-8",
+              "h-full overflow-y-auto bg-zinc-950 p-6 sm:p-8",
               !showSplitPane && "mx-auto w-full max-w-3xl"
             )}
           >
             {currentQuestion && (
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-7 min-w-7 items-center justify-center rounded bg-blue-950 px-2 text-xs font-bold text-white">
+                    <span className="flex h-7 min-w-7 items-center justify-center rounded bg-white px-2 text-xs font-bold text-black">
                       {currentIdx + 1}
                     </span>
                     <button
@@ -1025,16 +1025,16 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                       className={cn(
                         "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors",
                         currentAnswer.isFlagged
-                          ? "bg-amber-50 text-amber-800"
-                          : "text-slate-600 hover:bg-slate-100"
+                          ? "bg-amber-500/10 text-amber-300"
+                          : "text-zinc-400 hover:bg-white/10"
                       )}
                     >
                       <Bookmark
                         className={cn(
                           "h-4 w-4",
                           currentAnswer.isFlagged
-                            ? "fill-amber-500 text-amber-500"
-                            : "text-slate-500"
+                            ? "fill-amber-500 text-amber-400"
+                            : "text-zinc-400"
                         )}
                       />
                       Mark for Review
@@ -1048,8 +1048,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                       className={cn(
                         "flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition-colors",
                         eliminatorMode
-                          ? "border-blue-700 bg-blue-50 text-blue-700"
-                          : "border-slate-300 bg-white text-slate-600 hover:bg-slate-100"
+                          ? "border-white bg-white/5 text-white"
+                          : "border-white/15 bg-zinc-950 text-zinc-400 hover:bg-white/10"
                       )}
                       title="Toggle Answer Eliminator (Ctrl/Cmd + Alt + O)"
                     >
@@ -1103,25 +1103,25 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                             className={cn(
                               "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
                               isSelected
-                                ? "border-blue-700 bg-blue-50/70 ring-2 ring-blue-700/20"
-                                : "border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50",
+                                ? "border-white bg-white/5 ring-2 ring-white/20"
+                                : "border-white/15 bg-zinc-950 hover:border-white/25 hover:bg-white/5",
                               isEliminated &&
-                                "cursor-not-allowed border-slate-200 bg-slate-50 opacity-45"
+                                "cursor-not-allowed border-white/10 bg-white/5 opacity-45"
                             )}
                           >
                             <span
                               className={cn(
                                 "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold",
                                 isSelected
-                                  ? "border-blue-700 bg-blue-700 text-white"
-                                  : "border-slate-400 text-slate-700"
+                                  ? "border-white bg-white text-black"
+                                  : "border-white/25 text-zinc-300"
                               )}
                             >
                               {opt.label}
                             </span>
                             <div
                               className={cn(
-                                "flex-1 text-sm text-blue-950",
+                                "flex-1 text-sm text-white",
                                 isEliminated && "line-through"
                               )}
                             >
@@ -1133,7 +1133,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                             <button
                               type="button"
                               onClick={() => toggleEliminateOption(opt.label)}
-                              className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                              className="flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10"
                               title="Undo elimination"
                             >
                               <Undo2 className="h-3.5 w-3.5" />
@@ -1143,7 +1143,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                             <button
                               type="button"
                               onClick={() => toggleEliminateOption(opt.label)}
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-500 hover:bg-slate-100"
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-zinc-950 text-zinc-400 hover:bg-white/10"
                               title="Eliminate option"
                             >
                               <Ban className="h-3.5 w-3.5" />
@@ -1211,16 +1211,16 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
 
       {/* KEYBOARD SHORTCUTS MODAL */}
       {shortcutsOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-blue-950/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-base font-bold text-blue-950">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-zinc-950 p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/5 pb-3">
+              <h3 className="text-base font-bold text-white">
                 Bluebook Keyboard Shortcuts
               </h3>
               <button
                 type="button"
                 onClick={() => setShortcutsOpen(false)}
-                className="rounded p-1 text-slate-500 hover:bg-slate-100"
+                className="rounded p-1 text-zinc-400 hover:bg-white/10"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1236,8 +1236,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                 { keys: "Ctrl/Cmd + Alt + O", desc: "Toggle Option Eliminator" },
               ].map((s) => (
                 <div key={s.keys} className="flex items-center justify-between">
-                  <span className="text-slate-700">{s.desc}</span>
-                  <kbd className="rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
+                  <span className="text-zinc-300">{s.desc}</span>
+                  <kbd className="rounded border border-white/15 bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-zinc-200">
                     {s.keys}
                   </kbd>
                 </div>

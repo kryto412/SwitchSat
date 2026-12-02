@@ -46,31 +46,31 @@ export default function ForgotPasswordPage() {
       <div className="liquid-glass w-full max-w-md rounded-[32px] p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
-          <h1 className="mt-4 text-2xl font-bold text-blue-950">
+          <h1 className="mt-4 text-2xl font-bold text-white">
             Forgot your password?
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Enter your email and we&apos;ll send a 1-hour reset link.
           </p>
         </div>
 
         {sentMessage ? (
           <div className="mt-6 space-y-4 text-center">
-            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/90 p-4 text-sm text-emerald-800">
-              <MailCheck className="mx-auto mb-2 h-6 w-6 text-emerald-600" />
+            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300">
+              <MailCheck className="mx-auto mb-2 h-6 w-6 text-emerald-400" />
               {sentMessage}
             </div>
             {devResetUrl && (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/90 p-3 text-xs text-amber-900 break-all">
+              <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300 break-all">
                 <p className="font-semibold mb-1">Dev Reset Link:</p>
-                <Link href={devResetUrl} className="underline text-blue-700">
+                <Link href={devResetUrl} className="underline text-white">
                   {devResetUrl}
                 </Link>
               </div>
             )}
             <Link
               href="/login"
-              className="block w-full rounded-full bg-blue-950 py-2.5 text-sm font-semibold text-white hover:bg-blue-900"
+              className="block w-full rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
             >
               Return to Sign In
             </Link>
@@ -78,12 +78,12 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {error && (
-              <div className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-2.5 text-sm text-red-700">
+              <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
                 {error}
               </div>
             )}
             <div>
-              <label className="block text-sm font-semibold text-slate-700">
+              <label className="block text-sm font-semibold text-zinc-300">
                 Email address
               </label>
               <input
@@ -92,22 +92,22 @@ export default function ForgotPasswordPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@satprep.com"
-                className="mt-1.5 w-full rounded-2xl border border-slate-300/80 bg-white/85 px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-950 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
             >
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               Send Reset Link
             </button>
 
-            <p className="text-center text-sm text-slate-600">
+            <p className="text-center text-sm text-zinc-400">
               Remembered your password?{" "}
-              <Link href="/login" className="font-semibold text-blue-700 hover:underline">
+              <Link href="/login" className="font-semibold text-white hover:underline">
                 Sign in
               </Link>
             </p>

@@ -30,44 +30,44 @@ const PASTEL_COLORS: Array<{
     label: "Pastel Yellow",
     bgHex: "#FEF08A",
     hoverHex: "#FDE047",
-    badgeClass: "bg-[#FEF08A] hover:bg-[#FDE047]",
+    badgeClass: "text-zinc-950 bg-[#FEF08A] hover:bg-[#FDE047]",
   },
   {
     key: "green",
     label: "Pastel Green",
     bgHex: "#BBF7D0",
     hoverHex: "#86EFAC",
-    badgeClass: "bg-[#BBF7D0] hover:bg-[#86EFAC]",
+    badgeClass: "text-zinc-950 bg-[#BBF7D0] hover:bg-[#86EFAC]",
   },
   {
     key: "blue",
     label: "Pastel Blue",
     bgHex: "#BFDBFE",
     hoverHex: "#93C5FD",
-    badgeClass: "bg-[#BFDBFE] hover:bg-[#93C5FD]",
+    badgeClass: "text-zinc-950 bg-[#BFDBFE] hover:bg-[#93C5FD]",
   },
   {
     key: "pink",
     label: "Pastel Pink",
     bgHex: "#FBCFE8",
     hoverHex: "#F9A8D4",
-    badgeClass: "bg-[#FBCFE8] hover:bg-[#F9A8D4]",
+    badgeClass: "text-zinc-950 bg-[#FBCFE8] hover:bg-[#F9A8D4]",
   },
   {
     key: "purple",
     label: "Pastel Purple",
     bgHex: "#E9D5FF",
     hoverHex: "#D8B4FE",
-    badgeClass: "bg-[#E9D5FF] hover:bg-[#D8B4FE]",
+    badgeClass: "text-zinc-950 bg-[#E9D5FF] hover:bg-[#D8B4FE]",
   },
 ];
 
 const COLOR_MAP: Record<HighlightColor, string> = {
-  yellow: "bg-[#FEF08A]",
-  green: "bg-[#BBF7D0]",
-  blue: "bg-[#BFDBFE]",
-  pink: "bg-[#FBCFE8]",
-  purple: "bg-[#E9D5FF]",
+  yellow: "bg-[#FEF08A] text-zinc-950",
+  green: "bg-[#BBF7D0] text-zinc-950",
+  blue: "bg-[#BFDBFE] text-zinc-950",
+  pink: "bg-[#FBCFE8] text-zinc-950",
+  purple: "bg-[#E9D5FF] text-zinc-950",
 };
 
 export function PassageHighlighter({
@@ -142,7 +142,7 @@ export function PassageHighlighter({
   return (
     <div className="relative flex flex-col gap-3">
       {!readOnly && highlightToolActive && showHint && (
-        <div className="flex items-center justify-between rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-900">
+        <div className="flex items-center justify-between rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
           <span className="flex items-center gap-1.5 font-semibold">
             <Highlighter className="h-3.5 w-3.5" />
             Select any text to highlight in 5 pastel colors, underline, or attach a note.
@@ -154,7 +154,7 @@ export function PassageHighlighter({
       {!readOnly && pendingSelection && (
         <div
           style={{ top: pendingSelection.top, left: pendingSelection.left }}
-          className="fixed z-50 rounded-xl border border-slate-200 bg-white p-2 shadow-xl"
+          className="fixed z-50 rounded-xl border border-white/10 bg-zinc-950 p-2 shadow-xl"
         >
           <div className="flex items-center gap-1.5">
             {PASTEL_COLORS.map((c) => (
@@ -168,15 +168,15 @@ export function PassageHighlighter({
                   }
                 }}
                 className={cn(
-                  "h-6 w-6 rounded-full border border-slate-300 transition-transform hover:scale-110",
+                  "h-6 w-6 rounded-full border border-white/15 transition-transform hover:scale-110",
                   c.badgeClass,
-                  selectedColor === c.key && "ring-2 ring-slate-900 ring-offset-1"
+                  selectedColor === c.key && "ring-2 ring-white ring-offset-1"
                 )}
                 title={c.label}
               />
             ))}
 
-            <div className="mx-0.5 h-4 w-px bg-slate-200" />
+            <div className="mx-0.5 h-4 w-px bg-white/15" />
 
             <button
               type="button"
@@ -184,8 +184,8 @@ export function PassageHighlighter({
               className={cn(
                 "rounded border px-1.5 py-1 text-xs",
                 underline
-                  ? "border-blue-700 bg-blue-50 text-blue-700"
-                  : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                  ? "border-white bg-white/5 text-white"
+                  : "border-white/10 text-zinc-300 hover:bg-white/5"
               )}
               title="Toggle Underline"
             >
@@ -198,8 +198,8 @@ export function PassageHighlighter({
               className={cn(
                 "flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-semibold",
                 noteOpen
-                  ? "border-blue-700 bg-blue-50 text-blue-700"
-                  : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                  ? "border-white bg-white/5 text-white"
+                  : "border-white/10 text-zinc-300 hover:bg-white/5"
               )}
               title="Add Note"
             >
@@ -210,7 +210,7 @@ export function PassageHighlighter({
             <button
               type="button"
               onClick={() => commitNewHighlight(selectedColor, noteOpen)}
-              className="rounded bg-blue-700 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-800"
+              className="rounded bg-white px-2.5 py-1 text-[11px] font-semibold text-black hover:bg-zinc-200"
             >
               Apply
             </button>
@@ -221,7 +221,7 @@ export function PassageHighlighter({
                 setPendingSelection(null);
                 window.getSelection()?.removeAllRanges();
               }}
-              className="rounded p-1 text-slate-400 hover:text-slate-700"
+              className="rounded p-1 text-zinc-500 hover:text-zinc-300"
               title="Cancel"
             >
               <X className="h-3.5 w-3.5" />
@@ -229,18 +229,18 @@ export function PassageHighlighter({
           </div>
 
           {noteOpen && (
-            <div className="mt-2 flex gap-1.5 border-t border-slate-100 pt-2">
+            <div className="mt-2 flex gap-1.5 border-t border-white/5 pt-2">
               <input
                 type="text"
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
                 placeholder="Add note to highlight..."
-                className="flex-1 rounded border border-slate-300 px-2 py-1 text-xs focus:border-blue-600 focus:outline-none"
+                className="flex-1 rounded border border-white/15 px-2 py-1 text-xs focus:border-white focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => commitNewHighlight(selectedColor, true)}
-                className="rounded bg-blue-950 px-2.5 py-1 text-[11px] font-semibold text-white"
+                className="rounded bg-white px-2.5 py-1 text-[11px] font-semibold text-black"
               >
                 Save
               </button>
@@ -253,7 +253,7 @@ export function PassageHighlighter({
         ref={containerRef}
         onMouseUp={handleMouseUp}
         className={cn(
-          "select-text text-[15px] leading-7 text-blue-950",
+          "select-text text-[15px] leading-7 text-white",
           serifFont ? "font-serif" : "font-sans"
         )}
       >
@@ -261,8 +261,8 @@ export function PassageHighlighter({
       </div>
 
       {highlights.length > 0 && (
-        <div className="mt-1 space-y-2 border-t border-slate-200 pt-3">
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <div className="mt-1 space-y-2 border-t border-white/10 pt-3">
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
             <StickyNote className="h-3.5 w-3.5" />
             Highlights &amp; Notes ({highlights.length})
           </p>
@@ -276,16 +276,16 @@ export function PassageHighlighter({
                   setNoteText(h.note ?? "");
                 }}
                 className={cn(
-                  "flex items-start justify-between gap-2 rounded-md border border-slate-200/80 px-2.5 py-1.5 text-xs",
+                  "flex items-start justify-between gap-2 rounded-md border border-white/10 px-2.5 py-1.5 text-xs",
                   !readOnly && "cursor-pointer",
-                  COLOR_MAP[h.color] ?? "bg-[#FEF08A]"
+                  COLOR_MAP[h.color] ?? "bg-[#FEF08A] text-zinc-950"
                 )}
               >
                 <div>
-                  <p className={cn("font-medium text-blue-950", h.underline && "underline")}>
+                  <p className={cn("font-medium text-zinc-950", h.underline && "underline")}>
                     &ldquo;{h.text}&rdquo;
                   </p>
-                  {h.note && <p className="mt-0.5 text-slate-700">Note: {h.note}</p>}
+                  {h.note && <p className="mt-0.5 text-zinc-700">Note: {h.note}</p>}
                 </div>
                 {!readOnly && onRemoveHighlight && (
                   <button
@@ -295,7 +295,7 @@ export function PassageHighlighter({
                       onRemoveHighlight(h.id);
                       if (editingHighlight?.id === h.id) setEditingHighlight(null);
                     }}
-                    className="rounded p-1 text-slate-600 hover:bg-white/60 hover:text-red-700"
+                    className="rounded p-1 text-zinc-600 hover:bg-black/10 hover:text-red-700"
                     title="Remove Highlight"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -306,13 +306,13 @@ export function PassageHighlighter({
           </div>
 
           {!readOnly && editingHighlight && onUpdateHighlight && (
-            <div className="space-y-2 rounded-lg border border-blue-200 bg-blue-50/70 p-2.5 text-xs">
-              <div className="flex items-center justify-between font-semibold text-blue-900">
+            <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2.5 text-xs">
+              <div className="flex items-center justify-between font-semibold text-white">
                 <span>View / Edit Note</span>
                 <button
                   type="button"
                   onClick={() => setEditingHighlight(null)}
-                  className="text-slate-500 hover:text-slate-800"
+                  className="text-zinc-400 hover:text-zinc-200"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -323,7 +323,7 @@ export function PassageHighlighter({
                   value={noteText}
                   onChange={(e) => setNoteText(e.target.value)}
                   placeholder="Enter note..."
-                  className="flex-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs"
+                  className="flex-1 rounded border border-white/15 bg-zinc-950 px-2 py-1 text-xs"
                 />
                 <button
                   type="button"
@@ -334,7 +334,7 @@ export function PassageHighlighter({
                     });
                     setEditingHighlight(null);
                   }}
-                  className="rounded bg-blue-700 px-3 py-1 font-semibold text-white"
+                  className="rounded bg-white px-3 py-1 font-semibold text-black"
                 >
                   Save
                 </button>
