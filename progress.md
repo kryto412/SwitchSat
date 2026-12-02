@@ -114,9 +114,12 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
    - How it works: Tailwind's `white`, `black`, `zinc` and the light status shades read CSS variables (`tailwind.config.ts`), and each mode sets them in `globals.css` under `[data-mode=...]` on `<html>`. Code in `src/lib/theme.ts` and `src/components/ThemeSwitcher.tsx`.
    - The hero tablet stays dark in every theme; the logo glows in Neon and Violet; charts, the exam progress stripe and the stage lighting follow the theme; highlighter text is always dark on its pastel colours.
 
+3. **Deployed** to production (https://switchprep-sat.vercel.app) on 2026-12-02 from branch `theme-modes`, before PR #2 was merged. No database changes.
+
 ## Open items
 
 - Merge PR #1 so `main` matches what is deployed. (Done.)
+- Merge PR #2 so `main` matches production again. Do not deploy from `main` before that, or the themes and new logo would be rolled back.
 - Theme modes: check the exam player, results page and admin pages in Light mode with real data.
 - Visually check the dashboard with data, the results page and the exam player in the dark theme.
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.
