@@ -1,26 +1,16 @@
 import { ImageResponse } from "next/og";
-import { MARK_BLADES, MARK_RING } from "@/components/SwitchPrepLogo";
+import { markSvgMarkup } from "@/components/SwitchPrepLogo";
 
-const INK = "#f4f4f5";
+const BG = "#030716";
 
-function Mark({ px, color = INK }: { px: number; color?: string }) {
-  return (
-    <svg width={px} height={px} viewBox="0 0 32 32" fill="none">
-      <circle
-        cx={MARK_RING.cx}
-        cy={MARK_RING.cy}
-        r={MARK_RING.r}
-        stroke={color}
-        strokeWidth={MARK_RING.strokeWidth}
-      />
-      {MARK_BLADES.map((d) => (
-        <path key={d} d={d} fill={color} />
-      ))}
-    </svg>
-  );
+/** The gradient mark as an <img>: satori renders standalone SVG more faithfully than inline gradients. */
+function Mark({ px }: { px: number }) {
+  const src = `data:image/svg+xml;base64,${Buffer.from(markSvgMarkup(px, BG)).toString("base64")}`;
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+  return <img src={src} width={px} height={px} />;
 }
 
-/** Favicon / touch icon: the light mark on a black rounded tile. */
+/** Favicon / touch icon: the gradient mark on a navy rounded tile. */
 export function iconImage(size: number) {
   return new ImageResponse(
     (
@@ -31,11 +21,11 @@ export function iconImage(size: number) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#000",
+          background: BG,
           borderRadius: size * 0.22,
         }}
       >
-        <Mark px={Math.round(size * 0.74)} />
+        <Mark px={Math.round(size * 0.82)} />
       </div>
     ),
     { width: size, height: size },
@@ -55,21 +45,29 @@ export function socialImage() {
           justifyContent: "space-between",
           padding: "72px 80px",
           color: "#fff",
-          backgroundColor: "#000",
+          backgroundColor: BG,
           backgroundImage:
-            "radial-gradient(ellipse 60% 75% at 80% 30%, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%)",
+            "radial-gradient(ellipse 60% 75% at 85% 20%, rgba(34,211,238,0.22) 0%, rgba(34,211,238,0) 70%), radial-gradient(ellipse 50% 60% at 10% 100%, rgba(139,92,246,0.22) 0%, rgba(139,92,246,0) 70%)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <Mark px={56} />
-          <div style={{ display: "flex", fontSize: 32, fontWeight: 500, color: "#e4e4e7" }}>
-            SwitchPrep
+          <Mark px={64} />
+          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 36, fontWeight: 600 }}>
+            <div style={{ display: "flex" }}>
+              <span style={{ color: "#f4f4f5" }}>Switch</span>
+              <span style={{ color: "#a78bfa" }}>Prep</span>
+            </div>
+            <div style={{ display: "flex", fontSize: 22, padding: "2px 12px", borderRadius: 999, color: "#22d3ee", border: "2px solid rgba(34,211,238,0.45)", background: "rgba(34,211,238,0.1)" }}>
+              SAT
+            </div>
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 112, fontWeight: 600, letterSpacing: -4 }}>
-            SwitchPrep SAT
+            <span>Switch</span>
+            <span style={{ color: "#a78bfa" }}>Prep</span>
+            <span style={{ marginLeft: 28 }}>SAT</span>
           </div>
           <div style={{ display: "flex", fontSize: 36, marginTop: 12, color: "#a1a1aa" }}>
             Adaptive Digital SAT mock exams
@@ -87,7 +85,7 @@ export function socialImage() {
                 display: "flex",
                 padding: "10px 24px",
                 borderRadius: 999,
-                border: "1.5px solid rgba(255,255,255,0.18)",
+                border: "1.5px solid rgba(125,211,252,0.25)",
               }}
             >
               {t}

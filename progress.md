@@ -107,9 +107,17 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 7. **Sentence case** for about 230 headings, buttons and labels; proper nouns and official College Board names kept.
 8. **Report button.** On every page except timed tests. Users choose Problem or Idea, pick a category, describe it, and optionally leave an email if signed out. Saved to the new `Feedback` table and managed at `/admin/feedback`.
 
+## Changes on 2026-12-02 (branch `theme-modes`)
+
+1. **Neon logo.** New mark from the owner's reference: an "S" drawn as a bent toggle switch, knob ring at the bottom, arrow shooting up-right, violet → blue → cyan gradient. Wordmark "Switch" + violet "Prep" + cyan "SAT" tag. Used in the navbar, landing page, auth pages, favicon, Apple icon and link preview (`src/components/SwitchPrepLogo.tsx`, `src/lib/brand-image.tsx`).
+2. **Colour themes.** System, Dark (default), Light, Neon blue and Violet, picked from a menu in the navbar and the landing header. The choice is saved in the browser (`localStorage` key `sp-theme`) and applied before the page paints, so there is no flash. System follows the device's light/dark setting live.
+   - How it works: Tailwind's `white`, `black`, `zinc` and the light status shades read CSS variables (`tailwind.config.ts`), and each mode sets them in `globals.css` under `[data-mode=...]` on `<html>`. Code in `src/lib/theme.ts` and `src/components/ThemeSwitcher.tsx`.
+   - The hero tablet stays dark in every theme; the logo glows in Neon and Violet; charts, the exam progress stripe and the stage lighting follow the theme; highlighter text is always dark on its pastel colours.
+
 ## Open items
 
-- Merge PR #1 so `main` matches what is deployed.
+- Merge PR #1 so `main` matches what is deployed. (Done.)
+- Theme modes: check the exam player, results page and admin pages in Light mode with real data.
 - Visually check the dashboard with data, the results page and the exam player in the dark theme.
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.
 - `memory.md` §7 lists older open items (ESLint config, manual end-to-end pass of realistic mocks).

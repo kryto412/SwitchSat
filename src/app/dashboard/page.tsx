@@ -462,7 +462,7 @@ export default function DashboardPage() {
               {analytics && analytics.scoreHistory.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={analytics.scoreHistory}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                     <XAxis dataKey="label" tick={{ fontSize: 12 }} />
                     <YAxis domain={[200, 1600]} tick={{ fontSize: 12 }} />
                     <Tooltip />
@@ -471,7 +471,7 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="totalScore"
                       name="Total (400-1600)"
-                      stroke="#f4f4f5"
+                      stroke="var(--chart-1)"
                       strokeWidth={3}
                       dot={{ r: 5 }}
                     />
@@ -479,7 +479,7 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="rwScore"
                       name="R&W (200-800)"
-                      stroke="#a1a1aa"
+                      stroke="var(--chart-2)"
                       strokeWidth={2}
                       dot={{ r: 4 }}
                     />
@@ -487,7 +487,7 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="mathScore"
                       name="Math (200-800)"
-                      stroke="#10b981"
+                      stroke="rgb(var(--emerald-400, 52 211 153))"
                       strokeWidth={2}
                       dot={{ r: 4 }}
                     />

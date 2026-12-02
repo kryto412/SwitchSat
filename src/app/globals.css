@@ -4,27 +4,154 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Theme modes. Tailwind's white, black, zinc and the light status shades read
+ * these "r g b" channels (see tailwind.config.ts), so switching data-mode on
+ * <html> recolours every page. A nested [data-mode] re-themes just that subtree
+ * (the hero tablet always stays dark).
+ */
 @layer base {
+  :root,
+  [data-mode="dark"] {
+    --c-white: 255 255 255;
+    --c-black: 0 0 0;
+    --zinc-50: 250 250 250;
+    --zinc-100: 244 244 245;
+    --zinc-200: 228 228 231;
+    --zinc-300: 212 212 216;
+    --zinc-400: 161 161 170;
+    --zinc-500: 113 113 122;
+    --zinc-600: 82 82 91;
+    --zinc-700: 63 63 70;
+    --zinc-800: 39 39 42;
+    --zinc-900: 24 24 27;
+    --zinc-950: 9 9 11;
+    --stage-light: rgb(255 255 255 / 0.1);
+    --stage-light-2: rgb(255 255 255 / 0);
+    --stage-floor: rgb(63 63 70 / 0.35);
+    --glass-tint: 255 255 255;
+    --glass-shadow: rgb(0 0 0 / 0.8);
+    --brand-glow: 0;
+    --lg-fill: #f4f4f5;
+    --lg-fill-label: #09090b;
+    --chart-1: rgb(244 244 245);
+    --chart-2: rgb(161 161 170);
+    --chart-grid: rgb(39 39 42);
+    color-scheme: dark;
+  }
+
+  [data-mode="light"] {
+    --c-white: 9 9 11;
+    --c-black: 255 255 255;
+    --zinc-50: 9 9 11;
+    --zinc-100: 24 24 27;
+    --zinc-200: 39 39 42;
+    --zinc-300: 63 63 70;
+    --zinc-400: 82 82 91;
+    --zinc-500: 113 113 122;
+    --zinc-600: 161 161 170;
+    --zinc-700: 212 212 216;
+    --zinc-800: 228 228 231;
+    --zinc-900: 244 244 245;
+    --zinc-950: 250 250 250;
+    --emerald-200: 4 120 87;
+    --emerald-300: 4 120 87;
+    --emerald-400: 5 150 105;
+    --red-200: 185 28 28;
+    --red-300: 185 28 28;
+    --red-400: 220 38 38;
+    --rose-200: 190 18 60;
+    --rose-300: 190 18 60;
+    --rose-400: 225 29 72;
+    --amber-200: 180 83 9;
+    --amber-300: 180 83 9;
+    --amber-400: 217 119 6;
+    --stage-light: rgb(124 58 237 / 0.07);
+    --stage-light-2: rgb(34 211 238 / 0.08);
+    --stage-floor: rgb(244 244 245 / 1);
+    --glass-tint: 9 9 11;
+    --glass-shadow: rgb(24 24 27 / 0.08);
+    --brand-glow: 0;
+    --lg-fill: #18181b;
+    --lg-fill-label: #fafafa;
+    --chart-1: rgb(24 24 27);
+    --chart-2: rgb(113 113 122);
+    --chart-grid: rgb(228 228 231);
+    color-scheme: light;
+  }
+
+  [data-mode="neon"] {
+    --c-white: 230 248 255;
+    --c-black: 3 7 22;
+    --zinc-50: 240 250 255;
+    --zinc-100: 222 243 255;
+    --zinc-200: 196 228 250;
+    --zinc-300: 160 200 235;
+    --zinc-400: 122 162 205;
+    --zinc-500: 88 122 168;
+    --zinc-600: 60 88 132;
+    --zinc-700: 38 62 104;
+    --zinc-800: 22 40 76;
+    --zinc-900: 12 25 54;
+    --zinc-950: 7 15 36;
+    --stage-light: rgb(34 211 238 / 0.2);
+    --stage-light-2: rgb(139 92 246 / 0.16);
+    --stage-floor: rgb(30 64 175 / 0.35);
+    --glass-tint: 125 211 252;
+    --glass-shadow: rgb(2 6 23 / 0.85);
+    --brand-glow: 1;
+    --lg-fill: #22d3ee;
+    --lg-fill-label: #031226;
+    --chart-1: rgb(34 211 238);
+    --chart-2: rgb(167 139 250);
+    --chart-grid: rgb(22 40 76);
+    color-scheme: dark;
+  }
+
+  [data-mode="violet"] {
+    --c-white: 250 245 255;
+    --c-black: 9 5 20;
+    --zinc-50: 250 245 255;
+    --zinc-100: 243 236 255;
+    --zinc-200: 228 216 252;
+    --zinc-300: 205 188 245;
+    --zinc-400: 167 145 210;
+    --zinc-500: 125 105 170;
+    --zinc-600: 90 72 130;
+    --zinc-700: 62 48 100;
+    --zinc-800: 38 28 66;
+    --zinc-900: 24 17 44;
+    --zinc-950: 15 10 30;
+    --stage-light: rgb(167 139 250 / 0.2);
+    --stage-light-2: rgb(236 72 153 / 0.1);
+    --stage-floor: rgb(76 29 149 / 0.35);
+    --glass-tint: 196 181 253;
+    --glass-shadow: rgb(9 5 20 / 0.85);
+    --brand-glow: 1;
+    --lg-fill: #a78bfa;
+    --lg-fill-label: #12082a;
+    --chart-1: rgb(196 181 253);
+    --chart-2: rgb(34 211 238);
+    --chart-grid: rgb(38 28 66);
+    color-scheme: dark;
+  }
+
   :root {
+    --brand-violet: 139 92 246;
+    --brand-blue: 59 130 246;
+    --brand-cyan: 34 211 238;
     --background: 0 0% 0%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 4%;
-    --card-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 240 4% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 4% 12%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 240 4% 14%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
     --border: 240 4% 16%;
     --input: 240 4% 16%;
     --ring: 0 0% 83%;
     --radius: 0.5rem;
-    color-scheme: dark;
+  }
+
+  /* Brand text needs more contrast on white (comes after :root so it wins). */
+  [data-mode="light"] {
+    --brand-violet: 124 58 237;
+    --brand-cyan: 8 145 178;
   }
 
   * {
@@ -32,7 +159,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply antialiased;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
     line-height: 1.5;
   }
@@ -42,24 +169,44 @@
   }
 }
 
-/* Dark "stage" glass: smoked panels with a thin silver edge */
+/* Theme switches recolour instantly except surfaces, which ease. */
+html.theme-ready body {
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+}
+
+/* Smoked glass panels; tint follows the theme */
 .liquid-glass {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgb(var(--glass-tint) / 0.07) 0%,
+    rgb(var(--glass-tint) / 0.02) 100%
   );
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgb(var(--glass-tint) / 0.12);
   box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 30px 60px -20px var(--glass-shadow),
+    inset 0 1px 0 rgb(var(--glass-tint) / 0.08);
 }
 
 .liquid-glass-dark {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgb(var(--glass-tint) / 0.06);
+  border: 1px solid rgb(var(--glass-tint) / 0.1);
+}
+
+/* Charts (Recharts): grid and axis text follow the theme */
+.recharts-cartesian-grid line { stroke: var(--chart-grid); }
+.recharts-cartesian-axis-tick-value { fill: rgb(var(--zinc-500)); }
+.recharts-default-tooltip {
+  background: rgb(var(--zinc-950)) !important;
+  border-color: rgb(var(--c-white) / 0.1) !important;
+  color: rgb(var(--zinc-100));
+}
+
+/* Brand mark glow: on in the neon and violet modes only */
+.brand-glow {
+  filter: drop-shadow(0 0 calc(var(--brand-glow) * 6px) rgb(var(--brand-cyan) / calc(var(--brand-glow) * 0.55)))
+    drop-shadow(0 0 calc(var(--brand-glow) * 14px) rgb(var(--brand-violet) / calc(var(--brand-glow) * 0.35)));
 }
 
 /* Motion: one easing, colour/surface changes only, a small press on pills */
@@ -80,7 +227,7 @@
 
 /* Bluebook dashed border utility for unanswered question tiles */
 .bluebook-unanswered-tile {
-  border: 1.5px dashed #71717a;
+  border: 1.5px dashed rgb(var(--zinc-500));
 }
 
 /* The one load entrance: landing hero copy */
@@ -91,13 +238,11 @@
 .landing-rise { animation: landing-rise 0.6s var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   .landing-rise { animation: none; }
+  html.theme-ready body { transition: none; }
 }
 
-/* Silver text selection to match the dark stage */
-::selection { background: rgba(255, 255, 255, 0.85); color: #000; }
+::selection { background: rgb(var(--c-white) / 0.85); color: rgb(var(--c-black)); }
 
-/* Glisse accent: the site's primary action is white with black text.
-   Glisse themes the fill with --lg-fill but has no variable for the label,
-   so the filled button's label colour is set here. */
-:root { --lg-fill: #f4f4f5; }
-.lg-button[data-variant="filled"] { color: #09090b; }
+/* Glisse accent follows the theme. Glisse themes the fill with --lg-fill but
+   has no variable for the filled button's label, so that colour is set here. */
+.lg-button[data-variant="filled"] { color: var(--lg-fill-label); }

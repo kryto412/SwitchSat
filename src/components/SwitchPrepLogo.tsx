@@ -1,40 +1,94 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
+
+/**
+ * The SwitchPrep mark: an "S" drawn as a bent toggle switch. The lower end is
+ * the switch knob (a ring); the upper end shoots off as an arrow, up and right.
+ * Stroked with the brand gradient (violet → blue → cyan) in every theme; the
+ * neon and violet modes add a glow through the .brand-glow class.
+ * Geometry is shared with the generated favicon / link-preview images.
+ */
+export const MARK = {
+  viewBox: "0 0 48 48",
+  s: "M33 13.5C29.5 9 15 9 15 17.5C15 25.5 33 22.5 33 31C33 39 22 40.5 17.5 37",
+  arrow: "M33 13.5L41 5.5M34.5 5.5H41V12",
+  knob: { cx: 13.5, cy: 36, r: 5 },
+  stroke: 5.5,
+  stops: ["#8b5cf6", "#3b82f6", "#22d3ee"] as const,
+  gradient: { x1: 12, y1: 40, x2: 41, y2: 6 },
+};
+
+/** Standalone SVG markup, for places that need a string (generated images). */
+export function markSvgMarkup(size: number, knobFill = "#000") {
+  const g = MARK.gradient;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${MARK.viewBox}" fill="none">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="${g.x1}" y1="${g.y1}" x2="${g.x2}" y2="${g.y2}">
+<stop offset="0" stop-color="${MARK.stops[0]}"/><stop offset="0.5" stop-color="${MARK.stops[1]}"/><stop offset="1" stop-color="${MARK.stops[2]}"/></linearGradient></defs>
+<g stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round">
+<path d="${MARK.s}" stroke-width="${MARK.stroke}"/>
+<path d="${MARK.arrow}" stroke-width="${MARK.stroke * 0.72}"/>
+<circle cx="${MARK.knob.cx}" cy="${MARK.knob.cy}" r="${MARK.knob.r}" fill="${knobFill}" stroke-width="${MARK.stroke * 0.62}"/>
+</g></svg>`;
+}
+
+export function SwitchPrepMark({ className }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
+  const g = MARK.gradient;
+  return (
+    <svg viewBox={MARK.viewBox} fill="none" aria-hidden className={cn("brand-glow", className)}>
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2}>
+          <stop offset="0" stopColor={MARK.stops[0]} />
+          <stop offset="0.5" stopColor={MARK.stops[1]} />
+          <stop offset="1" stopColor={MARK.stops[2]} />
+        </linearGradient>
+      </defs>
+      <g stroke={`url(#${id})`} strokeLinecap="round" strokeLinejoin="round">
+        <path d={MARK.s} strokeWidth={MARK.stroke} />
+        <path d={MARK.arrow} strokeWidth={MARK.stroke * 0.72} />
+        {/* knob: filled with the page colour so it reads as a ring over the S */}
+        <circle
+          {...MARK.knob}
+          className="fill-black"
+          strokeWidth={MARK.stroke * 0.62}
+        />
+      </g>
+    </svg>
+  );
+}
 
 interface SwitchPrepLogoProps {
   size?: "sm" | "md" | "lg";
   className?: string;
 }
 
-/**
- * The SwitchPrep mark: a ring holding two opposite quarter blades with rounded
- * inner corners; the dark space between them curves into an "S".
- * Drawn in currentColor so it sits on any surface.
- * Path data is shared with the generated favicon/social images (brand-image.tsx).
- */
-export const MARK_RING = { cx: 16, cy: 16, r: 13.5, strokeWidth: 2.5 };
-export const MARK_BLADES = [
-  "M17.25 4.82A11.25 11.25 0 0 1 27.18 14.75H20.25A3 3 0 0 1 17.25 11.75Z",
-  "M14.75 27.18A11.25 11.25 0 0 1 4.82 17.25H11.75A3 3 0 0 1 14.75 20.25Z",
-];
-
-export function SwitchPrepMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden className={className}>
-      <circle
-        cx={MARK_RING.cx}
-        cy={MARK_RING.cy}
-        r={MARK_RING.r}
-        stroke="currentColor"
-        strokeWidth={MARK_RING.strokeWidth}
-      />
-      {MARK_BLADES.map((d) => (
-        <path key={d} d={d} fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
-
 export function SwitchPrepLogo({ size = "md", className }: SwitchPrepLogoProps) {
   const dims = size === "sm" ? "h-6 w-6" : size === "lg" ? "h-10 w-10" : "h-7 w-7";
-  return <SwitchPrepMark className={cn("shrink-0 text-zinc-100", dims, className)} />;
+  return <SwitchPrepMark className={cn("shrink-0", dims, className)} />;
+}
+
+/** Wordmark: "Switch" in the text colour, "Prep" in violet, and a cyan "SAT" tag. */
+export function SwitchPrepWordmark({
+  size = "md",
+  showSat = true,
+  className,
+}: {
+  size?: "sm" | "md" | "lg";
+  showSat?: boolean;
+  className?: string;
+}) {
+  const text = size === "lg" ? "text-2xl" : size === "sm" ? "text-sm" : "text-[15px]";
+  return (
+    <span className={cn("inline-flex items-center gap-2 font-semibold tracking-tight", text, className)}>
+      <span>
+        <span className="text-white">Switch</span>
+        <span className="text-brand-violet">Prep</span>
+      </span>
+      {showSat && (
+        <span className="rounded-full border border-brand-cyan/40 bg-brand-cyan/10 px-1.5 py-px text-[0.68em] font-semibold leading-tight text-brand-cyan">
+          SAT
+        </span>
+      )}
+    </span>
+  );
 }

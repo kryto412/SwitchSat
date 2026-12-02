@@ -86,7 +86,7 @@ function BluebookDashedDivider() {
       className="h-[3px] w-full shrink-0"
       style={{
         backgroundImage:
-          "repeating-linear-gradient(to right, #e4e4e7 0 14px, transparent 14px 18px, #71717a 18px 32px, transparent 32px 36px, #3f3f46 36px 50px, transparent 50px 54px)",
+          "repeating-linear-gradient(to right, rgb(var(--brand-violet)) 0 14px, transparent 14px 18px, rgb(var(--brand-blue)) 18px 32px, transparent 32px 36px, rgb(var(--brand-cyan)) 36px 50px, transparent 50px 54px)",
       }}
     />
   );

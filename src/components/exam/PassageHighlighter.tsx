@@ -30,44 +30,44 @@ const PASTEL_COLORS: Array<{
     label: "Pastel yellow",
     bgHex: "#FEF08A",
     hoverHex: "#FDE047",
-    badgeClass: "text-zinc-950 bg-[#FEF08A] hover:bg-[#FDE047]",
+    badgeClass: "text-[#09090b] bg-[#FEF08A] hover:bg-[#FDE047]",
   },
   {
     key: "green",
     label: "Pastel green",
     bgHex: "#BBF7D0",
     hoverHex: "#86EFAC",
-    badgeClass: "text-zinc-950 bg-[#BBF7D0] hover:bg-[#86EFAC]",
+    badgeClass: "text-[#09090b] bg-[#BBF7D0] hover:bg-[#86EFAC]",
   },
   {
     key: "blue",
     label: "Pastel blue",
     bgHex: "#BFDBFE",
     hoverHex: "#93C5FD",
-    badgeClass: "text-zinc-950 bg-[#BFDBFE] hover:bg-[#93C5FD]",
+    badgeClass: "text-[#09090b] bg-[#BFDBFE] hover:bg-[#93C5FD]",
   },
   {
     key: "pink",
     label: "Pastel pink",
     bgHex: "#FBCFE8",
     hoverHex: "#F9A8D4",
-    badgeClass: "text-zinc-950 bg-[#FBCFE8] hover:bg-[#F9A8D4]",
+    badgeClass: "text-[#09090b] bg-[#FBCFE8] hover:bg-[#F9A8D4]",
   },
   {
     key: "purple",
     label: "Pastel purple",
     bgHex: "#E9D5FF",
     hoverHex: "#D8B4FE",
-    badgeClass: "text-zinc-950 bg-[#E9D5FF] hover:bg-[#D8B4FE]",
+    badgeClass: "text-[#09090b] bg-[#E9D5FF] hover:bg-[#D8B4FE]",
   },
 ];
 
 const COLOR_MAP: Record<HighlightColor, string> = {
-  yellow: "bg-[#FEF08A] text-zinc-950",
-  green: "bg-[#BBF7D0] text-zinc-950",
-  blue: "bg-[#BFDBFE] text-zinc-950",
-  pink: "bg-[#FBCFE8] text-zinc-950",
-  purple: "bg-[#E9D5FF] text-zinc-950",
+  yellow: "bg-[#FEF08A] text-[#09090b]",
+  green: "bg-[#BBF7D0] text-[#09090b]",
+  blue: "bg-[#BFDBFE] text-[#09090b]",
+  pink: "bg-[#FBCFE8] text-[#09090b]",
+  purple: "bg-[#E9D5FF] text-[#09090b]",
 };
 
 export function PassageHighlighter({
@@ -278,14 +278,14 @@ export function PassageHighlighter({
                 className={cn(
                   "flex items-start justify-between gap-2 rounded-md border border-white/10 px-2.5 py-1.5 text-xs",
                   !readOnly && "cursor-pointer",
-                  COLOR_MAP[h.color] ?? "bg-[#FEF08A] text-zinc-950"
+                  COLOR_MAP[h.color] ?? "bg-[#FEF08A] text-[#09090b]"
                 )}
               >
                 <div>
-                  <p className={cn("font-medium text-zinc-950", h.underline && "underline")}>
+                  <p className={cn("font-medium text-[#09090b]", h.underline && "underline")}>
                     &ldquo;{h.text}&rdquo;
                   </p>
-                  {h.note && <p className="mt-0.5 text-zinc-700">Note: {h.note}</p>}
+                  {h.note && <p className="mt-0.5 text-[#3f3f46]">Note: {h.note}</p>}
                 </div>
                 {!readOnly && onRemoveHighlight && (
                   <button
@@ -295,7 +295,7 @@ export function PassageHighlighter({
                       onRemoveHighlight(h.id);
                       if (editingHighlight?.id === h.id) setEditingHighlight(null);
                     }}
-                    className="rounded p-1 text-zinc-600 hover:bg-black/10 hover:text-red-700"
+                    className="rounded p-1 text-[#52525b] hover:bg-black/10 hover:text-red-700"
                     title="Remove highlight"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

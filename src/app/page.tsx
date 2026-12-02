@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { Glass } from "glisse";
 import { Calculator, ChartColumn, Highlighter, Route } from "lucide-react";
 import { LandingCtas } from "@/components/LandingCtas";
-import { SwitchPrepMark } from "@/components/SwitchPrepLogo";
+import { SwitchPrepMark, SwitchPrepWordmark } from "@/components/SwitchPrepLogo";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 const FEATURES = [
   {
@@ -33,9 +34,11 @@ const FEATURES = [
 function HeroDevice() {
   return (
     <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px] [perspective:1400px]">
-      <div className="absolute inset-[-16%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.14),transparent)]" />
+      <div className="absolute inset-[-16%] rounded-full bg-[radial-gradient(closest-side,var(--stage-light),transparent)]" />
 
+      {/* The tablet is a dark device in every theme. */}
       <div
+        data-mode="dark"
         data-glisse-backdrop=""
         className="absolute inset-0 [transform:rotateY(-16deg)_rotateX(6deg)_rotateZ(-3deg)]"
       >
@@ -105,15 +108,16 @@ export default async function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-black text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_75%_35%,rgba(255,255,255,0.1),transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_75%_35%,var(--stage-light),transparent_70%),radial-gradient(ellipse_50%_60%_at_15%_90%,var(--stage-light-2),transparent_70%)]" />
 
       <header className="relative z-20">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
           <Link href="/" className="flex items-center gap-3">
-            <SwitchPrepMark className="h-7 w-7 text-zinc-100" />
-            <span className="text-base font-medium">SwitchPrep</span>
+            <SwitchPrepMark className="h-8 w-8" />
+            <SwitchPrepWordmark />
           </Link>
           <nav className="flex items-center gap-2">
+            <ThemeSwitcher className="mr-1" />
             <Link
               href="/login"
               className="rounded-full px-4 py-2 text-sm text-zinc-400 transition-colors hover:text-white"
@@ -134,7 +138,7 @@ export default async function HomePage() {
         <section className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center gap-16 px-6 pb-24 pt-4 lg:grid-cols-[1fr_1.1fr] lg:px-10">
           <div className="landing-rise">
             <h1 className="text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
-              SwitchPrep SAT
+              Switch<span className="text-brand-violet">Prep</span> SAT
             </h1>
             <p className="mt-3 text-base text-zinc-400">Adaptive Digital SAT mock exams</p>
             <p className="mt-8 text-2xl font-medium tracking-tight text-zinc-100 sm:text-3xl">

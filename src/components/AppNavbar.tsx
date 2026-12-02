@@ -10,7 +10,8 @@ import {
   AlertTriangle,
   LogOut,
 } from "lucide-react";
-import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
+import { SwitchPrepLogo, SwitchPrepWordmark } from "@/components/SwitchPrepLogo";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { Glass } from "glisse";
 import { cn } from "@/lib/utils";
 
@@ -28,12 +29,10 @@ export function AppNavbar() {
     <header className="sticky top-0 z-40 px-3 pt-3">
       <Glass className="mx-auto max-w-7xl" style={{ borderRadius: 20 }}>
       <div className="flex h-16 items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-6">
           <Link href="/dashboard" className="flex items-center gap-3">
             <SwitchPrepLogo size="md" />
-            <span className="text-base font-medium text-white">
-              SwitchPrep <span className="text-zinc-500">SAT</span>
-            </span>
+            <SwitchPrepWordmark className="hidden sm:inline-flex" />
           </Link>
 
           <nav className="hidden items-center gap-2 md:flex">
@@ -46,7 +45,7 @@ export function AppNavbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "spring-pill flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium",
+                    "spring-pill flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium lg:px-4",
                     isActive
                       ? "bg-white text-black"
                       : "text-zinc-400 hover:bg-white/10 hover:text-white"
@@ -60,10 +59,11 @@ export function AppNavbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          <ThemeSwitcher />
           {session?.user ? (
             <>
-              <div className="hidden text-right sm:block">
+              <div className="hidden text-right xl:block">
                 <p className="text-sm font-medium text-white">
                   {session.user.name}
                 </p>
@@ -71,10 +71,11 @@ export function AppNavbar() {
               </div>
               <button
                 onClick={() => signOut({ callbackUrl: "/login" })}
+                aria-label="Sign out"
                 className="spring-pill flex h-9 items-center gap-2 rounded-full border border-white/10 px-4 text-sm font-medium text-zinc-300 hover:bg-white/10"
               >
                 <LogOut className="h-4 w-4" />
-                <span className="hidden sm:inline">Sign out</span>
+                <span className="hidden whitespace-nowrap lg:inline">Sign out</span>
               </button>
             </>
           ) : (

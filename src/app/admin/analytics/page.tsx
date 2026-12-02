@@ -169,7 +169,7 @@ export default function AdminAnalyticsPage() {
                 <div className="mt-4 h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data.dailyActivity}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                       <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                       <Tooltip />
@@ -213,11 +213,11 @@ export default function AdminAnalyticsPage() {
                 <div className="mt-4 h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.scoreDistribution}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                       <XAxis dataKey="range" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                       <Tooltip />
-                      <Bar dataKey="count" name="Students" fill="#e4e4e7" radius={[8, 8, 0, 0]} />
+                      <Bar dataKey="count" name="Students" fill="var(--chart-1)" radius={[8, 8, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

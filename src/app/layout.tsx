@@ -3,6 +3,7 @@ import "glisse/styles.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { FeedbackButton } from "@/components/FeedbackButton";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -46,7 +47,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-mode="dark" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-black font-sans text-white">
         <Providers>
           {children}
