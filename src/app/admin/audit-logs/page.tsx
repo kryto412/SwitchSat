@@ -41,7 +41,7 @@ export default function AdminAuditLogsPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-            Admin Audit Logs
+            Admin audit logs
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             Immutable record of bulk imports, rollbacks, question status updates, and user actions.

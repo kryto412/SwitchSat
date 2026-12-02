@@ -322,7 +322,7 @@ export default function AdminPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-              Admin CMS &amp; Question Importer
+              Admin CMS &amp; question importer
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
               Manage adaptive exams, author KaTeX questions with live preview, or bulk import JSON.
@@ -332,9 +332,9 @@ export default function AdminPage() {
           <div className="liquid-glass flex flex-wrap gap-1.5 rounded-full p-1.5">
             {(
               [
-                { id: "exams", label: "Exams & Modules" },
-                { id: "editor", label: "Question Editor" },
-                { id: "bulk", label: "JSON Bulk Importer" },
+                { id: "exams", label: "Exams & modules" },
+                { id: "editor", label: "Question editor" },
+                { id: "bulk", label: "JSON bulk importer" },
                 { id: "bank", label: `Question Bank (${questions.length})` },
               ] as const
             ).map((t) => (
@@ -368,7 +368,7 @@ export default function AdminPage() {
               className="rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm space-y-4"
             >
               <h2 className="text-base font-bold text-white">
-                Create Adaptive Exam
+                Create adaptive exam
               </h2>
               <p className="text-xs text-zinc-400">
                 Automatically generates all 6 required adaptive modules (RW M1/M2E/M2H &amp; Math M1/M2E/M2H).
@@ -376,14 +376,14 @@ export default function AdminPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-300">
-                  Exam Title
+                  Exam title
                 </label>
                 <input
                   type="text"
                   required
                   value={examTitle}
                   onChange={(e) => setExamTitle(e.target.value)}
-                  placeholder="Official-Style Practice Test 2"
+                  placeholder="Official-style practice Test 2"
                   className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-sm"
                 />
               </div>
@@ -417,7 +417,7 @@ export default function AdminPage() {
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
               >
                 <Plus className="h-4 w-4" />
-                Create Exam + 6 Modules
+                Create exam + 6 modules
               </button>
             </form>
 
@@ -483,7 +483,7 @@ export default function AdminPage() {
               className="space-y-4 rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm"
             >
               <h2 className="text-base font-bold text-white">
-                Create Question
+                Create question
               </h2>
 
               {editorMsg && (
@@ -501,14 +501,14 @@ export default function AdminPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-300">
-                  Assign to Module (or leave as Standalone Practice Bank)
+                  Assign to module (or leave as standalone practice bank)
                 </label>
                 <select
                   value={qModuleId}
                   onChange={(e) => setQModuleId(e.target.value)}
                   className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                 >
-                  <option value="">Standalone Practice Bank</option>
+                  <option value="">Standalone practice bank</option>
                   {allModules.map((m) => (
                     <option key={m.id} value={m.id}>
                       {m.label}
@@ -564,7 +564,7 @@ export default function AdminPage() {
                     required
                     value={qSkill}
                     onChange={(e) => setQSkill(e.target.value)}
-                    placeholder="e.g., Circles"
+                    placeholder="e.g., circles"
                     className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   />
                 </div>
@@ -598,14 +598,14 @@ export default function AdminPage() {
                     className="mt-1 w-full rounded-lg border border-white/15 px-3 py-2 text-xs"
                   >
                     <option value="MCQ">MCQ</option>
-                    <option value="SPR">SPR (Grid-In)</option>
+                    <option value="SPR">SPR (grid-in)</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-300">
-                  Passage Text (Optional, Markdown + LaTeX)
+                  Passage text (optional, Markdown + LaTeX)
                 </label>
                 <textarea
                   rows={3}
@@ -617,7 +617,7 @@ export default function AdminPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-300">
-                  Diagram Image (Upload or URL)
+                  Diagram image (upload or URL)
                 </label>
                 <div className="mt-1 flex items-center gap-2">
                   <input
@@ -642,7 +642,7 @@ export default function AdminPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-300">
-                  Prompt Text (Markdown + LaTeX $...$ / $$...$$)
+                  Prompt text (Markdown + LaTeX $...$ / $$...$$)
                 </label>
                 <textarea
                   required
@@ -704,7 +704,7 @@ export default function AdminPage() {
 
               <div>
                 <label className="block text-xs font-semibold text-zinc-300">
-                  Step-by-Step Explanation (LaTeX supported)
+                  Step-by-step explanation (LaTeX supported)
                 </label>
                 <textarea
                   required
@@ -727,7 +727,7 @@ export default function AdminPage() {
             {/* Right Live KaTeX Preview */}
             <div className="space-y-4 rounded-xl border border-white/10 bg-zinc-950 p-6 shadow-sm">
               <h2 className="text-base font-bold text-white">
-                Live KaTeX + Markdown Preview
+                Live KaTeX + Markdown preview
               </h2>
 
               {qImageUrl && (
@@ -775,7 +775,7 @@ export default function AdminPage() {
 
               <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm">
                 <p className="mb-1 text-[11px] font-bold text-white">
-                  Explanation Preview
+                  Explanation preview
                 </p>
                 <MathMarkdown
                   content={qExplanation || "*Explanation preview will appear here...*"}
@@ -788,20 +788,20 @@ export default function AdminPage() {
             <div className="flex items-center gap-2">
               <FileJson className="h-5 w-5 text-white" />
               <h2 className="text-base font-bold text-white">
-                JSON Bulk Question Importer (Zod-Validated)
+                JSON bulk question importer (Zod-validated)
               </h2>
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-zinc-300">
-                Target Module (Optional)
+                Target module (optional)
               </label>
               <select
                 value={bulkModuleId}
                 onChange={(e) => setBulkModuleId(e.target.value)}
                 className="mt-1 w-full max-w-md rounded-lg border border-white/15 px-3 py-2 text-xs"
               >
-                <option value="">Standalone Practice Bank</option>
+                <option value="">Standalone practice bank</option>
                 {allModules.map((m) => (
                   <option key={m.id} value={m.id}>
                     {m.label}
@@ -885,7 +885,7 @@ export default function AdminPage() {
                     }
                     className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
                   >
-                    Publish Visible Drafts
+                    Publish visible drafts
                   </button>
                 )}
               </div>
@@ -895,7 +895,7 @@ export default function AdminPage() {
                 <thead>
                   <tr className="border-b border-white/10 text-zinc-400">
                     <th className="py-2 pr-4">Section</th>
-                    <th className="py-2 pr-4">Domain / Skill</th>
+                    <th className="py-2 pr-4">Domain / skill</th>
                     <th className="py-2 pr-4">Assignment</th>
                     <th className="py-2 pr-4">Type</th>
                     <th className="py-2 pr-4">Status</th>

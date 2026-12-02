@@ -27,35 +27,35 @@ const PASTEL_COLORS: Array<{
 }> = [
   {
     key: "yellow",
-    label: "Pastel Yellow",
+    label: "Pastel yellow",
     bgHex: "#FEF08A",
     hoverHex: "#FDE047",
     badgeClass: "text-zinc-950 bg-[#FEF08A] hover:bg-[#FDE047]",
   },
   {
     key: "green",
-    label: "Pastel Green",
+    label: "Pastel green",
     bgHex: "#BBF7D0",
     hoverHex: "#86EFAC",
     badgeClass: "text-zinc-950 bg-[#BBF7D0] hover:bg-[#86EFAC]",
   },
   {
     key: "blue",
-    label: "Pastel Blue",
+    label: "Pastel blue",
     bgHex: "#BFDBFE",
     hoverHex: "#93C5FD",
     badgeClass: "text-zinc-950 bg-[#BFDBFE] hover:bg-[#93C5FD]",
   },
   {
     key: "pink",
-    label: "Pastel Pink",
+    label: "Pastel pink",
     bgHex: "#FBCFE8",
     hoverHex: "#F9A8D4",
     badgeClass: "text-zinc-950 bg-[#FBCFE8] hover:bg-[#F9A8D4]",
   },
   {
     key: "purple",
-    label: "Pastel Purple",
+    label: "Pastel purple",
     bgHex: "#E9D5FF",
     hoverHex: "#D8B4FE",
     badgeClass: "text-zinc-950 bg-[#E9D5FF] hover:bg-[#D8B4FE]",
@@ -187,7 +187,7 @@ export function PassageHighlighter({
                   ? "border-white bg-white/5 text-white"
                   : "border-white/10 text-zinc-300 hover:bg-white/5"
               )}
-              title="Toggle Underline"
+              title="Toggle underline"
             >
               <Underline className="h-3.5 w-3.5" />
             </button>
@@ -201,7 +201,7 @@ export function PassageHighlighter({
                   ? "border-white bg-white/5 text-white"
                   : "border-white/10 text-zinc-300 hover:bg-white/5"
               )}
-              title="Add Note"
+              title="Add note"
             >
               <StickyNote className="h-3 w-3" />
               Note
@@ -296,7 +296,7 @@ export function PassageHighlighter({
                       if (editingHighlight?.id === h.id) setEditingHighlight(null);
                     }}
                     className="rounded p-1 text-zinc-600 hover:bg-black/10 hover:text-red-700"
-                    title="Remove Highlight"
+                    title="Remove highlight"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -308,7 +308,7 @@ export function PassageHighlighter({
           {!readOnly && editingHighlight && onUpdateHighlight && (
             <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 p-2.5 text-xs">
               <div className="flex items-center justify-between font-semibold text-white">
-                <span>View / Edit Note</span>
+                <span>View / edit note</span>
                 <button
                   type="button"
                   onClick={() => setEditingHighlight(null)}

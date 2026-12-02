@@ -20,8 +20,8 @@ export function AppNavbar() {
 
   const navLinks = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/practice", label: "Practice Hub", icon: Target },
-    { href: "/mistakes", label: "Mistake Bank", icon: AlertTriangle },
+    { href: "/practice", label: "Practice hub", icon: Target },
+    { href: "/mistakes", label: "Mistake bank", icon: AlertTriangle },
   ];
 
   return (

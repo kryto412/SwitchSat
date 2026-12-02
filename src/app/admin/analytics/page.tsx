@@ -83,7 +83,7 @@ export default function AdminAnalyticsPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-            Platform Analytics
+            Platform analytics
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             Live platform growth, score distribution, and DSAT taxonomy coverage.
@@ -127,7 +127,7 @@ export default function AdminAnalyticsPage() {
 
               <div className="liquid-glass rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
-                  <span>Mock Exams</span>
+                  <span>Mock exams</span>
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 </div>
                 <p className="mt-2 text-3xl font-bold text-white">
@@ -140,7 +140,7 @@ export default function AdminAnalyticsPage() {
 
               <div className="liquid-glass rounded-2xl p-5">
                 <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
-                  <span>Practice Drills</span>
+                  <span>Practice drills</span>
                   <TrendingUp className="h-4 w-4 text-amber-400" />
                 </div>
                 <p className="mt-2 text-3xl font-bold text-white">
@@ -164,7 +164,7 @@ export default function AdminAnalyticsPage() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="liquid-glass rounded-2xl p-6 lg:col-span-7">
                 <h2 className="text-base font-bold text-white">
-                  30-Day Platform Activity
+                  30-day platform activity
                 </h2>
                 <div className="mt-4 h-72">
                   <ResponsiveContainer width="100%" height="100%">
@@ -185,7 +185,7 @@ export default function AdminAnalyticsPage() {
                       <Line
                         type="monotone"
                         dataKey="mockAttempts"
-                        name="Mock Exams"
+                        name="Mock exams"
                         stroke="#10b981"
                         strokeWidth={2}
                         dot={false}
@@ -193,7 +193,7 @@ export default function AdminAnalyticsPage() {
                       <Line
                         type="monotone"
                         dataKey="practiceDrills"
-                        name="Practice Drills"
+                        name="Practice drills"
                         stroke="#f59e0b"
                         strokeWidth={2}
                         dot={false}
@@ -206,7 +206,7 @@ export default function AdminAnalyticsPage() {
               <div className="liquid-glass rounded-2xl p-6 lg:col-span-5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-base font-bold text-white">
-                    Mock Score Distribution
+                    Mock score distribution
                   </h2>
                   <BarChart3 className="h-4 w-4 text-zinc-400" />
                 </div>
@@ -228,7 +228,7 @@ export default function AdminAnalyticsPage() {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-base font-bold text-white">
-                    DSAT Taxonomy Coverage Matrix (Published Questions)
+                    DSAT taxonomy coverage matrix (published questions)
                   </h2>
                   <p className="text-xs text-zinc-400">
                     Spot thin skills or unreviewed drafts across all official SAT domains.

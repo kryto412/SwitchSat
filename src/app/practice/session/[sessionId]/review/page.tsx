@@ -118,7 +118,7 @@ export default function PracticeReviewPage() {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Practice Builder
+              Back to practice builder
             </Link>
             <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-white">
               Topic Practice Review — {section === "MATH" ? "Math" : "Reading & Writing"}
@@ -132,7 +132,7 @@ export default function PracticeReviewPage() {
                 className="spring-pill inline-flex items-center gap-1.5 rounded-full border border-rose-500/50 bg-rose-500/10 px-5 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/15"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                Practice Mistakes Again
+                Practice mistakes again
               </Link>
             )}
             <Link
@@ -140,7 +140,7 @@ export default function PracticeReviewPage() {
               className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-[#F97316] px-6 py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#EA580C]"
             >
               <Play className="h-3.5 w-3.5 fill-white" />
-              New Practice Session
+              New practice session
             </Link>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default function PracticeReviewPage() {
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={3} className="h-full">
               <p className="text-xs font-bold text-zinc-400">
-                Time Spent
+                Time spent
               </p>
               <p className="mt-2 font-mono text-3xl font-bold text-white">
                 {formatSecondsToMMSS(stats.totalTime)}
@@ -345,12 +345,12 @@ export default function PracticeReviewPage() {
                         </div>
                         {isCorrectOpt && (
                           <span className="text-xs font-bold text-emerald-300">
-                            Correct Answer
+                            Correct answer
                           </span>
                         )}
                         {isStudentOpt && !isCorrectOpt && (
                           <span className="text-xs font-bold text-rose-300">
-                            Your Answer
+                            Your answer
                           </span>
                         )}
                       </div>
@@ -377,7 +377,7 @@ export default function PracticeReviewPage() {
 
             <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-sm text-zinc-200">
               <p className="mb-1.5 text-xs font-bold text-white">
-                Step-by-Step Explanation
+                Step-by-step explanation
               </p>
               <MathMarkdown content={activeItem.question.explanation} />
             </div>

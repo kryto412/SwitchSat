@@ -14,13 +14,13 @@ import {
 import { cn } from "@/lib/utils";
 
 const ADMIN_TABS = [
-  { href: "/admin", label: "Question Bank", icon: BookOpen, exact: true },
-  { href: "/admin/import", label: "Bulk Import", icon: FileUp },
+  { href: "/admin", label: "Question bank", icon: BookOpen, exact: true },
+  { href: "/admin/import", label: "Bulk import", icon: FileUp },
   { href: "/admin/attempts", label: "Attempts", icon: ClipboardCheck },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/calibration", label: "Calibration", icon: Activity },
   { href: "/admin/users", label: "Users", icon: Users },
-  { href: "/admin/audit-logs", label: "Audit Logs", icon: History },
+  { href: "/admin/audit-logs", label: "Audit logs", icon: History },
 ];
 
 export function AdminNav() {

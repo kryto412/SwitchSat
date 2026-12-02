@@ -129,7 +129,7 @@ export function ExamFooterNavigator({
               }}
               className="mt-4 w-full rounded-lg border border-white py-2 text-xs font-bold text-white hover:bg-white/5"
             >
-              Go to Review Page
+              Go to review page
             </button>
           </div>
         )}

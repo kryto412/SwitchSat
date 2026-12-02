@@ -68,7 +68,7 @@ function LoginFormContent() {
             Sign in to SwitchPrep SAT
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Digital SAT Mock Exam &amp; Adaptive Training
+            Digital SAT mock exam &amp; adaptive training
           </p>
         </div>
 

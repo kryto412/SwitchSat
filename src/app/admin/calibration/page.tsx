@@ -162,7 +162,7 @@ export default function AdminCalibrationPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-            Item Calibration &amp; Difficulty Audit
+            Item calibration &amp; difficulty audit
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             Empirical accuracy and time-on-question statistics across student responses.
@@ -205,7 +205,7 @@ export default function AdminCalibrationPage() {
               onChange={(e) => setSection(e.target.value)}
               className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
             >
-              <option value="ALL">All Sections</option>
+              <option value="ALL">All sections</option>
               <option value="RW">Reading &amp; Writing</option>
               <option value="MATH">Math</option>
             </select>
@@ -216,9 +216,9 @@ export default function AdminCalibrationPage() {
               }
               className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
             >
-              <option value="hardest">Hardest First (Lowest %)</option>
-              <option value="easiest">Easiest First (Highest %)</option>
-              <option value="most_answered">Most Attempted</option>
+              <option value="hardest">Hardest first (lowest %)</option>
+              <option value="easiest">Easiest first (highest %)</option>
+              <option value="most_answered">Most attempted</option>
             </select>
           </div>
 
@@ -237,11 +237,11 @@ export default function AdminCalibrationPage() {
                   <tr className="border-b border-white/10 text-xs text-zinc-400">
                     <th className="py-2 pr-3">Section</th>
                     <th className="py-2 pr-3">Skill</th>
-                    <th className="py-2 pr-3">Tagged Diff</th>
+                    <th className="py-2 pr-3">Tagged diff</th>
                     <th className="py-2 pr-3 text-right">Attempts</th>
                     <th className="py-2 pr-3 text-right">Accuracy</th>
-                    <th className="py-2 pr-3 text-right">Avg Time</th>
-                    <th className="py-2 pr-3">Calibration Flag</th>
+                    <th className="py-2 pr-3 text-right">Avg time</th>
+                    <th className="py-2 pr-3">Calibration flag</th>
                     <th className="py-2">Prompt</th>
                   </tr>
                 </thead>

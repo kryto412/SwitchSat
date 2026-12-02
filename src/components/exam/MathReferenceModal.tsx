@@ -60,7 +60,7 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
   },
   {
     id: "pythagorean",
-    title: "Right Triangle",
+    title: "Right triangle",
     formula: "$c^2 = a^2 + b^2$",
     svg: (
       <svg viewBox="0 0 110 80" className="h-16 w-24 stroke-zinc-100 fill-none">
@@ -74,7 +74,7 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
   },
   {
     id: "special-right",
-    title: "Special Right Triangles",
+    title: "Special right triangles",
     formula: "$30^\\circ\\text{-}60^\\circ\\text{-}90^\\circ$ & $45^\\circ\\text{-}45^\\circ\\text{-}90^\\circ$",
     svg: (
       <svg viewBox="0 0 180 86" className="h-16 w-40 stroke-zinc-100 fill-none">
@@ -100,7 +100,7 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
   },
   {
     id: "prism",
-    title: "Rectangular Prism",
+    title: "Rectangular prism",
     formula: "$V = \\ell w h$",
     svg: (
       <svg viewBox="0 0 110 80" className="h-16 w-24 stroke-zinc-100 fill-none">
@@ -118,7 +118,7 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
   },
   {
     id: "cylinder",
-    title: "Right Circular Cylinder",
+    title: "Right circular cylinder",
     formula: "$V = \\pi r^2 h$",
     svg: (
       <svg viewBox="0 0 100 80" className="h-16 w-24 stroke-zinc-100 fill-none">
@@ -147,7 +147,7 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
   },
   {
     id: "cone",
-    title: "Right Circular Cone",
+    title: "Right circular cone",
     formula: "$V = \\frac{1}{3}\\pi r^2 h$",
     svg: (
       <svg viewBox="0 0 100 80" className="h-16 w-24 stroke-zinc-100 fill-none">
@@ -163,7 +163,7 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
   },
   {
     id: "pyramid",
-    title: "Rectangular Pyramid",
+    title: "Rectangular pyramid",
     formula: "$V = \\frac{1}{3}\\ell w h$",
     svg: (
       <svg viewBox="0 0 110 80" className="h-16 w-24 stroke-zinc-100 fill-none">
@@ -183,11 +183,11 @@ const OFFICIAL_FIGURES: OfficialFigure[] = [
 
 const MEMORIZE_ITEMS = [
   {
-    title: "Slope Formula",
+    title: "Slope formula",
     formula: "$m = \\frac{y_2 - y_1}{x_2 - x_1}$",
   },
   {
-    title: "Quadratic Formula",
+    title: "Quadratic formula",
     formula: "$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
   },
   {
@@ -195,7 +195,7 @@ const MEMORIZE_ITEMS = [
     formula: "$D = b^2 - 4ac$ ($D>0$: 2 real, $D=0$: 1 real, $D<0$: 0 real)",
   },
   {
-    title: "Standard Circle Equation",
+    title: "Standard circle equation",
     formula: "$(x - h)^2 + (y - k)^2 = r^2$",
   },
   {
@@ -287,7 +287,7 @@ export function MathReferenceModal({
       >
         <div className="flex items-center gap-2 text-xs font-bold">
           <GripHorizontal className="h-4 w-4 text-zinc-500" />
-          <span>Reference Sheet</span>
+          <span>Reference sheet</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -295,7 +295,7 @@ export function MathReferenceModal({
             type="button"
             onClick={() => setCompact((v) => !v)}
             className="flex items-center gap-1 rounded bg-zinc-800 px-2 py-1 text-[11px] font-semibold text-zinc-200 hover:bg-zinc-700"
-            title="Toggle Standard / Compact Grid"
+            title="Toggle standard / compact grid"
           >
             {compact ? <LayoutGrid className="h-3.5 w-3.5" /> : <Grid className="h-3.5 w-3.5" />}
             {compact ? "Standard" : "Compact"}
@@ -323,7 +323,7 @@ export function MathReferenceModal({
                 : "text-zinc-400 hover:text-white"
             )}
           >
-            Official Test-Day Sheet
+            Official test-day sheet
           </button>
           <button
             type="button"
@@ -335,7 +335,7 @@ export function MathReferenceModal({
                 : "text-zinc-400 hover:text-white"
             )}
           >
-            Memorize Sheet (Not Given on Test Day)
+            Memorize sheet (not given on test day)
           </button>
         </div>
       )}
@@ -381,7 +381,7 @@ export function MathReferenceModal({
         ) : (
           <div className="space-y-3">
             <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-300">
-              Practice Mode Only: These formulas are NOT provided on the official Digital SAT Reference Sheet.
+              Practice mode only: These formulas are NOT provided on the official Digital SAT reference sheet.
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
               {MEMORIZE_ITEMS.map((item) => (

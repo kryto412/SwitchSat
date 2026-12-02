@@ -70,13 +70,13 @@ function ResetPasswordForm() {
         <div className="mt-6 space-y-4 text-center">
           <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-300">
             <CheckCircle2 className="mx-auto mb-2 h-6 w-6 text-emerald-400" />
-            Password updated! Redirecting to Sign In...
+            Password updated! Redirecting to sign in...
           </div>
           <Link
             href="/login"
             className="block w-full rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
           >
-            Sign In Now
+            Sign in now
           </Link>
         </div>
       ) : (
@@ -88,7 +88,7 @@ function ResetPasswordForm() {
           )}
           <div>
             <label className="block text-sm font-semibold text-zinc-300">
-              New Password
+              New password
             </label>
             <input
               type="password"
@@ -103,7 +103,7 @@ function ResetPasswordForm() {
 
           <div>
             <label className="block text-sm font-semibold text-zinc-300">
-              Confirm Password
+              Confirm password
             </label>
             <input
               type="password"

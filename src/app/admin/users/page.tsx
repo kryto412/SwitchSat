@@ -83,7 +83,7 @@ export default function AdminUsersPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-            User Management
+            User management
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             Manage Pro access overrides, email verification, daily quotas, roles, and suspensions.
@@ -128,7 +128,7 @@ export default function AdminUsersPage() {
               }}
               className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
             >
-              <option value="ALL">All Roles</option>
+              <option value="ALL">All roles</option>
               <option value="STUDENT">Students</option>
               <option value="ADMIN">Admins</option>
             </select>
@@ -141,7 +141,7 @@ export default function AdminUsersPage() {
               }}
               className="rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold"
             >
-              <option value="ALL">All Statuses</option>
+              <option value="ALL">All statuses</option>
               <option value="VERIFIED">Verified</option>
               <option value="UNVERIFIED">Unverified</option>
               <option value="BANNED">Suspended</option>
@@ -158,7 +158,7 @@ export default function AdminUsersPage() {
                 <thead>
                   <tr className="border-b border-white/10 text-xs text-zinc-400">
                     <th className="py-2 pr-3">User</th>
-                    <th className="py-2 pr-3">Role / Tier</th>
+                    <th className="py-2 pr-3">Role / tier</th>
                     <th className="py-2 pr-3">Verification</th>
                     <th className="py-2 pr-3">Activity</th>
                     <th className="py-2">Actions</th>
@@ -242,7 +242,7 @@ export default function AdminUsersPage() {
                               className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-zinc-950 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:bg-white/5"
                             >
                               <RefreshCw className="h-3 w-3" />
-                              Reset Quota
+                              Reset quota
                             </button>
 
                             <button

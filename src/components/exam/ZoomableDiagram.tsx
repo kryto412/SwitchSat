@@ -76,7 +76,7 @@ export function ZoomableDiagram({
                 type="button"
                 onClick={() => setScale((s) => Math.max(0.5, Number((s - 0.25).toFixed(2))))}
                 className="rounded-md bg-zinc-800 p-1.5 hover:bg-zinc-700"
-                title="Zoom Out"
+                title="Zoom out"
               >
                 <ZoomOut className="h-4 w-4" />
               </button>
@@ -84,7 +84,7 @@ export function ZoomableDiagram({
                 type="button"
                 onClick={() => setScale((s) => Math.min(4, Number((s + 0.25).toFixed(2))))}
                 className="rounded-md bg-zinc-800 p-1.5 hover:bg-zinc-700"
-                title="Zoom In"
+                title="Zoom in"
               >
                 <ZoomIn className="h-4 w-4" />
               </button>

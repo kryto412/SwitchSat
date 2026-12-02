@@ -338,7 +338,7 @@ export default function PracticeSessionPage() {
             )}
           >
             <ScanLine className="h-4 w-4" />
-            <span className="hidden lg:inline">Line Reader</span>
+            <span className="hidden lg:inline">Line reader</span>
           </button>
 
           <button
@@ -352,7 +352,7 @@ export default function PracticeSessionPage() {
             )}
           >
             <Highlighter className="h-4 w-4" />
-            <span className="hidden sm:inline">Highlights &amp; Notes</span>
+            <span className="hidden sm:inline">Highlights &amp; notes</span>
           </button>
 
           {isMath && (
@@ -479,7 +479,7 @@ export default function PracticeSessionPage() {
                             : "text-zinc-400"
                         )}
                       />
-                      Mark for Review
+                      Mark for review
                     </button>
                   </div>
 
@@ -493,7 +493,7 @@ export default function PracticeSessionPage() {
                           ? "border-white bg-white/5 text-white"
                           : "border-white/15 bg-zinc-950 text-zinc-400 hover:bg-white/10"
                       )}
-                      title="Toggle Answer Eliminator"
+                      title="Toggle answer eliminator"
                     >
                       <span className="line-through">ABC</span>
                     </button>

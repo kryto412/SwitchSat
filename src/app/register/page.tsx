@@ -73,7 +73,7 @@ export default function RegisterPage() {
 
           <div>
             <label className="block text-sm font-semibold text-zinc-300">
-              Full Name
+              Full name
             </label>
             <input
               type="text"
@@ -165,7 +165,7 @@ export default function RegisterPage() {
         <p className="mt-6 text-center text-sm text-zinc-400">
           Already have an account?{" "}
           <Link href="/login" className="font-semibold text-white hover:underline">
-            Sign In
+            Sign in
           </Link>
         </p>
       </div>

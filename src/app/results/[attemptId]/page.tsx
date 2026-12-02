@@ -144,7 +144,7 @@ export default function ResultsPage() {
         <div className="mx-auto max-w-4xl px-4 py-12 text-center">
           <p className="text-zinc-400">{notice ?? "Test report not found."}</p>
           <Link href="/dashboard" className="mt-4 inline-block text-sm font-semibold text-white">
-            Back to Dashboard
+            Back to dashboard
           </Link>
         </div>
       </div>
@@ -169,7 +169,7 @@ export default function ResultsPage() {
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Dashboard
+              Back to dashboard
             </Link>
             <h1 className="mt-1 text-3xl font-bold tracking-[-0.025em] text-white">
               {attempt.exam?.title ??
@@ -232,13 +232,13 @@ export default function ResultsPage() {
                   {attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"} Scaled Score
                 </p>
                 <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
-                  Official 200–800 Scale
+                  Official 200–800 scale
                 </span>
               </div>
               <p className="mt-3 text-5xl font-extrabold tracking-tight">
                 {(attempt.singleModuleSection === "MATH" ? attempt.mathScore : attempt.rwScore) ?? "—"}
               </p>
-              <p className="mt-3 text-xs text-zinc-300">Range: 200 – 800 • Multi-Stage Adaptive</p>
+              <p className="mt-3 text-xs text-zinc-300">Range: 200 – 800 • multi-stage adaptive</p>
             </div>
 
             <div className="col-span-12 md:col-span-6">
@@ -246,7 +246,7 @@ export default function ResultsPage() {
                 <div>
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold text-zinc-400">
-                      Adaptive Difficulty Tier
+                      Adaptive difficulty tier
                     </p>
                     <span
                       className={cn(
@@ -294,10 +294,10 @@ export default function ResultsPage() {
             <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-6">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold text-zinc-300">
-                  Accuracy &amp; Raw Score
+                  Accuracy &amp; raw score
                 </p>
                 <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
-                  Single Module Practice
+                  Single module practice
                 </span>
               </div>
               <p className="mt-3 text-5xl font-extrabold tracking-tight">
@@ -315,7 +315,7 @@ export default function ResultsPage() {
                 <div>
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold text-zinc-400">
-                      Module Details
+                      Module details
                     </p>
                     <span
                       className={cn(
@@ -353,7 +353,7 @@ export default function ResultsPage() {
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-4">
               <p className="text-xs font-semibold text-zinc-300">
-                Total Scaled Score
+                Total scaled score
               </p>
               <p className="mt-3 text-5xl font-extrabold tracking-tight">
                 {attempt.totalScore ?? "—"}
@@ -417,10 +417,10 @@ export default function ResultsPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 className="text-base font-bold text-white">
-                  Adaptive Routing Path
+                  Adaptive routing path
                 </h3>
                 <p className="text-xs text-zinc-400">
-                  Official College Board Digital SAT Multi-Stage Adaptive Analysis
+                  Official College Board Digital SAT multi-stage adaptive analysis
                 </p>
               </div>
               {attempt.module2Mode && attempt.module2Mode !== "ADAPTIVE" && (
@@ -437,7 +437,7 @@ export default function ResultsPage() {
                   attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
                 )}>
                   <p className="text-xs font-bold text-zinc-400">
-                    Reading &amp; Writing Routing
+                    Reading &amp; Writing routing
                   </p>
                   <p className="mt-2 text-sm font-semibold text-zinc-200">
                     {attempt.rwModule1RawScore !== null
@@ -462,7 +462,7 @@ export default function ResultsPage() {
                   attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
                 )}>
                   <p className="text-xs font-bold text-zinc-400">
-                    Math Routing
+                    Math routing
                   </p>
                   <p className="mt-2 text-sm font-semibold text-zinc-200">
                     {attempt.mathModule1RawScore !== null
@@ -497,7 +497,7 @@ export default function ResultsPage() {
                 onChange={(e) => setSectionFilter(e.target.value as "ALL" | "RW" | "MATH")}
                 className="rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5 text-xs font-semibold"
               >
-                <option value="ALL">All Sections</option>
+                <option value="ALL">All sections</option>
                 <option value="RW">Reading &amp; Writing</option>
                 <option value="MATH">Math</option>
               </select>
@@ -509,10 +509,10 @@ export default function ResultsPage() {
                 }
                 className="rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5 text-xs font-semibold"
               >
-                <option value="ALL">All Statuses</option>
-                <option value="CORRECT">Correct Only</option>
-                <option value="INCORRECT">Incorrect Only</option>
-                <option value="FLAGGED">Flagged Only</option>
+                <option value="ALL">All statuses</option>
+                <option value="CORRECT">Correct only</option>
+                <option value="INCORRECT">Incorrect only</option>
+                <option value="FLAGGED">Flagged only</option>
               </select>
 
               <select
@@ -520,7 +520,7 @@ export default function ResultsPage() {
                 onChange={(e) => setDomainFilter(e.target.value)}
                 className="rounded-full border border-white/15 bg-zinc-950/80 px-4 py-1.5 text-xs font-semibold"
               >
-                <option value="ALL">All Domains</option>
+                <option value="ALL">All domains</option>
                 {domains.map((d) => (
                   <option key={d} value={d}>
                     {d}
@@ -535,9 +535,9 @@ export default function ResultsPage() {
               <thead>
                 <tr className="border-b border-white/10 text-xs font-semibold text-zinc-400">
                   <th className="py-2.5 pr-4">#</th>
-                  <th className="py-2.5 pr-4">Section / Module</th>
-                  <th className="py-2.5 pr-4">Domain &amp; Skill</th>
-                  <th className="py-2.5 pr-4">Your Answer</th>
+                  <th className="py-2.5 pr-4">Section / module</th>
+                  <th className="py-2.5 pr-4">Domain &amp; skill</th>
+                  <th className="py-2.5 pr-4">Your answer</th>
                   <th className="py-2.5 pr-4">Correct</th>
                   <th className="py-2.5 pr-4">Time</th>
                   <th className="py-2.5">Result</th>
@@ -695,7 +695,7 @@ export default function ResultsPage() {
 
               <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-zinc-200">
                 <p className="mb-1 text-xs font-bold text-white">
-                  Step-by-Step Explanation
+                  Step-by-step explanation
                 </p>
                 <MathMarkdown content={selectedRow.question.explanation} />
               </div>

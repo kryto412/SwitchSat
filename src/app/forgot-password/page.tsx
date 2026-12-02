@@ -62,7 +62,7 @@ export default function ForgotPasswordPage() {
             </div>
             {devResetUrl && (
               <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300 break-all">
-                <p className="font-semibold mb-1">Dev Reset Link:</p>
+                <p className="font-semibold mb-1">Dev reset link:</p>
                 <Link href={devResetUrl} className="underline text-white">
                   {devResetUrl}
                 </Link>
@@ -72,7 +72,7 @@ export default function ForgotPasswordPage() {
               href="/login"
               className="block w-full rounded-full bg-white py-2.5 text-sm font-semibold text-black hover:bg-zinc-200"
             >
-              Return to Sign In
+              Return to sign in
             </Link>
           </div>
         ) : (

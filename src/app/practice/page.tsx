@@ -296,12 +296,12 @@ function PracticeBuilderInner() {
   // Category chips: only categories that actually have exams are rendered.
   const categoryTabs = useMemo(() => {
     const all = [
-      { id: REALISTIC_CATEGORY, label: "SwitchPrep Realistic Mocks" },
-      { id: "NOVEMBER_2026", label: "November 2026 SAT (Forms A–D)" },
-      { id: "BLUEBOOK", label: "Bluebook Official (4–11)" },
+      { id: REALISTIC_CATEGORY, label: "SwitchPrep realistic mocks" },
+      { id: "NOVEMBER_2026", label: "November 2026 SAT (forms A–D)" },
+      { id: "BLUEBOOK", label: "Bluebook official (4–11)" },
     ];
     return [
-      { id: "ALL", label: "All Mock Exams" },
+      { id: "ALL", label: "All mock exams" },
       ...all.filter((t) => exams.some((ex) => ex.category === t.id)),
     ];
   }, [exams]);
@@ -352,7 +352,7 @@ function PracticeBuilderInner() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-              Practice Hub
+              Practice hub
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
               Build targeted topic drills, run single timed Bluebook modules, or launch a full adaptive mock.
@@ -364,7 +364,7 @@ function PracticeBuilderInner() {
             <div className="liquid-glass inline-flex rounded-full p-1.5">
               {launcherMode === "mock" ? (
                 <span className="rounded-full bg-white px-4 py-1.5 text-xs font-bold text-black">
-                  Full Test: RW + Math
+                  Full test: RW + Math
                 </span>
               ) : (
                 <>
@@ -400,9 +400,9 @@ function PracticeBuilderInner() {
             <div className="liquid-glass inline-flex rounded-full p-1.5">
               {(
                 [
-                  { id: "topic", label: "Topic Practice" },
-                  { id: "module", label: "Module Test" },
-                  { id: "mock", label: "Full Mock Exam" },
+                  { id: "topic", label: "Topic practice" },
+                  { id: "module", label: "Module test" },
+                  { id: "mock", label: "Full mock exam" },
                 ] as const
               ).map((m) => (
                 <button
@@ -442,7 +442,7 @@ function PracticeBuilderInner() {
                   <div className="flex items-center gap-2">
                     <Target className="h-4 w-4 text-white" />
                     <h2 className="text-base font-bold text-white">
-                      Domains &amp; Skills
+                      Domains &amp; skills
                     </h2>
                   </div>
                   <button
@@ -450,7 +450,7 @@ function PracticeBuilderInner() {
                     onClick={() => setSelectedDomains(allSectionDomains)}
                     className="text-xs font-semibold text-white hover:underline"
                   >
-                    Select All Domains
+                    Select all domains
                   </button>
                 </div>
 
@@ -541,7 +541,7 @@ function PracticeBuilderInner() {
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-zinc-200" />
                   <h2 className="text-base font-bold text-white">
-                    Difficulty &amp; Question Pool
+                    Difficulty &amp; question pool
                   </h2>
                 </div>
 
@@ -583,14 +583,14 @@ function PracticeBuilderInner() {
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
                   <span className="text-xs font-bold text-zinc-400">
-                    Question Pool
+                    Question pool
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {(
                       [
-                        { id: "unseen", label: "Unseen Only (Default)" },
-                        { id: "all", label: "Include Seen" },
-                        { id: "mistakes", label: "My Mistakes Only" },
+                        { id: "unseen", label: "Unseen only (default)" },
+                        { id: "all", label: "Include seen" },
+                        { id: "mistakes", label: "My mistakes only" },
                       ] as const
                     ).map((chip) => (
                       <button
@@ -618,7 +618,7 @@ function PracticeBuilderInner() {
                 <div className="space-y-6">
                   <div>
                     <p className="text-xs font-bold text-zinc-400">
-                      Session Builder
+                      Session builder
                     </p>
                     <p className="mt-2 text-4xl font-bold tracking-tight text-white">
                       {activeDifficultyMatching > 0 ? effectiveCount : 0}{" "}
@@ -633,7 +633,7 @@ function PracticeBuilderInner() {
 
                   <div>
                     <label className="block text-xs font-bold text-zinc-400">
-                      Question Count
+                      Question count
                     </label>
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {[5, 10, 15, 20, 30].map((preset) => {
@@ -703,7 +703,7 @@ function PracticeBuilderInner() {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
                   <div>
                     <h2 className="text-lg font-bold text-white">
-                      Step 1: Choose Test Format
+                      Step 1: Choose test format
                     </h2>
                     <p className="text-xs text-zinc-400">
                       {section === "RW" ? "Reading & Writing Section" : "Math Section"}
@@ -711,7 +711,7 @@ function PracticeBuilderInner() {
                   </div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white">
                     <Layers className="h-3.5 w-3.5" />
-                    Official Bluebook Player
+                    Official Bluebook player
                   </span>
                 </div>
 
@@ -729,7 +729,7 @@ function PracticeBuilderInner() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-base font-bold">
-                        Full Section (Adaptive)
+                        Full section (adaptive)
                       </span>
                       <span
                         className={cn(
@@ -739,7 +739,7 @@ function PracticeBuilderInner() {
                             : "bg-white/10 text-white"
                         )}
                       >
-                        Real SAT Mode
+                        Real SAT mode
                       </span>
                     </div>
 
@@ -764,7 +764,7 @@ function PracticeBuilderInner() {
                           : "text-zinc-400"
                       )}
                     >
-                      Take Module 1 first—Module 2 automatically adapts to Easy or Hard based on your performance, just like the real SAT.
+                      Take Module 1 first—Module 2 automatically adapts to easy or hard based on your performance, just like the real SAT.
                     </p>
                   </button>
 
@@ -780,7 +780,7 @@ function PracticeBuilderInner() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-base font-bold">
-                        Single Module (Quick Test)
+                        Single module (quick test)
                       </span>
                       <span
                         className={cn(
@@ -825,7 +825,7 @@ function PracticeBuilderInner() {
                   <div className="space-y-4 border-t border-white/10 pt-4">
                     <div>
                       <h3 className="text-sm font-bold text-white">
-                        Step 2: Choose Target Difficulty
+                        Step 2: Choose target difficulty
                       </h3>
                       <p className="text-xs text-zinc-400">
                         Select question difficulty profile for this quick module test:
@@ -837,17 +837,17 @@ function PracticeBuilderInner() {
                         [
                           {
                             tier: "EASY",
-                            title: "Easy — Foundations",
+                            title: "Easy — foundations",
                             desc: "Mostly Easy & Medium questions to build speed and fundamental accuracy.",
                           },
                           {
                             tier: "BASE",
-                            title: "Balanced — Standard",
+                            title: "Balanced — standard",
                             desc: "Realistic mix of Easy, Medium, and Hard questions matching test-day balance.",
                           },
                           {
                             tier: "HARD",
-                            title: "Hard — 700+ Challenge",
+                            title: "Hard — 700+ challenge",
                             desc: "Mostly Medium & Hard questions designed for high-scorer mastery training.",
                           },
                         ] as const
@@ -883,7 +883,7 @@ function PracticeBuilderInner() {
                   <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-white">
                     <p className="font-bold flex items-center gap-1.5 text-white">
                       <Sparkles className="h-4 w-4 text-white" />
-                      Automatic Multi-Stage Adaptive Engine Active
+                      Automatic multi-stage adaptive engine active
                     </p>
                     <p className="mt-1.5 leading-relaxed text-white">
                       You will take <strong>Module 1</strong> first. Scoring <strong>≥ 63%</strong> (RW) or <strong>≥ 65%</strong> (Math) automatically transitions you into <strong>Hard Module 2</strong> to compete for the maximum 800 score!
@@ -897,19 +897,19 @@ function PracticeBuilderInner() {
               <LiquidGlassCard tilt floatSlot={1} className="flex h-full flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <p className="text-xs font-bold text-zinc-400">
-                    Exam Atmosphere
+                    Exam atmosphere
                   </p>
                   <div className="space-y-2.5">
                     {(
                       [
                         {
                           mode: "STRICT",
-                          label: "Strict Bluebook Mode",
+                          label: "Strict Bluebook mode",
                           desc: "Fullscreen & tab-switch tracking",
                         },
                         {
                           mode: "FLEXIBLE",
-                          label: "Flexible Mode",
+                          label: "Flexible mode",
                           desc: "Windowed practice",
                         },
                       ] as const
@@ -973,13 +973,13 @@ function PracticeBuilderInner() {
                       [
                         {
                           mode: "ADAPTIVE",
-                          title: "Realistic – Adaptive",
+                          title: "Realistic – adaptive",
                           desc: "Adaptive Module 2, like the real test. Eligible for your score estimate.",
                           badge: "Recommended",
                         },
                         {
                           mode: "FIXED",
-                          title: "Realistic – Fixed Module 2",
+                          title: "Realistic – fixed Module 2",
                           desc: "Choose an Easy or Hard Module 2 regardless of Module 1 performance.",
                         },
                         {
@@ -1119,7 +1119,7 @@ function PracticeBuilderInner() {
                         className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-bold text-black shadow-sm hover:bg-zinc-200 disabled:opacity-60"
                       >
                         <Play className="h-3.5 w-3.5 fill-white" />
-                        Start Selected Mock
+                        Start selected mock
                       </button>
                       <p className="w-full text-[11px] text-zinc-400">{eligibilityText}</p>
                     </div>
@@ -1130,7 +1130,7 @@ function PracticeBuilderInner() {
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-white" />
                     <p className="text-xs font-bold text-zinc-400">
-                      Exam Atmosphere
+                      Exam atmosphere
                     </p>
                   </div>
                   <div className="mt-3 space-y-2.5">
@@ -1138,12 +1138,12 @@ function PracticeBuilderInner() {
                       [
                         {
                           mode: "STRICT",
-                          label: "Strict Bluebook Mode",
+                          label: "Strict Bluebook mode",
                           desc: "Fullscreen & tab-switch tracking",
                         },
                         {
                           mode: "FLEXIBLE",
-                          label: "Flexible Mode",
+                          label: "Flexible mode",
                           desc: "Windowed mock practice",
                         },
                       ] as const
@@ -1230,7 +1230,7 @@ function PracticeBuilderInner() {
                             )}
                             {ex.category === "NOVEMBER_2026" && (
                               <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-white">
-                                Real 2026 Form
+                                Real 2026 form
                               </span>
                             )}
                           </div>
@@ -1240,7 +1240,7 @@ function PracticeBuilderInner() {
                         </div>
                         {ex.isDiagnostic && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/10 px-3 py-1 text-[11px] font-bold text-emerald-300 shrink-0">
-                            <Sparkles className="h-3 w-3" /> Free Diagnostic
+                            <Sparkles className="h-3 w-3" /> Free diagnostic
                           </span>
                         )}
                       </div>

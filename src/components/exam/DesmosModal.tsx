@@ -249,7 +249,7 @@ export function DesmosModal({
         {scriptError ? (
           <div className="flex h-full flex-col items-center justify-center p-6 text-center text-sm text-zinc-400">
             <p className="font-semibold text-zinc-200">
-              Unable to load Desmos Calculator
+              Unable to load Desmos calculator
             </p>
             <p className="mt-1 text-xs text-zinc-400">
               Ensure internet access is available to load desmos.com/api/v1.9/calculator.js.

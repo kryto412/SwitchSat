@@ -220,7 +220,7 @@ export default function AdminImportPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-              Bulk Question Importer
+              Bulk question importer
             </h1>
             <p className="mt-1 text-sm text-zinc-400">
               Validate, deduplicate, and import up to 2,000 SAT questions per batch with KaTeX preview and one-click rollback.
@@ -233,7 +233,7 @@ export default function AdminImportPage() {
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10"
             >
               <Download className="h-3.5 w-3.5" />
-              JSON Template
+              JSON template
             </button>
             <button
               type="button"
@@ -241,7 +241,7 @@ export default function AdminImportPage() {
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10"
             >
               <Download className="h-3.5 w-3.5" />
-              CSV Template
+              CSV template
             </button>
           </div>
         </div>
@@ -271,26 +271,26 @@ export default function AdminImportPage() {
                 onChange={(e) => setFormat(e.target.value as "JSON" | "CSV")}
                 className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-3 py-2 text-sm font-medium"
               >
-                <option value="JSON">JSON Array</option>
-                <option value="CSV">CSV Spreadsheet</option>
+                <option value="JSON">JSON array</option>
+                <option value="CSV">CSV spreadsheet</option>
               </select>
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-400">
-                Target Status
+                Target status
               </label>
               <select
                 value={targetStatus}
                 onChange={(e) => setTargetStatus(e.target.value as "DRAFT" | "PUBLISHED")}
                 className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-3 py-2 text-sm font-medium"
               >
-                <option value="DRAFT">DRAFT (Review Queue)</option>
-                <option value="PUBLISHED">PUBLISHED (Live Immediately)</option>
+                <option value="DRAFT">DRAFT (review queue)</option>
+                <option value="PUBLISHED">PUBLISHED (live immediately)</option>
               </select>
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-400">
-                Upload File (.json / .csv)
+                Upload file (.json / .csv)
               </label>
               <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-zinc-950/75 px-3 py-2 text-sm font-semibold text-zinc-300 hover:bg-white/10">
                 <Upload className="h-4 w-4 text-white" />
@@ -357,23 +357,23 @@ export default function AdminImportPage() {
         {validation && (
           <div className="liquid-glass rounded-2xl p-6 space-y-5">
             <h2 className="text-lg font-bold text-white">
-              Dry-Run Validation Summary
+              Dry-run validation summary
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               <div className="rounded-2xl bg-zinc-950/80 p-3">
-                <p className="text-[11px] font-bold text-zinc-400">Total Rows</p>
+                <p className="text-[11px] font-bold text-zinc-400">Total rows</p>
                 <p className="mt-1 text-2xl font-bold text-white">{validation.totalRows}</p>
               </div>
               <div className="rounded-2xl bg-emerald-500/10 p-3">
-                <p className="text-[11px] font-bold text-emerald-300">Valid New</p>
+                <p className="text-[11px] font-bold text-emerald-300">Valid new</p>
                 <p className="mt-1 text-2xl font-bold text-emerald-300">{validation.validCount}</p>
               </div>
               <div className="rounded-2xl bg-amber-500/10 p-3">
-                <p className="text-[11px] font-bold text-amber-300">File Dupes</p>
+                <p className="text-[11px] font-bold text-amber-300">File dupes</p>
                 <p className="mt-1 text-2xl font-bold text-amber-300">{validation.duplicateInFileCount}</p>
               </div>
               <div className="rounded-2xl bg-amber-500/10 p-3">
-                <p className="text-[11px] font-bold text-amber-300">DB Dupes</p>
+                <p className="text-[11px] font-bold text-amber-300">DB dupes</p>
                 <p className="mt-1 text-2xl font-bold text-amber-300">{validation.duplicateInDbCount}</p>
               </div>
               <div className="rounded-2xl bg-red-500/10 p-3">
@@ -432,7 +432,7 @@ export default function AdminImportPage() {
         )}
 
         <div className="liquid-glass rounded-2xl p-6">
-          <h2 className="text-lg font-bold text-white">Import History</h2>
+          <h2 className="text-lg font-bold text-white">Import history</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>

@@ -58,10 +58,10 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
             dragRef.current = { startY: e.clientY, origTop: topY };
           }}
           className="pointer-events-auto absolute right-6 top-1 flex cursor-ns-resize items-center gap-1.5 rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-black shadow"
-          title="Drag vertically to move Line Reader"
+          title="Drag vertically to move line reader"
         >
           <GripHorizontal className="h-3.5 w-3.5 text-zinc-600" />
-          <span>Line Reader</span>
+          <span>Line reader</span>
           <button
             type="button"
             onClick={(e) => {
@@ -69,7 +69,7 @@ export function LineReaderOverlay({ isOpen, onClose }: LineReaderOverlayProps) {
               onClose();
             }}
             className="ml-1 rounded p-0.5 text-zinc-600 hover:bg-zinc-700 hover:text-white"
-            title="Close Line Reader"
+            title="Close line reader"
           >
             <X className="h-3 w-3" />
           </button>

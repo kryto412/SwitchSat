@@ -50,7 +50,7 @@ export default function AdminAttemptsPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
           <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-            Attempt Monitor
+            Attempt monitor
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
             Completed mock exam attempts with R&amp;W, Math, total scaled scores, and duration.
@@ -73,9 +73,9 @@ export default function AdminAttemptsPage() {
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-white/10 text-xs text-zinc-400">
-                    <th className="py-2 pr-3">Completed Date</th>
+                    <th className="py-2 pr-3">Completed date</th>
                     <th className="py-2 pr-3">Student</th>
-                    <th className="py-2 pr-3">Exam Title</th>
+                    <th className="py-2 pr-3">Exam title</th>
                     <th className="py-2 pr-3 text-right">R&amp;W</th>
                     <th className="py-2 pr-3 text-right">Math</th>
                     <th className="py-2 pr-3 text-right">Total</th>

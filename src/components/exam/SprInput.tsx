@@ -39,7 +39,7 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-2">
           <label className="block text-sm font-semibold text-zinc-200">
-            Student-Produced Response
+            Student-produced response
           </label>
           <input
             type="text"
@@ -57,7 +57,7 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
 
         <div className="min-w-[140px] rounded-lg border border-white/10 bg-white/5 px-4 py-2.5">
           <p className="text-[11px] font-semibold text-zinc-400">
-            Answer Preview
+            Answer preview
           </p>
           <div className="mt-1 flex h-8 items-center text-base font-semibold text-white">
             {previewTex ? <MathMarkdown content={previewTex} /> : <span className="text-zinc-500">—</span>}
@@ -71,7 +71,7 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
           onClick={() => setDirectionsOpen((v) => !v)}
           className="flex w-full items-center justify-between px-4 py-2.5 text-left text-xs font-bold text-zinc-200"
         >
-          <span>Student-Produced Response Directions</span>
+          <span>Student-produced response directions</span>
           {directionsOpen ? (
             <ChevronUp className="h-4 w-4 text-zinc-400" />
           ) : (

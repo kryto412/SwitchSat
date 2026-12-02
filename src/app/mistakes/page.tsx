@@ -63,10 +63,10 @@ export default function MistakesPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
-              Mistake Bank
+              Mistake bank
             </h1>
             <p className="mt-2 text-sm text-zinc-400">
-              Every missed question across Mock Exams and Practice Drills, grouped by DSAT domain.
+              Every missed question across mock exams and practice drills, grouped by DSAT domain.
             </p>
           </div>
 
