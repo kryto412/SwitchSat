@@ -88,14 +88,13 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 
 - **Branch:** `dark-stage-theme`, pushed; PR #1 open into `main`, not merged.
 - **Tests:** 20 files / 142 tests pass (`npm test`). Typecheck clean (`npx tsc --noEmit`).
-- **Not yet deployed to Vercel.** See "Before deploying" below.
+- **Deployed to Vercel production** on 2026-12-02 from branch `dark-stage-theme` (`vercel deploy --prod`). Production now runs this branch; `main` on GitHub does not have it until PR #1 is merged.
 
-### Before deploying
+### Database
 
-1. **Create the `Feedback` table** in the production Neon database: `npx prisma db push` (adds one empty table). The owner has not approved this yet. Until it exists, sending a report fails.
-2. Every write to the production database needs the owner's explicit OK.
-
-**Database check (2026-12-02, read-only):** the live database matches the Prisma schema except for the missing `Feedback` table. The realistic-mocks columns and the `RealSatScore` table are present.
+- `Feedback` table created in production Neon on 2026-12-02 with `npx prisma db push` (owner approved; additive, no data touched).
+- Read-only check afterwards: the live database matches the Prisma schema exactly.
+- Every write to the production database needs the owner's explicit OK.
 
 ## Changes on 2026-12-02 (PR #1)
 
@@ -110,7 +109,7 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 
 ## Open items
 
-- Create the `Feedback` table (needs owner OK), then deploy.
+- Merge PR #1 so `main` matches what is deployed.
 - Visually check the dashboard with data, the results page and the exam player in the dark theme.
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.
 - `memory.md` §7 lists older open items (ESLint config, manual end-to-end pass of realistic mocks).
