@@ -3,25 +3,28 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://switchprep-sat.vercel.app"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "https://switchprep-sat.vercel.app"
+  ),
   title: {
-    default: "SwitchPrep SAT — Digital SAT Mock Exams & Practice",
+    default: "SwitchPrep SAT",
     template: "%s | SwitchPrep SAT",
   },
   description:
-    "Practice with real Bluebook-style adaptive Digital SAT mock exams, built-in Desmos calculator, instant analytics, and AI tutoring.",
+    "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
   openGraph: {
     type: "website",
     url: "/",
     siteName: "SwitchPrep SAT",
-    title: "SwitchPrep SAT — Digital SAT Mock Exams",
+    title: "SwitchPrep SAT",
     description:
-      "Take real adaptive Digital SAT mock exams with built-in Desmos, official reference sheets, and AI explanations.",
+      "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SwitchPrep SAT — Digital SAT Mock Exams",
-    description: "Real adaptive Digital SAT mock exams, Desmos calculator, and AI tutoring.",
+    title: "SwitchPrep SAT",
+    description:
+      "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
   },
 };
 
