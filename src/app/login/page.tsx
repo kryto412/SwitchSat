@@ -61,26 +61,26 @@ function LoginFormContent() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop />
 
-      <div className="liquid-glass w-full max-w-md rounded-[32px] p-8">
+      <div className="liquid-glass w-full max-w-md rounded-2xl p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
-          <h1 className="mt-4 text-2xl font-bold text-blue-950">
+          <h1 className="mt-4 text-2xl font-bold text-white">
             Sign in to SwitchPrep SAT
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Digital SAT Mock Exam &amp; Adaptive Training
+          <p className="mt-1 text-sm text-zinc-400">
+            Digital SAT mock exam &amp; adaptive training
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && (
-            <div className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-2.5 text-sm text-red-700">
+            <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-semibold text-slate-700">
+            <label className="block text-sm font-semibold text-zinc-300">
               Email address
             </label>
             <input
@@ -89,18 +89,18 @@ function LoginFormContent() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="student@satprep.com"
-              className="mt-1.5 w-full rounded-2xl border border-slate-300/80 bg-white/85 px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
             />
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-sm font-semibold text-slate-700">
+              <label className="block text-sm font-semibold text-zinc-300">
                 Password
               </label>
               <Link
                 href="/forgot-password"
-                className="text-xs font-semibold text-blue-700 hover:underline"
+                className="text-xs font-semibold text-white hover:underline"
               >
                 Forgot password?
               </Link>
@@ -111,14 +111,14 @@ function LoginFormContent() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-1.5 w-full rounded-2xl border border-slate-300/80 bg-white/85 px-4 py-2.5 text-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-4 py-2.5 text-sm focus:border-white focus:outline-none focus:ring-2 focus:ring-white/20"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-blue-800 disabled:opacity-60"
+            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200 disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             Sign In
@@ -137,7 +137,7 @@ function LoginFormContent() {
                   );
                 }
               }}
-              className="spring-pill flex w-full items-center justify-center gap-2 rounded-full border border-slate-300/80 bg-white/90 px-6 py-2.5 text-sm font-semibold text-slate-800 shadow-sm hover:bg-white"
+              className="spring-pill flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-zinc-950/90 px-6 py-2.5 text-sm font-semibold text-zinc-200 shadow-sm hover:bg-white/10"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -162,9 +162,9 @@ function LoginFormContent() {
           )}
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-zinc-400">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-semibold text-blue-700 hover:underline">
+          <Link href="/register" className="font-semibold text-white hover:underline">
             Register
           </Link>
         </p>

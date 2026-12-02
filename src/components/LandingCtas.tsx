@@ -38,26 +38,26 @@ export function LandingCtas() {
   }
 
   return (
-    <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+    <div className="mt-10 flex flex-wrap items-center gap-3">
       <Link
         href="/register"
-        className="spring-pill inline-flex items-center gap-2 rounded-full bg-blue-700 px-7 py-3.5 text-base font-semibold text-white shadow-lg hover:bg-blue-800"
+        className="group inline-flex items-center gap-2 h-12 rounded-full bg-white px-6 text-sm font-medium text-black transition-colors hover:bg-zinc-200"
       >
-        Create Free Account
+        Start a free mock
         <ArrowRight className="h-4 w-4" />
       </Link>
       <button
         type="button"
         onClick={handleGuestLogin}
         disabled={guestLoading}
-        className="spring-pill liquid-glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold text-slate-800 disabled:opacity-60"
+        className="inline-flex items-center gap-2 h-12 rounded-full border border-white/20 px-6 text-sm font-medium text-white transition-colors hover:border-white/50 hover:bg-white/5 disabled:opacity-60"
       >
         {guestLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
         ) : (
           <UserRound className="h-4 w-4" />
         )}
-        Continue as Guest
+        Continue as guest
       </button>
     </div>
   );

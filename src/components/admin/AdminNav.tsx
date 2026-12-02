@@ -9,25 +9,27 @@ import {
   ClipboardCheck,
   FileUp,
   History,
+  MessageSquareWarning,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ADMIN_TABS = [
-  { href: "/admin", label: "Question Bank", icon: BookOpen, exact: true },
-  { href: "/admin/import", label: "Bulk Import", icon: FileUp },
+  { href: "/admin", label: "Question bank", icon: BookOpen, exact: true },
+  { href: "/admin/import", label: "Bulk import", icon: FileUp },
   { href: "/admin/attempts", label: "Attempts", icon: ClipboardCheck },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/calibration", label: "Calibration", icon: Activity },
+  { href: "/admin/feedback", label: "Feedback", icon: MessageSquareWarning },
   { href: "/admin/users", label: "Users", icon: Users },
-  { href: "/admin/audit-logs", label: "Audit Logs", icon: History },
+  { href: "/admin/audit-logs", label: "Audit logs", icon: History },
 ];
 
 export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <div className="liquid-glass rounded-[24px] p-2">
+    <div className="liquid-glass rounded-2xl p-2">
       <nav className="flex flex-wrap items-center gap-1.5" aria-label="Admin sections">
         {ADMIN_TABS.map((tab) => {
           const Icon = tab.icon;
@@ -42,8 +44,8 @@ export function AdminNav() {
               className={cn(
                 "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors",
                 active
-                  ? "bg-blue-950 text-white shadow-sm"
-                  : "text-slate-700 hover:bg-white/70 hover:text-blue-950"
+                  ? "bg-white text-black shadow-sm"
+                  : "text-zinc-300 hover:bg-white/10 hover:text-white"
               )}
             >
               <Icon className="h-3.5 w-3.5" />

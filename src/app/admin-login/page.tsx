@@ -50,31 +50,31 @@ export default function AdminLoginPage() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop dark />
 
-      <div className="liquid-glass-dark w-full max-w-md rounded-[32px] p-8 text-white">
+      <div className="liquid-glass-dark w-full max-w-md rounded-2xl p-8 text-white">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200">
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-zinc-300">
             <Lock className="h-3 w-3" />
-            Restricted Area
+            Restricted area
           </div>
           <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
-            Admin Portal Sign In
+            Admin portal sign in
           </h1>
-          <p className="mt-1 text-xs text-slate-300">
-            SwitchPrep SAT Content Management System
+          <p className="mt-1 text-xs text-zinc-600">
+            SwitchPrep SAT content management system
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && (
-            <div className="rounded-2xl border border-rose-400/40 bg-rose-500/20 px-4 py-2.5 text-xs font-medium text-rose-100">
+            <div className="rounded-2xl border border-rose-400/40 bg-rose-500/20 px-4 py-2.5 text-xs font-medium text-rose-200">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Admin Email
+            <label className="block text-xs font-semibold text-zinc-600">
+              Admin email
             </label>
             <input
               type="email"
@@ -82,12 +82,12 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@satprep.com"
-              className="mt-1.5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30"
+              className="mt-1.5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/30"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <label className="block text-xs font-semibold text-zinc-600">
               Password
             </label>
             <input
@@ -96,14 +96,14 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="mt-1.5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/30"
+              className="mt-1.5 w-full rounded-2xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none focus:ring-2 focus:ring-white/30"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:bg-blue-500 disabled:opacity-60"
+            className="spring-pill flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-lg hover:bg-zinc-200 disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             Unlock Admin CMS

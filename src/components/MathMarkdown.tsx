@@ -106,7 +106,7 @@ export function MathMarkdown({ content, className = "" }: MathMarkdownProps) {
               if (isBullet) {
                 return (
                   <div key={lineIdx} className="flex gap-2 pl-2">
-                    <span className="text-slate-500">•</span>
+                    <span className="text-zinc-400">•</span>
                     <span>{renderedInline}</span>
                   </div>
                 );

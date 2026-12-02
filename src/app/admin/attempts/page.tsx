@@ -49,61 +49,61 @@ export default function AdminAttemptsPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
-            Attempt Monitor
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
+            Attempt monitor
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Completed mock exam attempts with R&amp;W, Math, total scaled scores, and duration.
           </p>
         </div>
 
         <AdminNav />
 
-        <div className="liquid-glass rounded-[28px] p-6">
+        <div className="liquid-glass rounded-2xl p-6">
           {loading ? (
             <div className="flex h-48 items-center justify-center">
-              <Loader2 className="h-7 w-7 animate-spin text-blue-700" />
+              <Loader2 className="h-7 w-7 animate-spin text-white" />
             </div>
           ) : attempts.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">
+            <p className="py-10 text-center text-sm text-zinc-400">
               No completed mock exam attempts yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                    <th className="py-2 pr-3">Completed Date</th>
+                  <tr className="border-b border-white/10 text-xs text-zinc-400">
+                    <th className="py-2 pr-3">Completed date</th>
                     <th className="py-2 pr-3">Student</th>
-                    <th className="py-2 pr-3">Exam Title</th>
+                    <th className="py-2 pr-3">Exam title</th>
                     <th className="py-2 pr-3 text-right">R&amp;W</th>
                     <th className="py-2 pr-3 text-right">Math</th>
                     <th className="py-2 pr-3 text-right">Total</th>
                     <th className="py-2 text-right">Duration</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/70">
+                <tbody className="divide-y divide-white/10">
                   {attempts.map((a) => (
                     <tr key={a.id}>
-                      <td className="py-3 pr-3 whitespace-nowrap text-slate-600">
+                      <td className="py-3 pr-3 whitespace-nowrap text-zinc-400">
                         {a.completedAt
                           ? new Date(a.completedAt).toLocaleString()
                           : "—"}
                       </td>
-                      <td className="py-3 pr-3 font-medium text-blue-950">
+                      <td className="py-3 pr-3 font-medium text-white">
                         {a.userEmail}
                       </td>
-                      <td className="py-3 pr-3 text-slate-700">{a.examTitle}</td>
+                      <td className="py-3 pr-3 text-zinc-300">{a.examTitle}</td>
                       <td className="py-3 pr-3 text-right font-semibold">
                         {a.rwScore ?? "—"}
                       </td>
                       <td className="py-3 pr-3 text-right font-semibold">
                         {a.mathScore ?? "—"}
                       </td>
-                      <td className="py-3 pr-3 text-right font-bold text-blue-700">
+                      <td className="py-3 pr-3 text-right font-bold text-white">
                         {a.totalScore ?? "—"}
                       </td>
-                      <td className="py-3 text-right text-slate-600">
+                      <td className="py-3 text-right text-zinc-400">
                         {formatDuration(a.durationSeconds)}
                       </td>
                     </tr>
@@ -113,7 +113,7 @@ export default function AdminAttemptsPage() {
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-4 text-xs text-slate-600">
+          <div className="flex items-center justify-between pt-4 text-xs text-zinc-400">
             <span>
               Page {page} of {totalPages}
             </span>
@@ -122,7 +122,7 @@ export default function AdminAttemptsPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="rounded-full border border-slate-300 bg-white px-3 py-1 font-semibold disabled:opacity-40"
+                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
               >
                 Previous
               </button>
@@ -130,7 +130,7 @@ export default function AdminAttemptsPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-full border border-slate-300 bg-white px-3 py-1 font-semibold disabled:opacity-40"
+                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
               >
                 Next
               </button>

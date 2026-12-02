@@ -66,7 +66,7 @@ function BluebookDashedDivider() {
       className="h-[3px] w-full shrink-0"
       style={{
         backgroundImage:
-          "repeating-linear-gradient(to right, #1d4ed8 0 14px, transparent 14px 18px, #64748b 18px 32px, transparent 32px 36px, #0b1f3a 36px 50px, transparent 50px 54px)",
+          "repeating-linear-gradient(to right, #e4e4e7 0 14px, transparent 14px 18px, #71717a 18px 32px, transparent 32px 36px, #3f3f46 36px 50px, transparent 50px 54px)",
       }}
     />
   );
@@ -281,8 +281,8 @@ export default function PracticeSessionPage() {
 
   if (loading || !session) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
-        <Loader2 className="h-6 w-6 animate-spin text-blue-700" />
+      <div className="flex min-h-screen items-center justify-center bg-zinc-950">
+        <Loader2 className="h-6 w-6 animate-spin text-white" />
       </div>
     );
   }
@@ -295,15 +295,15 @@ export default function PracticeSessionPage() {
     !isMath || Boolean(currentQ?.passageText) || Boolean(currentQ?.imageUrl);
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white text-blue-950">
+    <div className="flex h-screen flex-col overflow-hidden bg-zinc-950 text-white">
       {/* TOP BLUEBOOK HEADER */}
-      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between bg-slate-50 px-4 sm:px-6">
+      <header className="relative z-30 flex h-16 shrink-0 items-center justify-between bg-white/5 px-4 sm:px-6">
         <div>
-          <h1 className="text-sm font-bold text-blue-950 sm:text-base">
+          <h1 className="text-sm font-bold text-white sm:text-base">
             Topic Practice:{" "}
             {session.section === "MATH" ? "Math" : "Reading & Writing"}
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-zinc-400">
             {currentQ?.domain} • {currentQ?.skill}
           </p>
         </div>
@@ -313,8 +313,8 @@ export default function PracticeSessionPage() {
           className={cn(
             "flex items-center gap-1.5 font-mono text-base font-bold sm:text-lg",
             secondsLeft !== null && secondsLeft < 180
-              ? "text-red-600"
-              : "text-blue-950"
+              ? "text-red-400"
+              : "text-white"
           )}
         >
           <Clock className="h-4 w-4" />
@@ -333,12 +333,12 @@ export default function PracticeSessionPage() {
             className={cn(
               "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors",
               lineReaderOpen
-                ? "border-blue-600 bg-blue-50 text-blue-700"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                ? "border-white bg-white/5 text-white"
+                : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
             )}
           >
             <ScanLine className="h-4 w-4" />
-            <span className="hidden lg:inline">Line Reader</span>
+            <span className="hidden lg:inline">Line reader</span>
           </button>
 
           <button
@@ -347,12 +347,12 @@ export default function PracticeSessionPage() {
             className={cn(
               "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors",
               highlightMode
-                ? "border-amber-400 bg-amber-100 text-amber-900"
-                : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                ? "border-amber-500/50 bg-amber-500/15 text-amber-300"
+                : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
             )}
           >
             <Highlighter className="h-4 w-4" />
-            <span className="hidden sm:inline">Highlights &amp; Notes</span>
+            <span className="hidden sm:inline">Highlights &amp; notes</span>
           </button>
 
           {isMath && (
@@ -363,8 +363,8 @@ export default function PracticeSessionPage() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors",
                   desmosOpen
-                    ? "border-blue-600 bg-blue-50 text-blue-700"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    ? "border-white bg-white/5 text-white"
+                    : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
                 )}
               >
                 <Calculator className="h-4 w-4" />
@@ -376,8 +376,8 @@ export default function PracticeSessionPage() {
                 className={cn(
                   "flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors",
                   referenceOpen
-                    ? "border-blue-600 bg-blue-50 text-blue-700"
-                    : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    ? "border-white bg-white/5 text-white"
+                    : "border-white/15 bg-zinc-950 text-zinc-300 hover:bg-white/10"
                 )}
               >
                 <FileText className="h-4 w-4" />
@@ -388,7 +388,7 @@ export default function PracticeSessionPage() {
 
           <Link
             href="/practice"
-            className="flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            className="flex items-center gap-1 rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10"
           >
             <LogOut className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Exit</span>
@@ -415,7 +415,7 @@ export default function PracticeSessionPage() {
       ) : (
         <main className="flex flex-1 overflow-hidden">
           {showSplitPane && currentQ && (
-            <div className="w-1/2 overflow-y-auto border-r border-slate-200 bg-white p-6 sm:p-8">
+            <div className="w-1/2 overflow-y-auto border-r border-white/10 bg-zinc-950 p-6 sm:p-8">
               {currentQ.imageUrl && <ZoomableDiagram src={currentQ.imageUrl} />}
               {currentQ.passageText && (
                 <PassageHighlighter
@@ -447,16 +447,16 @@ export default function PracticeSessionPage() {
 
           <div
             className={cn(
-              "overflow-y-auto bg-white p-6 sm:p-8",
+              "overflow-y-auto bg-zinc-950 p-6 sm:p-8",
               showSplitPane ? "w-1/2" : "mx-auto w-full max-w-3xl"
             )}
           >
             {currentQ && (
               <div className="space-y-6">
                 {/* Question Header Strip */}
-                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-7 min-w-7 items-center justify-center rounded bg-blue-950 px-2 text-xs font-bold text-white">
+                    <span className="flex h-7 min-w-7 items-center justify-center rounded bg-white px-2 text-xs font-bold text-black">
                       {currentIdx + 1}
                     </span>
                     <button
@@ -467,19 +467,19 @@ export default function PracticeSessionPage() {
                       className={cn(
                         "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition-colors",
                         currentAnswer.isFlagged
-                          ? "bg-rose-50 text-rose-800"
-                          : "text-slate-600 hover:bg-slate-100"
+                          ? "bg-rose-500/10 text-rose-300"
+                          : "text-zinc-400 hover:bg-white/10"
                       )}
                     >
                       <Bookmark
                         className={cn(
                           "h-4 w-4",
                           currentAnswer.isFlagged
-                            ? "fill-rose-600 text-rose-600"
-                            : "text-slate-500"
+                            ? "fill-rose-600 text-rose-400"
+                            : "text-zinc-400"
                         )}
                       />
-                      Mark for Review
+                      Mark for review
                     </button>
                   </div>
 
@@ -490,10 +490,10 @@ export default function PracticeSessionPage() {
                       className={cn(
                         "flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-bold transition-colors",
                         eliminatorMode
-                          ? "border-[#1D4ED8] bg-blue-50 text-[#1D4ED8]"
-                          : "border-slate-300 bg-white text-slate-600 hover:bg-slate-100"
+                          ? "border-white bg-white/5 text-white"
+                          : "border-white/15 bg-zinc-950 text-zinc-400 hover:bg-white/10"
                       )}
-                      title="Toggle Answer Eliminator"
+                      title="Toggle answer eliminator"
                     >
                       <span className="line-through">ABC</span>
                     </button>
@@ -545,27 +545,27 @@ export default function PracticeSessionPage() {
                               updateCurrentAnswer({ selectedAnswer: opt.label });
                             }}
                             className={cn(
-                              "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
+                              "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-colors",
                               isSelected
-                                ? "border-[#1D4ED8] bg-[#EFF6FF] ring-2 ring-[#1D4ED8]/20"
-                                : "border-slate-300 bg-white hover:border-slate-400 hover:bg-slate-50",
+                                ? "border-white bg-white/5 ring-2 ring-white/20"
+                                : "border-white/15 bg-zinc-950 hover:border-white/25 hover:bg-white/5",
                               isEliminated &&
-                                "cursor-not-allowed border-slate-200 bg-slate-50 opacity-45"
+                                "cursor-not-allowed border-white/10 bg-white/5 opacity-45"
                             )}
                           >
                             <span
                               className={cn(
                                 "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold",
                                 isSelected
-                                  ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
-                                  : "border-slate-400 text-slate-700"
+                                  ? "border-white bg-white text-black"
+                                  : "border-white/25 text-zinc-300"
                               )}
                             >
                               {opt.label}
                             </span>
                             <div
                               className={cn(
-                                "flex-1 text-sm text-blue-950",
+                                "flex-1 text-sm text-white",
                                 isEliminated && "line-through"
                               )}
                             >
@@ -584,7 +584,7 @@ export default function PracticeSessionPage() {
                             <button
                               type="button"
                               onClick={() => toggleEliminateOption(opt.label)}
-                              className="flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                              className="flex shrink-0 items-center gap-1 rounded-lg border border-white/15 bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 hover:bg-white/10"
                             >
                               <Undo2 className="h-3.5 w-3.5" />
                               Undo
@@ -593,7 +593,7 @@ export default function PracticeSessionPage() {
                             <button
                               type="button"
                               onClick={() => toggleEliminateOption(opt.label)}
-                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-500 hover:bg-slate-100"
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-zinc-950 text-zinc-400 hover:bg-white/10"
                               title="Eliminate option"
                             >
                               <Ban className="h-3.5 w-3.5" />

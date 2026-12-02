@@ -82,10 +82,10 @@ export default function AdminAnalyticsPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
-            Platform Analytics
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
+            Platform analytics
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Live platform growth, score distribution, and DSAT taxonomy coverage.
           </p>
         </div>
@@ -93,83 +93,83 @@ export default function AdminAnalyticsPage() {
         <AdminNav />
 
         {loading || !data ? (
-          <div className="liquid-glass flex h-64 items-center justify-center rounded-[28px]">
-            <Loader2 className="h-7 w-7 animate-spin text-blue-700" />
+          <div className="liquid-glass flex h-64 items-center justify-center rounded-2xl">
+            <Loader2 className="h-7 w-7 animate-spin text-white" />
           </div>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-500">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Users</span>
-                  <Users className="h-4 w-4 text-blue-700" />
+                  <Users className="h-4 w-4 text-white" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-blue-950">
+                <p className="mt-2 text-3xl font-bold text-white">
                   {data.kpis.totalUsers}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-zinc-400">
                   {data.kpis.verifiedUsers} verified • {data.kpis.proUsers} Pro
                 </p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-500">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Questions</span>
-                  <BookOpen className="h-4 w-4 text-indigo-600" />
+                  <BookOpen className="h-4 w-4 text-zinc-200" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-blue-950">
+                <p className="mt-2 text-3xl font-bold text-white">
                   {data.kpis.publishedQuestions}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-zinc-400">
                   {data.kpis.draftQuestions} drafts • {data.kpis.totalQuestions} total
                 </p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-500">
-                  <span>Mock Exams</span>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
+                  <span>Mock exams</span>
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-blue-950">
+                <p className="mt-2 text-3xl font-bold text-white">
                   {data.kpis.totalCompletedExams}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-xs text-zinc-400">
                   Avg score: {data.kpis.averageMockScore ?? "—"}
                 </p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-500">
-                  <span>Practice Drills</span>
-                  <TrendingUp className="h-4 w-4 text-amber-600" />
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
+                  <span>Practice drills</span>
+                  <TrendingUp className="h-4 w-4 text-amber-400" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-blue-950">
+                <p className="mt-2 text-3xl font-bold text-white">
                   {data.kpis.totalPracticeDrills}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">Total drills started</p>
+                <p className="mt-1 text-xs text-zinc-400">Total drills started</p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-slate-500">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Suspended</span>
-                  <ShieldAlert className="h-4 w-4 text-red-600" />
+                  <ShieldAlert className="h-4 w-4 text-red-400" />
                 </div>
-                <p className="mt-2 text-3xl font-bold text-blue-950">
+                <p className="mt-2 text-3xl font-bold text-white">
                   {data.kpis.bannedUsers}
                 </p>
-                <p className="mt-1 text-xs text-slate-600">Banned accounts</p>
+                <p className="mt-1 text-xs text-zinc-400">Banned accounts</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="liquid-glass rounded-[28px] p-6 lg:col-span-7">
-                <h2 className="text-base font-bold text-blue-950">
-                  30-Day Platform Activity
+              <div className="liquid-glass rounded-2xl p-6 lg:col-span-7">
+                <h2 className="text-base font-bold text-white">
+                  30-day platform activity
                 </h2>
                 <div className="mt-4 h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={data.dailyActivity}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
                       <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                       <Tooltip />
@@ -185,7 +185,7 @@ export default function AdminAnalyticsPage() {
                       <Line
                         type="monotone"
                         dataKey="mockAttempts"
-                        name="Mock Exams"
+                        name="Mock exams"
                         stroke="#10b981"
                         strokeWidth={2}
                         dot={false}
@@ -193,7 +193,7 @@ export default function AdminAnalyticsPage() {
                       <Line
                         type="monotone"
                         dataKey="practiceDrills"
-                        name="Practice Drills"
+                        name="Practice drills"
                         stroke="#f59e0b"
                         strokeWidth={2}
                         dot={false}
@@ -203,34 +203,34 @@ export default function AdminAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="liquid-glass rounded-[28px] p-6 lg:col-span-5">
+              <div className="liquid-glass rounded-2xl p-6 lg:col-span-5">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-blue-950">
-                    Mock Score Distribution
+                  <h2 className="text-base font-bold text-white">
+                    Mock score distribution
                   </h2>
-                  <BarChart3 className="h-4 w-4 text-slate-500" />
+                  <BarChart3 className="h-4 w-4 text-zinc-400" />
                 </div>
                 <div className="mt-4 h-72">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.scoreDistribution}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
                       <XAxis dataKey="range" tick={{ fontSize: 11 }} />
                       <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                       <Tooltip />
-                      <Bar dataKey="count" name="Students" fill="#1d4ed8" radius={[8, 8, 0, 0]} />
+                      <Bar dataKey="count" name="Students" fill="#e4e4e7" radius={[8, 8, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
             </div>
 
-            <div className="liquid-glass rounded-[28px] p-6">
+            <div className="liquid-glass rounded-2xl p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-blue-950">
-                    DSAT Taxonomy Coverage Matrix (Published Questions)
+                  <h2 className="text-base font-bold text-white">
+                    DSAT taxonomy coverage matrix (published questions)
                   </h2>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-zinc-400">
                     Spot thin skills or unreviewed drafts across all official SAT domains.
                   </p>
                 </div>
@@ -242,8 +242,8 @@ export default function AdminAnalyticsPage() {
                       onClick={() => setSectionFilter(sec)}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                         sectionFilter === sec
-                          ? "bg-blue-950 text-white"
-                          : "bg-white/80 text-slate-700 hover:bg-white"
+                          ? "bg-white text-black"
+                          : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
                       }`}
                     >
                       {sec}
@@ -255,7 +255,7 @@ export default function AdminAnalyticsPage() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                    <tr className="border-b border-white/10 text-xs text-zinc-400">
                       <th className="py-2 pr-3">Section</th>
                       <th className="py-2 pr-3">Domain</th>
                       <th className="py-2 pr-3">Skill</th>
@@ -266,19 +266,19 @@ export default function AdminAnalyticsPage() {
                       <th className="py-2 text-right">Drafts</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200/70">
+                  <tbody className="divide-y divide-white/10">
                     {filteredMatrix.map((row) => (
                       <tr key={`${row.section}-${row.domain}-${row.skill}`}>
                         <td className="py-2.5 pr-3 font-semibold">{row.section}</td>
-                        <td className="py-2.5 pr-3 text-slate-700">{row.domain}</td>
-                        <td className="py-2.5 pr-3 font-medium text-blue-950">{row.skill}</td>
+                        <td className="py-2.5 pr-3 text-zinc-300">{row.domain}</td>
+                        <td className="py-2.5 pr-3 font-medium text-white">{row.skill}</td>
                         <td className="py-2.5 pr-3 text-right">{row.EASY}</td>
                         <td className="py-2.5 pr-3 text-right">{row.MEDIUM}</td>
                         <td className="py-2.5 pr-3 text-right">{row.HARD}</td>
-                        <td className="py-2.5 pr-3 text-right font-bold text-blue-950">
+                        <td className="py-2.5 pr-3 text-right font-bold text-white">
                           {row.total}
                         </td>
-                        <td className="py-2.5 text-right text-amber-700 font-semibold">
+                        <td className="py-2.5 text-right text-amber-300 font-semibold">
                           {row.draftCount}
                         </td>
                       </tr>

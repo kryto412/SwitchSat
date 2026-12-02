@@ -40,30 +40,30 @@ export default function AdminAuditLogsPage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
-            Admin Audit Logs
+          <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
+            Admin audit logs
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Immutable record of bulk imports, rollbacks, question status updates, and user actions.
           </p>
         </div>
 
         <AdminNav />
 
-        <div className="liquid-glass rounded-[28px] p-6">
+        <div className="liquid-glass rounded-2xl p-6">
           {loading ? (
             <div className="flex h-48 items-center justify-center">
-              <Loader2 className="h-7 w-7 animate-spin text-blue-700" />
+              <Loader2 className="h-7 w-7 animate-spin text-white" />
             </div>
           ) : logs.length === 0 ? (
-            <p className="py-10 text-center text-sm text-slate-500">
+            <p className="py-10 text-center text-sm text-zinc-400">
               No audit events recorded yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                  <tr className="border-b border-white/10 text-xs text-zinc-400">
                     <th className="py-2 pr-3">Timestamp</th>
                     <th className="py-2 pr-3">Admin</th>
                     <th className="py-2 pr-3">Action</th>
@@ -71,24 +71,24 @@ export default function AdminAuditLogsPage() {
                     <th className="py-2">Metadata</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/70">
+                <tbody className="divide-y divide-white/10">
                   {logs.map((log) => (
                     <tr key={log.id}>
-                      <td className="py-3 pr-3 whitespace-nowrap text-slate-600">
+                      <td className="py-3 pr-3 whitespace-nowrap text-zinc-400">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
-                      <td className="py-3 pr-3 font-medium text-blue-950">
+                      <td className="py-3 pr-3 font-medium text-white">
                         {log.actor.email}
                       </td>
                       <td className="py-3 pr-3">
-                        <span className="rounded-full bg-blue-950 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-black">
                           {log.action}
                         </span>
                       </td>
-                      <td className="py-3 pr-3 text-slate-700">
+                      <td className="py-3 pr-3 text-zinc-300">
                         {log.targetType} ({log.targetId})
                       </td>
-                      <td className="py-3 font-mono text-xs text-slate-500 max-w-md truncate">
+                      <td className="py-3 font-mono text-xs text-zinc-400 max-w-md truncate">
                         {log.metadataJson ?? "—"}
                       </td>
                     </tr>
@@ -98,7 +98,7 @@ export default function AdminAuditLogsPage() {
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-4 text-xs text-slate-600">
+          <div className="flex items-center justify-between pt-4 text-xs text-zinc-400">
             <span>
               Page {page} of {totalPages}
             </span>
@@ -107,7 +107,7 @@ export default function AdminAuditLogsPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="rounded-full border border-slate-300 bg-white px-3 py-1 font-semibold disabled:opacity-40"
+                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
               >
                 Previous
               </button>
@@ -115,7 +115,7 @@ export default function AdminAuditLogsPage() {
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="rounded-full border border-slate-300 bg-white px-3 py-1 font-semibold disabled:opacity-40"
+                className="rounded-full border border-white/15 bg-zinc-950 px-3 py-1 font-semibold disabled:opacity-40"
               >
                 Next
               </button>

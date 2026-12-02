@@ -196,10 +196,10 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50">
+      <div className="min-h-screen bg-white/5">
         <AppNavbar />
         <div className="flex h-[60vh] items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-blue-700" />
+          <Loader2 className="h-6 w-6 animate-spin text-white" />
         </div>
       </div>
     );
@@ -218,24 +218,24 @@ export default function DashboardPage() {
         {/* Welcome Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
               Welcome back, {analytics?.user?.name}
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-zinc-400">
               Track your adaptive Digital SAT performance and target your weakest domains.
             </p>
           </div>
           <Link
             href="/practice"
-            className="spring-pill inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-blue-800"
+            className="spring-pill inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-md hover:bg-zinc-200"
           >
             <Zap className="h-4 w-4" />
-            Custom Practice Drill
+            Custom practice drill
           </Link>
         </div>
 
         {examError && (
-          <div className="rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-sm font-medium text-red-700">
+          <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-300">
             {examError}
           </div>
         )}
@@ -244,14 +244,14 @@ export default function DashboardPage() {
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={1} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                <span>Latest Total Score</span>
-                <TrendingUp className="h-4 w-4 text-blue-700" />
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
+                <span>Latest total score</span>
+                <TrendingUp className="h-4 w-4 text-white" />
               </div>
-              <p className="mt-4 text-4xl font-bold tracking-tight text-blue-950">
+              <p className="mt-4 text-4xl font-bold tracking-tight text-white">
                 {analytics?.summary.latestScore ?? "—"}
               </p>
-              <p className="mt-2 text-xs text-slate-600">
+              <p className="mt-2 text-xs text-zinc-400">
                 {analytics?.summary.latestScore
                   ? `RW ${analytics.summary.latestRwScore} • Math ${analytics.summary.latestMathScore}`
                   : "Complete a mock exam to see score"}
@@ -261,21 +261,21 @@ export default function DashboardPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                <span>Highest Score</span>
-                <Award className="h-4 w-4 text-amber-500" />
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
+                <span>Highest score</span>
+                <Award className="h-4 w-4 text-amber-400" />
               </div>
-              <p className="mt-4 text-4xl font-bold tracking-tight text-blue-950">
+              <p className="mt-4 text-4xl font-bold tracking-tight text-white">
                 {analytics?.summary.highestScore ?? "—"}
               </p>
               <div className="mt-3">
-                <div className="flex justify-between text-[11px] font-medium text-slate-600">
+                <div className="flex justify-between text-[11px] font-medium text-zinc-400">
                   <span>Target: {targetScore}</span>
                   <span>{targetProgress}%</span>
                 </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200/70">
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-white/15">
                   <div
-                    className="h-full rounded-full bg-blue-700"
+                    className="h-full rounded-full bg-white"
                     style={{ width: `${targetProgress}%` }}
                   />
                 </div>
@@ -285,14 +285,14 @@ export default function DashboardPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                <span>Questions Practiced</span>
-                <BookOpen className="h-4 w-4 text-indigo-600" />
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
+                <span>Questions practiced</span>
+                <BookOpen className="h-4 w-4 text-zinc-200" />
               </div>
-              <p className="mt-4 text-4xl font-bold tracking-tight text-blue-950">
+              <p className="mt-4 text-4xl font-bold tracking-tight text-white">
                 {analytics?.summary.totalPracticed ?? 0}
               </p>
-              <p className="mt-2 text-xs text-slate-600">
+              <p className="mt-2 text-xs text-zinc-400">
                 Across {analytics?.summary.completedExamsCount ?? 0} completed mock exams
               </p>
             </LiquidGlassCard>
@@ -300,37 +300,37 @@ export default function DashboardPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={3} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                <span>Overall Accuracy</span>
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
+                <span>Overall accuracy</span>
+                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
               </div>
-              <p className="mt-4 text-4xl font-bold tracking-tight text-blue-950">
+              <p className="mt-4 text-4xl font-bold tracking-tight text-white">
                 {analytics?.summary.overallAccuracy ?? 0}%
               </p>
-              <p className="mt-2 text-xs text-slate-600">
-                Combined Mock &amp; Practice drills
+              <p className="mt-2 text-xs text-zinc-400">
+                Combined mock &amp; practice drills
               </p>
             </LiquidGlassCard>
           </div>
 
           {/* Score Estimate + Real SAT score (12 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6">
             {isGuestEmail(analytics?.user?.email) ? (
               <div className="flex items-center justify-between gap-4">
-                <p className="text-sm font-semibold text-blue-950">
+                <p className="text-sm font-semibold text-white">
                   Create a free account to track your estimate
                 </p>
-                <Award className="h-5 w-5 text-amber-500" />
+                <Award className="h-5 w-5 text-amber-400" />
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-blue-950">Score Estimate</h2>
-                  <Award className="h-5 w-5 text-amber-500" />
+                  <h2 className="text-lg font-bold text-white">Score estimate</h2>
+                  <Award className="h-5 w-5 text-amber-400" />
                 </div>
                 {analytics?.estimate ? (
-                  <p className="mt-3 text-sm text-slate-700">
-                    <span className="font-semibold text-blue-950">
+                  <p className="mt-3 text-sm text-zinc-300">
+                    <span className="font-semibold text-white">
                       Your estimate: {analytics.estimate.score}
                     </span>{" "}
                     ({analytics.estimate.low}–{analytics.estimate.high}, from last{" "}
@@ -338,20 +338,20 @@ export default function DashboardPage() {
                     {analytics.estimate.count === 1 ? "" : "s"})
                   </p>
                 ) : (
-                  <p className="mt-3 text-sm text-slate-500">
-                    Take a Realistic – Adaptive mock to get your estimate
+                  <p className="mt-3 text-sm text-zinc-400">
+                    Take a realistic – adaptive mock to get your estimate
                   </p>
                 )}
 
-                <div className="mt-5 border-t border-slate-200/60 pt-5">
-                  <h3 className="text-sm font-bold text-blue-950">
+                <div className="mt-5 border-t border-white/10 pt-5">
+                  <h3 className="text-sm font-bold text-white">
                     Took the real SAT? Add your score
                   </h3>
                   <form
                     onSubmit={submitRealScore}
                     className="mt-3 flex flex-wrap items-end gap-3"
                   >
-                    <label className="text-xs font-medium text-slate-600">
+                    <label className="text-xs font-medium text-zinc-400">
                       Test date
                       <input
                         type="date"
@@ -360,10 +360,10 @@ export default function DashboardPage() {
                         onChange={(e) =>
                           setRealForm({ ...realForm, testDate: e.target.value })
                         }
-                        className="mt-1 block rounded-xl border border-slate-300 bg-white/80 px-3 py-2 text-sm"
+                        className="mt-1 block rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2 text-sm"
                       />
                     </label>
-                    <label className="text-xs font-medium text-slate-600">
+                    <label className="text-xs font-medium text-zinc-400">
                       Reading &amp; Writing
                       <input
                         type="number"
@@ -375,10 +375,10 @@ export default function DashboardPage() {
                         onChange={(e) =>
                           setRealForm({ ...realForm, rwScore: e.target.value })
                         }
-                        className="mt-1 block w-32 rounded-xl border border-slate-300 bg-white/80 px-3 py-2 text-sm"
+                        className="mt-1 block w-32 rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2 text-sm"
                       />
                     </label>
-                    <label className="text-xs font-medium text-slate-600">
+                    <label className="text-xs font-medium text-zinc-400">
                       Math
                       <input
                         type="number"
@@ -390,10 +390,10 @@ export default function DashboardPage() {
                         onChange={(e) =>
                           setRealForm({ ...realForm, mathScore: e.target.value })
                         }
-                        className="mt-1 block w-32 rounded-xl border border-slate-300 bg-white/80 px-3 py-2 text-sm"
+                        className="mt-1 block w-32 rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2 text-sm"
                       />
                     </label>
-                    <p className="pb-2 text-xs font-semibold text-slate-700">
+                    <p className="pb-2 text-xs font-semibold text-zinc-300">
                       Total:{" "}
                       {realForm.rwScore && realForm.mathScore
                         ? Number(realForm.rwScore) + Number(realForm.mathScore)
@@ -402,14 +402,14 @@ export default function DashboardPage() {
                     <button
                       type="submit"
                       disabled={realSaving}
-                      className="spring-pill inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                      className="spring-pill inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
                     >
                       {realSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                       Save score
                     </button>
                   </form>
                   {realError && (
-                    <p className="mt-2 text-xs font-medium text-red-700">{realError}</p>
+                    <p className="mt-2 text-xs font-medium text-red-300">{realError}</p>
                   )}
 
                   {analytics && analytics.realScores.length > 0 && (
@@ -420,16 +420,16 @@ export default function DashboardPage() {
                         return (
                           <li
                             key={`${r.testDate}-${r.totalScore}`}
-                            className="rounded-[20px] border border-white/60 bg-white/70 px-4 py-3 text-sm"
+                            className="rounded-xl border border-white/10 bg-zinc-950/70 px-4 py-3 text-sm"
                           >
-                            <span className="font-semibold text-blue-950">
+                            <span className="font-semibold text-white">
                               {r.testDate}: {r.totalScore}
                             </span>{" "}
-                            <span className="text-slate-600">
+                            <span className="text-zinc-400">
                               (RW {r.rwScore} • Math {r.mathScore})
                             </span>
                             {r.estimateAtTest !== null && diff !== null && (
-                              <span className="ml-2 text-xs text-slate-500">
+                              <span className="ml-2 text-xs text-zinc-400">
                                 Estimate was {r.estimateAtTest} (
                                 {diff >= 0 ? `+${diff}` : `−${Math.abs(diff)}`})
                               </span>
@@ -445,24 +445,24 @@ export default function DashboardPage() {
           </div>
 
           {/* Score Progression Chart (8 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6 lg:col-span-8">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6 lg:col-span-8">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-blue-950">
-                  Score Progression
+                <h2 className="text-lg font-bold text-white">
+                  Score progression
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-zinc-400">
                   Total, Reading &amp; Writing, and Math scaled scores
                 </p>
               </div>
-              <BarChart3 className="h-5 w-5 text-slate-400" />
+              <BarChart3 className="h-5 w-5 text-zinc-500" />
             </div>
 
             <div className="mt-6 h-64 w-full">
               {analytics && analytics.scoreHistory.length > 0 ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={analytics.scoreHistory}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
                     <XAxis dataKey="label" tick={{ fontSize: 12 }} />
                     <YAxis domain={[200, 1600]} tick={{ fontSize: 12 }} />
                     <Tooltip />
@@ -471,7 +471,7 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="totalScore"
                       name="Total (400-1600)"
-                      stroke="#1d4ed8"
+                      stroke="#f4f4f5"
                       strokeWidth={3}
                       dot={{ r: 5 }}
                     />
@@ -479,7 +479,7 @@ export default function DashboardPage() {
                       type="monotone"
                       dataKey="rwScore"
                       name="R&W (200-800)"
-                      stroke="#0ea5e9"
+                      stroke="#a1a1aa"
                       strokeWidth={2}
                       dot={{ r: 4 }}
                     />
@@ -494,7 +494,7 @@ export default function DashboardPage() {
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex h-full items-center justify-center rounded-[16px] border border-dashed border-slate-300 text-sm text-slate-500">
+                <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-white/15 text-sm text-zinc-400">
                   Complete your first mock exam to view score progression.
                 </div>
               )}
@@ -502,14 +502,14 @@ export default function DashboardPage() {
           </div>
 
           {/* Top 3 Weakest Skills (4 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6 lg:col-span-4">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6 lg:col-span-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-blue-950">
-                Top 3 Weakest Skills
+              <h2 className="text-lg font-bold text-white">
+                Top 3 weakest skills
               </h2>
-              <Target className="h-5 w-5 text-rose-500" />
+              <Target className="h-5 w-5 text-rose-400" />
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-zinc-400">
               Prioritized by lowest accuracy
             </p>
 
@@ -518,36 +518,36 @@ export default function DashboardPage() {
                 analytics.weakestSkills.map((sk) => (
                   <div
                     key={`${sk.domain}-${sk.skill}`}
-                    className="rounded-[20px] border border-white/60 bg-white/70 p-4"
+                    className="rounded-xl border border-white/10 bg-zinc-950/70 p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="inline-block rounded-full bg-blue-950/10 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                        <span className="inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-zinc-300">
                           {sk.section} • {sk.domain}
                         </span>
-                        <p className="mt-1.5 text-sm font-semibold text-blue-950">
+                        <p className="mt-1.5 text-sm font-semibold text-white">
                           {sk.skill}
                         </p>
                       </div>
-                      <span className="text-sm font-bold text-rose-600">
+                      <span className="text-sm font-bold text-rose-400">
                         {sk.accuracy}%
                       </span>
                     </div>
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-zinc-400">
                         {sk.correct}/{sk.total} correct
                       </span>
                       <Link
                         href={`/practice?skill=${encodeURIComponent(sk.skill)}`}
-                        className="spring-pill rounded-full bg-blue-700 px-3 py-1 text-xs font-semibold text-white hover:bg-blue-800"
+                        className="spring-pill rounded-full bg-white px-3 py-1 text-xs font-semibold text-black hover:bg-zinc-200"
                       >
-                        Drill This Skill
+                        Drill this skill
                       </Link>
                     </div>
                   </div>
                 ))
               ) : (
-                <p className="py-8 text-center text-sm text-slate-500">
+                <p className="py-8 text-center text-sm text-zinc-400">
                   Practice questions to identify your weakest skills.
                 </p>
               )}
@@ -555,11 +555,11 @@ export default function DashboardPage() {
           </div>
 
           {/* Domain Mastery Breakdown (12 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6">
-            <h2 className="text-lg font-bold text-blue-950">
-              Domain Mastery Breakdown
+          <div className="liquid-glass col-span-12 rounded-2xl p-6">
+            <h2 className="text-lg font-bold text-white">
+              Domain mastery breakdown
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-zinc-400">
               Accuracy across all 8 official Digital SAT domains
             </p>
 
@@ -567,22 +567,22 @@ export default function DashboardPage() {
               {analytics?.domainMastery.map((d) => (
                 <div key={d.domain} className="space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-800">
-                      <span className="mr-2 rounded-full bg-blue-950/10 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                    <span className="font-semibold text-zinc-200">
+                      <span className="mr-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-zinc-300">
                         {d.section}
                       </span>
                       {d.domain}
                     </span>
-                    <span className="font-semibold text-slate-700">
+                    <span className="font-semibold text-zinc-300">
                       {d.accuracy !== null ? `${d.accuracy}% (${d.correct}/${d.total})` : "No data"}
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/70">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-950/70">
                     <div
                       className={cn(
-                        "h-full rounded-full transition-all",
+                        "h-full rounded-full transition-[width] duration-500",
                         d.accuracy === null
-                          ? "bg-slate-200"
+                          ? "bg-white/15"
                           : d.accuracy >= 75
                           ? "bg-emerald-600"
                           : d.accuracy >= 50
@@ -600,8 +600,8 @@ export default function DashboardPage() {
 
         {/* Available Mock Exams */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-blue-950">
-            Available Full-Length Adaptive Mock Exams
+          <h2 className="text-xl font-bold text-white">
+            Available full-length adaptive mock exams
           </h2>
 
           <div className="grid grid-cols-12 gap-6">
@@ -614,56 +614,56 @@ export default function DashboardPage() {
               return (
                 <div
                   key={exam.id}
-                  className="liquid-glass spring-card col-span-12 flex flex-col justify-between rounded-[32px] p-6 md:col-span-6"
+                  className="liquid-glass spring-card col-span-12 flex flex-col justify-between rounded-2xl p-6 md:col-span-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-bold text-blue-950">
+                      <h3 className="text-base font-bold text-white">
                         {exam.title}
                       </h3>
                       {exam.isDiagnostic && (
-                        <span className="rounded-full bg-blue-600/10 px-3 py-1 text-[11px] font-bold text-blue-700">
+                        <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
                           Adaptive
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-2 text-sm text-zinc-400">
                       {exam.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 pt-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                     {isInProgress ? (
                       <>
-                        <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-800">
+                        <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-300">
                           In Progress ({latest.currentStage})
                         </span>
                         <button
                           type="button"
                           onClick={() => router.push(`/exam/${latest.id}`)}
-                          className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+                          className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200"
                         >
                           <Play className="h-3.5 w-3.5" />
-                          Resume Exam
+                          Resume exam
                         </button>
                       </>
                     ) : isCompleted ? (
                       <>
-                        <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-800">
+                        <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
                           Last Score: {latest.totalScore}
                         </span>
                         <div className="flex items-center gap-2">
                           <Link
                             href={`/results/${latest.id}`}
-                            className="spring-pill rounded-full border border-slate-300 bg-white/80 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-white"
+                            className="spring-pill rounded-full border border-white/15 bg-zinc-950/80 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10"
                           >
-                            View Results
+                            View results
                           </Link>
                           <button
                             type="button"
                             disabled={startingExamId === exam.id}
                             onClick={() => startOrResumeExam(exam.id, true)}
-                            className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+                            className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-black hover:bg-zinc-200"
                           >
                             <RotateCcw className="h-3.5 w-3.5" />
                             Retake
@@ -672,14 +672,14 @@ export default function DashboardPage() {
                       </>
                     ) : (
                       <>
-                        <span className="text-xs font-medium text-slate-600">
-                          Not Started • 4 Adaptive Modules
+                        <span className="text-xs font-medium text-zinc-400">
+                          Not started • 4 adaptive modules
                         </span>
                         <button
                           type="button"
                           disabled={startingExamId === exam.id}
                           onClick={() => startOrResumeExam(exam.id, false)}
-                          className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+                          className="spring-pill inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-xs font-semibold text-black hover:bg-zinc-200"
                         >
                           {startingExamId === exam.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />

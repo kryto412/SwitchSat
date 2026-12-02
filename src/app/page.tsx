@@ -1,18 +1,101 @@
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import {
-  Calculator,
-  Sparkles,
-  BarChart3,
-  CheckCircle2,
-  ArrowRight,
-  Clock,
-} from "lucide-react";
-import { AmbientBackdrop } from "@/components/AmbientBackdrop";
+import { Glass } from "glisse";
+import { Calculator, ChartColumn, Highlighter, Route } from "lucide-react";
 import { LandingCtas } from "@/components/LandingCtas";
-import { SwitchPrepLogo } from "@/components/SwitchPrepLogo";
-import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
+import { SwitchPrepMark } from "@/components/SwitchPrepLogo";
+
+const FEATURES = [
+  {
+    icon: Route,
+    title: "Adaptive modules",
+    body: "Module 1 routes you into an easier or harder Module 2, scored on the 400–1600 scale.",
+  },
+  {
+    icon: Calculator,
+    title: "Desmos built in",
+    body: "Graphing and scientific calculators you can drag and resize, plus the reference sheet.",
+  },
+  {
+    icon: Highlighter,
+    title: "Test-day tools",
+    body: "Highlighter with notes, line reader, answer eliminator and grid-in entry, as in Bluebook.",
+  },
+  {
+    icon: ChartColumn,
+    title: "Skill-level results",
+    body: "See accuracy across all 8 domains and 29 skills, then redo every question you missed.",
+  },
+];
+
+/** The hero object: a metal-framed tablet mid-test, lit from the upper right. */
+function HeroDevice() {
+  return (
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px] [perspective:1400px]">
+      <div className="absolute inset-[-16%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.14),transparent)]" />
+
+      <div
+        data-glisse-backdrop=""
+        className="absolute inset-0 [transform:rotateY(-16deg)_rotateX(6deg)_rotateZ(-3deg)]"
+      >
+        <div className="absolute inset-0 rounded-[32px] bg-[linear-gradient(135deg,#e4e4e7_0%,#a1a1aa_22%,#3f3f46_48%,#d4d4d8_70%,#52525b_100%)] p-2 shadow-[0_48px_96px_-24px_rgba(0,0,0,0.9)]">
+          <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-[#0b0b0d]">
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.1)_0%,transparent_32%)]" />
+
+            <div className="flex h-10 items-center justify-between border-b border-white/10 px-5 text-[11px] text-zinc-400">
+              <span className="font-medium text-zinc-200">Math, module 2</span>
+              <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono tabular-nums text-zinc-100">
+                24:17
+              </span>
+              <span className="tabular-nums">Question 14 of 22</span>
+            </div>
+            <div className="grid h-[calc(100%-40px)] grid-cols-2 gap-4 p-5">
+              <div className="space-y-2">
+                <div className="h-2 w-11/12 rounded bg-zinc-700" />
+                <div className="h-2 w-10/12 rounded bg-zinc-700" />
+                <div className="h-2 w-9/12 rounded bg-zinc-700" />
+                <div className="mt-4 rounded-lg border border-white/10 p-2">
+                  <svg viewBox="0 0 100 60" className="w-full text-zinc-300">
+                    <path d="M5 55 H95 M10 58 V2" stroke="currentColor" strokeWidth="0.8" opacity="0.4" />
+                    <path d="M10 50 Q40 -10 90 40" stroke="currentColor" strokeWidth="1.6" fill="none" />
+                  </svg>
+                </div>
+              </div>
+              <div className="space-y-2">
+                {["A", "B", "C", "D"].map((l) => (
+                  <div
+                    key={l}
+                    className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${
+                      l === "C" ? "border-white/60 bg-white/10" : "border-white/10"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-semibold ${
+                        l === "C" ? "bg-white text-black" : "border border-zinc-500 text-zinc-400"
+                      }`}
+                    >
+                      {l}
+                    </span>
+                    <div className="h-1.5 flex-1 rounded bg-zinc-700" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Glass
+        className="absolute bottom-8 left-4 px-4 py-3 sm:left-6"
+        style={{ borderRadius: 16 }}
+      >
+        <p className="text-xs text-zinc-300">Predicted score</p>
+        <p className="text-2xl font-semibold tabular-nums text-white">1540</p>
+      </Glass>
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const session = await auth();
@@ -21,116 +104,71 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="relative min-h-screen text-blue-950">
-      <AmbientBackdrop />
+    <div className="relative min-h-screen overflow-hidden bg-black text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_75%_35%,rgba(255,255,255,0.1),transparent_70%)]" />
 
-      <header className="liquid-glass sticky top-0 z-40 border-x-0 border-t-0">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-          <div className="flex items-center gap-3">
-            <SwitchPrepLogo size="md" />
-            <span className="text-lg font-bold tracking-tight">
-              SwitchPrep SAT
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
+      <header className="relative z-20">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
+          <Link href="/" className="flex items-center gap-3">
+            <SwitchPrepMark className="h-7 w-7 text-zinc-100" />
+            <span className="text-base font-medium">SwitchPrep</span>
+          </Link>
+          <nav className="flex items-center gap-2">
             <Link
               href="/login"
-              className="spring-pill rounded-full px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-white/70"
+              className="rounded-full px-4 py-2 text-sm text-zinc-400 transition-colors hover:text-white"
             >
-              Sign In
+              Sign in
             </Link>
             <Link
               href="/register"
-              className="spring-pill rounded-full bg-blue-700 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-800"
+              className="rounded-full border border-white/20 px-4 py-2 text-sm font-medium transition-colors hover:border-white/40 hover:bg-white/5"
             >
-              Get Started
+              Create account
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="liquid-glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-blue-800">
-            <Sparkles className="h-3.5 w-3.5 text-blue-700" />
-            Authentic Digital SAT Adaptive Simulation
-          </span>
-          <h1 className="mt-6 text-4xl font-bold tracking-[-0.025em] text-blue-950 sm:text-5xl">
-            Master the Digital SAT in a true Bluebook testing environment
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            Practice with multistage adaptive modules, dual-mode Desmos
-            graphing &amp; scientific calculators, 5-color pastel highlighting,
-            and domain-level analytics.
-          </p>
-          <LandingCtas />
-        </div>
-
-        {/* 12-Column Asymmetric Bento Grid */}
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <LiquidGlassCard tilt floatSlot={1} className="h-full">
-              <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-blue-700 text-white shadow-sm">
-                <Clock className="h-6 w-6" />
-              </div>
-              <h2 className="mt-6 text-xl font-bold text-blue-950">
-                Multistage Adaptive Engine
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Module 1 performance dynamically routes you into Easy or Hard
-                Module 2 with realistic 400–1600 scaled scoring, strict fullscreen
-                proctoring, and a 5-minute locked timer alert.
-              </p>
-            </LiquidGlassCard>
+      <main className="relative z-10">
+        <section className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center gap-16 px-6 pb-24 pt-4 lg:grid-cols-[1fr_1.1fr] lg:px-10">
+          <div className="landing-rise">
+            <h1 className="text-5xl font-semibold tracking-[-0.03em] sm:text-7xl">
+              SwitchPrep SAT
+            </h1>
+            <p className="mt-3 text-base text-zinc-400">Adaptive Digital SAT mock exams</p>
+            <p className="mt-8 text-2xl font-medium tracking-tight text-zinc-100 sm:text-3xl">
+              Take the test before test day
+            </p>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-zinc-400">
+              Full adaptive mocks with Desmos built in, then a score report that shows
+              which skills to drill next.
+            </p>
+            <LandingCtas />
           </div>
 
-          <div className="md:col-span-5">
-            <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-indigo-700 text-white shadow-sm">
-                <Calculator className="h-6 w-6" />
-              </div>
-              <h2 className="mt-6 text-xl font-bold text-blue-950">
-                Dual-Mode Desmos &amp; Reference
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Draggable, resizable Desmos Graphing &amp; Scientific calculator
-                and official geometry Reference Sheet with inline SVG figures.
-              </p>
-            </LiquidGlassCard>
-          </div>
+          <HeroDevice />
+        </section>
 
-          <div className="md:col-span-5">
-            <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-emerald-600 text-white shadow-sm">
-                <CheckCircle2 className="h-6 w-6" />
+        <section className="mx-auto max-w-7xl px-6 pb-28 lg:px-10">
+          <h2 className="mb-8 border-b border-white/10 pb-6 text-2xl font-medium tracking-tight sm:text-3xl">
+            Built for test day
+          </h2>
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURES.map(({ icon: Icon, title, body }) => (
+              <div key={title} className="bg-black p-6 transition-colors hover:bg-zinc-950">
+                <Icon className="h-[18px] w-[18px] text-zinc-400" strokeWidth={1.5} />
+                <h3 className="mt-6 text-base font-medium">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{body}</p>
               </div>
-              <h2 className="mt-6 text-xl font-bold text-blue-950">
-                Bluebook Test-Day Tools
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Split-screen reader, 5-color pastel highlighter with notes, Line
-                Reader, ABC option eliminator, and SPR grid-in.
-              </p>
-            </LiquidGlassCard>
+            ))}
           </div>
-
-          <div className="md:col-span-7">
-            <LiquidGlassCard tilt floatSlot={3} className="h-full">
-              <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-amber-500 text-white shadow-sm">
-                <BarChart3 className="h-6 w-6" />
-              </div>
-              <h2 className="mt-6 text-xl font-bold text-blue-950">
-                Topic Drills, Module Tests &amp; Mistake Bank
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Build targeted drills across all 8 official DSAT domains and 29
-                skills with live database counts, track your progression, and
-                master missed questions.
-              </p>
-            </LiquidGlassCard>
-          </div>
-        </div>
+        </section>
       </main>
+
+      <footer className="relative z-10 border-t border-white/10 py-8 text-center text-xs text-zinc-500">
+        © {new Date().getFullYear()} SwitchPrep
+      </footer>
     </div>
   );
 }

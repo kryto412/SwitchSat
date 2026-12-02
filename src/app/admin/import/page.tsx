@@ -219,10 +219,10 @@ export default function AdminImportPage() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-[-0.025em] text-blue-950">
-              Bulk Question Importer
+            <h1 className="text-3xl font-bold tracking-[-0.025em] text-white">
+              Bulk question importer
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-zinc-400">
               Validate, deduplicate, and import up to 2,000 SAT questions per batch with KaTeX preview and one-click rollback.
             </p>
           </div>
@@ -230,18 +230,18 @@ export default function AdminImportPage() {
             <button
               type="button"
               onClick={() => downloadTemplate("JSON")}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/85 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10"
             >
               <Download className="h-3.5 w-3.5" />
-              JSON Template
+              JSON template
             </button>
             <button
               type="button"
               onClick={() => downloadTemplate("CSV")}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white/85 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-950/85 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-white/10"
             >
               <Download className="h-3.5 w-3.5" />
-              CSV Template
+              CSV template
             </button>
           </div>
         </div>
@@ -252,48 +252,48 @@ export default function AdminImportPage() {
           <div
             className={`rounded-2xl border px-4 py-3 text-sm font-medium ${
               banner.type === "ok"
-                ? "border-emerald-200 bg-emerald-50/90 text-emerald-800"
-                : "border-red-200 bg-red-50/90 text-red-700"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                : "border-red-500/30 bg-red-500/10 text-red-300"
             }`}
           >
             {banner.text}
           </div>
         )}
 
-        <div className="liquid-glass rounded-[28px] p-6 space-y-5">
+        <div className="liquid-glass rounded-2xl p-6 space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+              <label className="block text-xs font-bold text-zinc-400">
                 Format
               </label>
               <select
                 value={format}
                 onChange={(e) => setFormat(e.target.value as "JSON" | "CSV")}
-                className="mt-1.5 w-full rounded-2xl border border-slate-300/80 bg-white/85 px-3 py-2 text-sm font-medium"
+                className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-3 py-2 text-sm font-medium"
               >
-                <option value="JSON">JSON Array</option>
-                <option value="CSV">CSV Spreadsheet</option>
+                <option value="JSON">JSON array</option>
+                <option value="CSV">CSV spreadsheet</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                Target Status
+              <label className="block text-xs font-bold text-zinc-400">
+                Target status
               </label>
               <select
                 value={targetStatus}
                 onChange={(e) => setTargetStatus(e.target.value as "DRAFT" | "PUBLISHED")}
-                className="mt-1.5 w-full rounded-2xl border border-slate-300/80 bg-white/85 px-3 py-2 text-sm font-medium"
+                className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 px-3 py-2 text-sm font-medium"
               >
-                <option value="DRAFT">DRAFT (Review Queue)</option>
-                <option value="PUBLISHED">PUBLISHED (Live Immediately)</option>
+                <option value="DRAFT">DRAFT (review queue)</option>
+                <option value="PUBLISHED">PUBLISHED (live immediately)</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                Upload File (.json / .csv)
+              <label className="block text-xs font-bold text-zinc-400">
+                Upload file (.json / .csv)
               </label>
-              <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-300 bg-white/75 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-white">
-                <Upload className="h-4 w-4 text-blue-700" />
+              <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-zinc-950/75 px-3 py-2 text-sm font-semibold text-zinc-300 hover:bg-white/10">
+                <Upload className="h-4 w-4 text-white" />
                 <span className="truncate">{fileName}</span>
                 <input
                   type="file"
@@ -306,7 +306,7 @@ export default function AdminImportPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+            <label className="block text-xs font-bold text-zinc-400">
               Payload ({format})
             </label>
             <textarea
@@ -317,7 +317,7 @@ export default function AdminImportPage() {
                 setValidation(null);
               }}
               placeholder={format === "JSON" ? JSON_TEMPLATE : CSV_TEMPLATE}
-              className="mt-1.5 w-full rounded-2xl border border-slate-300/80 bg-white/85 p-4 font-mono text-xs text-slate-800 focus:border-blue-600 focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-white/15 bg-zinc-950/85 p-4 font-mono text-xs text-zinc-200 focus:border-white focus:outline-none"
             />
           </div>
 
@@ -326,7 +326,7 @@ export default function AdminImportPage() {
               type="button"
               onClick={handleValidate}
               disabled={validating || committing}
-              className="inline-flex items-center gap-2 rounded-full bg-blue-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
             >
               {validating ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -341,7 +341,7 @@ export default function AdminImportPage() {
                 type="button"
                 onClick={handleCommit}
                 disabled={committing}
-                className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 disabled:opacity-60"
               >
                 {committing ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -355,40 +355,40 @@ export default function AdminImportPage() {
         </div>
 
         {validation && (
-          <div className="liquid-glass rounded-[28px] p-6 space-y-5">
-            <h2 className="text-lg font-bold text-blue-950">
-              Dry-Run Validation Summary
+          <div className="liquid-glass rounded-2xl p-6 space-y-5">
+            <h2 className="text-lg font-bold text-white">
+              Dry-run validation summary
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-              <div className="rounded-2xl bg-white/80 p-3">
-                <p className="text-[11px] font-bold uppercase text-slate-500">Total Rows</p>
-                <p className="mt-1 text-2xl font-bold text-blue-950">{validation.totalRows}</p>
+              <div className="rounded-2xl bg-zinc-950/80 p-3">
+                <p className="text-[11px] font-bold text-zinc-400">Total rows</p>
+                <p className="mt-1 text-2xl font-bold text-white">{validation.totalRows}</p>
               </div>
-              <div className="rounded-2xl bg-emerald-50/90 p-3">
-                <p className="text-[11px] font-bold uppercase text-emerald-700">Valid New</p>
-                <p className="mt-1 text-2xl font-bold text-emerald-800">{validation.validCount}</p>
+              <div className="rounded-2xl bg-emerald-500/10 p-3">
+                <p className="text-[11px] font-bold text-emerald-300">Valid new</p>
+                <p className="mt-1 text-2xl font-bold text-emerald-300">{validation.validCount}</p>
               </div>
-              <div className="rounded-2xl bg-amber-50/90 p-3">
-                <p className="text-[11px] font-bold uppercase text-amber-700">File Dupes</p>
-                <p className="mt-1 text-2xl font-bold text-amber-800">{validation.duplicateInFileCount}</p>
+              <div className="rounded-2xl bg-amber-500/10 p-3">
+                <p className="text-[11px] font-bold text-amber-300">File dupes</p>
+                <p className="mt-1 text-2xl font-bold text-amber-300">{validation.duplicateInFileCount}</p>
               </div>
-              <div className="rounded-2xl bg-amber-50/90 p-3">
-                <p className="text-[11px] font-bold uppercase text-amber-700">DB Dupes</p>
-                <p className="mt-1 text-2xl font-bold text-amber-800">{validation.duplicateInDbCount}</p>
+              <div className="rounded-2xl bg-amber-500/10 p-3">
+                <p className="text-[11px] font-bold text-amber-300">DB dupes</p>
+                <p className="mt-1 text-2xl font-bold text-amber-300">{validation.duplicateInDbCount}</p>
               </div>
-              <div className="rounded-2xl bg-red-50/90 p-3">
-                <p className="text-[11px] font-bold uppercase text-red-700">Errors</p>
-                <p className="mt-1 text-2xl font-bold text-red-800">{validation.errorCount}</p>
+              <div className="rounded-2xl bg-red-500/10 p-3">
+                <p className="text-[11px] font-bold text-red-300">Errors</p>
+                <p className="mt-1 text-2xl font-bold text-red-300">{validation.errorCount}</p>
               </div>
             </div>
 
             {validation.errors.length > 0 && (
-              <div className="rounded-2xl border border-red-200 bg-red-50/80 p-4">
-                <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-red-800">
+              <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4">
+                <p className="mb-2 flex items-center gap-2 text-xs font-bold text-red-300">
                   <AlertTriangle className="h-4 w-4" />
                   Row Validation Errors (first {validation.errors.length})
                 </p>
-                <ul className="max-h-40 space-y-1 overflow-y-auto text-xs text-red-700">
+                <ul className="max-h-40 space-y-1 overflow-y-auto text-xs text-red-300">
                   {validation.errors.map((err, i) => (
                     <li key={i}>
                       Row {err.row}: {err.message}
@@ -400,14 +400,14 @@ export default function AdminImportPage() {
 
             {validation.previewSample.length > 0 && (
               <div className="space-y-3">
-                <h3 className="text-sm font-bold text-slate-800">
+                <h3 className="text-sm font-bold text-zinc-200">
                   Preview Sample (first {validation.previewSample.length} valid questions with KaTeX)
                 </h3>
                 <div className="space-y-3">
                   {validation.previewSample.map((q) => (
-                    <div key={q.rowNumber} className="rounded-2xl border border-slate-200/80 bg-white/85 p-4 text-sm">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600">
-                        <span className="rounded-full bg-blue-950 px-2.5 py-0.5 text-white">
+                    <div key={q.rowNumber} className="rounded-2xl border border-white/10 bg-zinc-950/85 p-4 text-sm">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-zinc-400">
+                        <span className="rounded-full bg-white px-2.5 py-0.5 text-black">
                           Row {q.rowNumber}
                         </span>
                         <span>{q.section}</span>
@@ -420,7 +420,7 @@ export default function AdminImportPage() {
                         <span>•</span>
                         <span>Ans: {q.correctAnswer}</span>
                       </div>
-                      <div className="mt-2 text-blue-950">
+                      <div className="mt-2 text-white">
                         <MathMarkdown content={q.promptText} />
                       </div>
                     </div>
@@ -431,12 +431,12 @@ export default function AdminImportPage() {
           </div>
         )}
 
-        <div className="liquid-glass rounded-[28px] p-6">
-          <h2 className="text-lg font-bold text-blue-950">Import History</h2>
+        <div className="liquid-glass rounded-2xl p-6">
+          <h2 className="text-lg font-bold text-white">Import history</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr className="border-b border-white/10 text-xs text-zinc-400">
                   <th className="py-2 pr-4">File</th>
                   <th className="py-2 pr-4">Format</th>
                   <th className="py-2 pr-4">Inserted</th>
@@ -446,29 +446,29 @@ export default function AdminImportPage() {
                   <th className="py-2 pr-4">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200/70">
+              <tbody className="divide-y divide-white/10">
                 {jobs.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-6 text-center text-slate-500">
+                    <td colSpan={7} className="py-6 text-center text-zinc-400">
                       No import jobs yet.
                     </td>
                   </tr>
                 ) : (
                   jobs.map((job) => (
                     <tr key={job.id}>
-                      <td className="py-3 pr-4 font-medium text-blue-950">{job.filename}</td>
+                      <td className="py-3 pr-4 font-medium text-white">{job.filename}</td>
                       <td className="py-3 pr-4">{job.sourceFormat}</td>
-                      <td className="py-3 pr-4 font-semibold text-emerald-700">{job.insertedCount}</td>
+                      <td className="py-3 pr-4 font-semibold text-emerald-300">{job.insertedCount}</td>
                       <td className="py-3 pr-4">{job.skippedDuplicates}</td>
                       <td className="py-3 pr-4">{job.failedCount}</td>
                       <td className="py-3 pr-4">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             job.status === "COMPLETED"
-                              ? "bg-emerald-100 text-emerald-800"
+                              ? "bg-emerald-500/15 text-emerald-300"
                               : job.status === "ROLLED_BACK"
-                              ? "bg-slate-200 text-slate-700"
-                              : "bg-amber-100 text-amber-800"
+                              ? "bg-white/15 text-zinc-300"
+                              : "bg-amber-500/15 text-amber-300"
                           }`}
                         >
                           {job.status}
@@ -480,7 +480,7 @@ export default function AdminImportPage() {
                             type="button"
                             onClick={() => handleRollback(job.id)}
                             disabled={rollingBackId === job.id}
-                            className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-300 hover:bg-red-500/15 disabled:opacity-60"
                           >
                             {rollingBackId === job.id ? (
                               <Loader2 className="h-3 w-3 animate-spin" />

@@ -29,7 +29,7 @@ export function ZoomableDiagram({
 
   return (
     <>
-      <div className="group relative mb-5 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-3">
+      <div className="group relative mb-5 overflow-hidden rounded-lg border border-white/10 bg-white/5 p-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -46,7 +46,7 @@ export function ZoomableDiagram({
             resetView();
             setOpen(true);
           }}
-          className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-blue-950/80 px-2 py-1 text-[11px] font-semibold text-white opacity-85 hover:opacity-100"
+          className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-black opacity-85 hover:opacity-100"
         >
           <Maximize2 className="h-3 w-3" />
           Expand
@@ -55,7 +55,7 @@ export function ZoomableDiagram({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-blue-950/85"
+          className="fixed inset-0 z-50 flex flex-col bg-white"
           onMouseMove={(e) => {
             if (!panRef.current) return;
             setOffset({
@@ -67,31 +67,31 @@ export function ZoomableDiagram({
             panRef.current = null;
           }}
         >
-          <div className="flex items-center justify-between border-b border-slate-800 bg-blue-950 px-5 py-3 text-white">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
+          <div className="flex items-center justify-between border-b border-zinc-800 bg-white px-5 py-3 text-black">
+            <span className="text-xs font-bold text-zinc-600">
               Diagram Viewer ({Math.round(scale * 100)}%)
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setScale((s) => Math.max(0.5, Number((s - 0.25).toFixed(2))))}
-                className="rounded-md bg-slate-800 p-1.5 hover:bg-slate-700"
-                title="Zoom Out"
+                className="rounded-md bg-zinc-800 p-1.5 hover:bg-zinc-700"
+                title="Zoom out"
               >
                 <ZoomOut className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setScale((s) => Math.min(4, Number((s + 0.25).toFixed(2))))}
-                className="rounded-md bg-slate-800 p-1.5 hover:bg-slate-700"
-                title="Zoom In"
+                className="rounded-md bg-zinc-800 p-1.5 hover:bg-zinc-700"
+                title="Zoom in"
               >
                 <ZoomIn className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={resetView}
-                className="rounded-md bg-slate-800 p-1.5 hover:bg-slate-700"
+                className="rounded-md bg-zinc-800 p-1.5 hover:bg-zinc-700"
                 title="Reset"
               >
                 <RotateCcw className="h-4 w-4" />
@@ -99,7 +99,7 @@ export function ZoomableDiagram({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="ml-2 rounded-md bg-slate-800 p-1.5 hover:bg-rose-700"
+                className="ml-2 rounded-md bg-zinc-800 p-1.5 hover:bg-rose-700"
                 title="Close"
               >
                 <X className="h-4 w-4" />
