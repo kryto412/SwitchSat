@@ -59,7 +59,7 @@ export default function AdminAttemptsPage() {
 
         <AdminNav />
 
-        <div className="liquid-glass rounded-[28px] p-6">
+        <div className="liquid-glass rounded-2xl p-6">
           {loading ? (
             <div className="flex h-48 items-center justify-center">
               <Loader2 className="h-7 w-7 animate-spin text-white" />
@@ -72,7 +72,7 @@ export default function AdminAttemptsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+                  <tr className="border-b border-white/10 text-xs text-zinc-400">
                     <th className="py-2 pr-3">Completed Date</th>
                     <th className="py-2 pr-3">Student</th>
                     <th className="py-2 pr-3">Exam Title</th>

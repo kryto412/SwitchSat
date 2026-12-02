@@ -93,14 +93,14 @@ export default function AdminAnalyticsPage() {
         <AdminNav />
 
         {loading || !data ? (
-          <div className="liquid-glass flex h-64 items-center justify-center rounded-[28px]">
+          <div className="liquid-glass flex h-64 items-center justify-center rounded-2xl">
             <Loader2 className="h-7 w-7 animate-spin text-white" />
           </div>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-zinc-400">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Users</span>
                   <Users className="h-4 w-4 text-white" />
                 </div>
@@ -112,8 +112,8 @@ export default function AdminAnalyticsPage() {
                 </p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-zinc-400">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Questions</span>
                   <BookOpen className="h-4 w-4 text-zinc-200" />
                 </div>
@@ -125,8 +125,8 @@ export default function AdminAnalyticsPage() {
                 </p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-zinc-400">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Mock Exams</span>
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 </div>
@@ -138,8 +138,8 @@ export default function AdminAnalyticsPage() {
                 </p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-zinc-400">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Practice Drills</span>
                   <TrendingUp className="h-4 w-4 text-amber-400" />
                 </div>
@@ -149,8 +149,8 @@ export default function AdminAnalyticsPage() {
                 <p className="mt-1 text-xs text-zinc-400">Total drills started</p>
               </div>
 
-              <div className="liquid-glass rounded-[24px] p-5">
-                <div className="flex items-center justify-between text-xs font-bold uppercase text-zinc-400">
+              <div className="liquid-glass rounded-2xl p-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                   <span>Suspended</span>
                   <ShieldAlert className="h-4 w-4 text-red-400" />
                 </div>
@@ -162,7 +162,7 @@ export default function AdminAnalyticsPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="liquid-glass rounded-[28px] p-6 lg:col-span-7">
+              <div className="liquid-glass rounded-2xl p-6 lg:col-span-7">
                 <h2 className="text-base font-bold text-white">
                   30-Day Platform Activity
                 </h2>
@@ -203,7 +203,7 @@ export default function AdminAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="liquid-glass rounded-[28px] p-6 lg:col-span-5">
+              <div className="liquid-glass rounded-2xl p-6 lg:col-span-5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-base font-bold text-white">
                     Mock Score Distribution
@@ -224,7 +224,7 @@ export default function AdminAnalyticsPage() {
               </div>
             </div>
 
-            <div className="liquid-glass rounded-[28px] p-6">
+            <div className="liquid-glass rounded-2xl p-6">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-base font-bold text-white">
@@ -255,7 +255,7 @@ export default function AdminAnalyticsPage() {
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+                    <tr className="border-b border-white/10 text-xs text-zinc-400">
                       <th className="py-2 pr-3">Section</th>
                       <th className="py-2 pr-3">Domain</th>
                       <th className="py-2 pr-3">Skill</th>

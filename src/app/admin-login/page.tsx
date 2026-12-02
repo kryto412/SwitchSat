@@ -50,10 +50,10 @@ export default function AdminLoginPage() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop dark />
 
-      <div className="liquid-glass-dark w-full max-w-md rounded-[32px] p-8 text-white">
+      <div className="liquid-glass-dark w-full max-w-md rounded-2xl p-8 text-white">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
-          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-zinc-300">
             <Lock className="h-3 w-3" />
             Restricted Area
           </div>
@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600">
+            <label className="block text-xs font-semibold text-zinc-600">
               Admin Email
             </label>
             <input
@@ -87,7 +87,7 @@ export default function AdminLoginPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-600">
+            <label className="block text-xs font-semibold text-zinc-600">
               Password
             </label>
             <input

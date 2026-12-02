@@ -61,7 +61,7 @@ function LoginFormContent() {
     <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
       <AmbientBackdrop />
 
-      <div className="liquid-glass w-full max-w-md rounded-[32px] p-8">
+      <div className="liquid-glass w-full max-w-md rounded-2xl p-8">
         <div className="flex flex-col items-center text-center">
           <SwitchPrepLogo size="lg" />
           <h1 className="mt-4 text-2xl font-bold text-white">

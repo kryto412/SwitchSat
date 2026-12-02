@@ -358,7 +358,7 @@ export function MathReferenceModal({
                     compact ? "p-2" : "p-3"
                   )}
                 >
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-[11px] font-bold text-zinc-400">
                     {fig.title}
                   </p>
                   <div className="my-1.5 flex items-center justify-center">{fig.svg}</div>
@@ -389,7 +389,7 @@ export function MathReferenceModal({
                   key={item.title}
                   className="rounded-lg border border-white/10 bg-white/5 p-3.5"
                 >
-                  <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <p className="text-xs font-bold text-amber-300">
                     {item.title}
                   </p>
                   <div className="mt-1.5 text-sm text-white">

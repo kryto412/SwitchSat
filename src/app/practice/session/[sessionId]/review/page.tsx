@@ -147,8 +147,8 @@ export default function PracticeReviewPage() {
 
         {/* Summary Cards (12-Col Bento) */}
         <div className="grid grid-cols-12 gap-6">
-          <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl sm:col-span-6 lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+          <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl sm:col-span-6 lg:col-span-3">
+            <p className="text-xs font-semibold text-zinc-300">
               Accuracy
             </p>
             <p className="mt-2 text-4xl font-extrabold">{stats.accuracy}%</p>
@@ -159,7 +159,7 @@ export default function PracticeReviewPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <p className="text-xs font-bold text-zinc-400">
                 Incorrect
               </p>
               <p className="mt-2 text-3xl font-bold text-rose-400">{stats.incorrect}</p>
@@ -169,7 +169,7 @@ export default function PracticeReviewPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <p className="text-xs font-bold text-zinc-400">
                 Unanswered
               </p>
               <p className="mt-2 text-3xl font-bold text-zinc-300">{stats.unanswered}</p>
@@ -179,7 +179,7 @@ export default function PracticeReviewPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={3} className="h-full">
-              <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <p className="text-xs font-bold text-zinc-400">
                 Time Spent
               </p>
               <p className="mt-2 font-mono text-3xl font-bold text-white">
@@ -375,8 +375,8 @@ export default function PracticeReviewPage() {
               </div>
             )}
 
-            <div className="rounded-[20px] border border-white/10 bg-white/5 p-5 text-sm text-zinc-200">
-              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-5 text-sm text-zinc-200">
+              <p className="mb-1.5 text-xs font-bold text-white">
                 Step-by-Step Explanation
               </p>
               <MathMarkdown content={activeItem.question.explanation} />

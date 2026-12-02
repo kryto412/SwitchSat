@@ -572,7 +572,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white/10 p-4">
         <div className="w-full max-w-xl rounded-2xl border border-white/10 bg-zinc-950 p-8 shadow-xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-white">
+          <p className="text-xs font-bold text-white">
             Bluebook Exam Setup
           </p>
           <h1 className="mt-1 text-2xl font-bold text-white">
@@ -588,7 +588,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
               type="button"
               onClick={() => setSelectedLaunchMode("STRICT")}
               className={cn(
-                "w-full rounded-xl border p-4 text-left transition-all",
+                "w-full rounded-xl border p-4 text-left transition-colors",
                 selectedLaunchMode === "STRICT"
                   ? "border-white bg-white/5 ring-2 ring-white/20"
                   : "border-white/10 hover:bg-white/5"
@@ -598,7 +598,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                 <span className="text-sm font-bold text-white">
                   Strict Exam Mode (Recommended)
                 </span>
-                <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold uppercase text-black">
+                <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-black">
                   Test-Day Authentic
                 </span>
               </div>
@@ -612,7 +612,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
               type="button"
               onClick={() => setSelectedLaunchMode("FLEXIBLE")}
               className={cn(
-                "w-full rounded-xl border p-4 text-left transition-all",
+                "w-full rounded-xl border p-4 text-left transition-colors",
                 selectedLaunchMode === "FLEXIBLE"
                   ? "border-white bg-white/5 ring-2 ring-white/20"
                   : "border-white/10 hover:bg-white/5"
@@ -622,7 +622,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                 <span className="text-sm font-bold text-white">
                   Flexible Practice Mode
                 </span>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-zinc-300">
+                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-zinc-300">
                   Windowed
                 </span>
               </div>
@@ -660,7 +660,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-black">
         <div className="w-full max-w-lg rounded-2xl border border-zinc-700 bg-zinc-800/90 p-8 text-center shadow-2xl">
-          <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+          <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-zinc-300">
             Section 1 Complete
           </span>
           <h1 className="mt-4 text-2xl font-bold">Take a 10-Minute Break</h1>
@@ -670,7 +670,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
           </p>
 
           <div className="my-8 rounded-xl border border-zinc-700 bg-white py-6">
-            <p className="text-xs uppercase tracking-widest text-zinc-500">
+            <p className="text-xs text-zinc-500">
               Break Time Remaining
             </p>
             <p className="mt-1 font-mono text-5xl font-bold text-white">
@@ -1101,7 +1101,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
                               updateCurrentAnswer({ selectedAnswer: opt.label });
                             }}
                             className={cn(
-                              "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
+                              "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-colors",
                               isSelected
                                 ? "border-white bg-white/5 ring-2 ring-white/20"
                                 : "border-white/15 bg-zinc-950 hover:border-white/25 hover:bg-white/5",

@@ -262,7 +262,7 @@ export function PassageHighlighter({
 
       {highlights.length > 0 && (
         <div className="mt-1 space-y-2 border-t border-white/10 pt-3">
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-400">
             <StickyNote className="h-3.5 w-3.5" />
             Highlights &amp; Notes ({highlights.length})
           </p>

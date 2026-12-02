@@ -56,7 +56,7 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
         </div>
 
         <div className="min-w-[140px] rounded-lg border border-white/10 bg-white/5 px-4 py-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+          <p className="text-[11px] font-semibold text-zinc-400">
             Answer Preview
           </p>
           <div className="mt-1 flex h-8 items-center text-base font-semibold text-white">

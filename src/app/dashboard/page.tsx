@@ -244,7 +244,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={1} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                 <span>Latest Total Score</span>
                 <TrendingUp className="h-4 w-4 text-white" />
               </div>
@@ -261,7 +261,7 @@ export default function DashboardPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                 <span>Highest Score</span>
                 <Award className="h-4 w-4 text-amber-400" />
               </div>
@@ -285,7 +285,7 @@ export default function DashboardPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={2} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                 <span>Questions Practiced</span>
                 <BookOpen className="h-4 w-4 text-zinc-200" />
               </div>
@@ -300,7 +300,7 @@ export default function DashboardPage() {
 
           <div className="col-span-12 sm:col-span-6 lg:col-span-3">
             <LiquidGlassCard tilt floatSlot={3} className="h-full">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-400">
                 <span>Overall Accuracy</span>
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
               </div>
@@ -314,7 +314,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Score Estimate + Real SAT score (12 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6">
             {isGuestEmail(analytics?.user?.email) ? (
               <div className="flex items-center justify-between gap-4">
                 <p className="text-sm font-semibold text-white">
@@ -420,7 +420,7 @@ export default function DashboardPage() {
                         return (
                           <li
                             key={`${r.testDate}-${r.totalScore}`}
-                            className="rounded-[20px] border border-white/10 bg-zinc-950/70 px-4 py-3 text-sm"
+                            className="rounded-xl border border-white/10 bg-zinc-950/70 px-4 py-3 text-sm"
                           >
                             <span className="font-semibold text-white">
                               {r.testDate}: {r.totalScore}
@@ -445,7 +445,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Score Progression Chart (8 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6 lg:col-span-8">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6 lg:col-span-8">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-white">
@@ -494,7 +494,7 @@ export default function DashboardPage() {
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="flex h-full items-center justify-center rounded-[16px] border border-dashed border-white/15 text-sm text-zinc-400">
+                <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-white/15 text-sm text-zinc-400">
                   Complete your first mock exam to view score progression.
                 </div>
               )}
@@ -502,7 +502,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Top 3 Weakest Skills (4 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6 lg:col-span-4">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6 lg:col-span-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-white">
                 Top 3 Weakest Skills
@@ -518,7 +518,7 @@ export default function DashboardPage() {
                 analytics.weakestSkills.map((sk) => (
                   <div
                     key={`${sk.domain}-${sk.skill}`}
-                    className="rounded-[20px] border border-white/10 bg-zinc-950/70 p-4"
+                    className="rounded-xl border border-white/10 bg-zinc-950/70 p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -555,7 +555,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Domain Mastery Breakdown (12 cols) */}
-          <div className="liquid-glass col-span-12 rounded-[32px] p-6">
+          <div className="liquid-glass col-span-12 rounded-2xl p-6">
             <h2 className="text-lg font-bold text-white">
               Domain Mastery Breakdown
             </h2>
@@ -580,7 +580,7 @@ export default function DashboardPage() {
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-950/70">
                     <div
                       className={cn(
-                        "h-full rounded-full transition-all",
+                        "h-full rounded-full transition-[width] duration-500",
                         d.accuracy === null
                           ? "bg-white/15"
                           : d.accuracy >= 75
@@ -614,7 +614,7 @@ export default function DashboardPage() {
               return (
                 <div
                   key={exam.id}
-                  className="liquid-glass spring-card col-span-12 flex flex-col justify-between rounded-[32px] p-6 md:col-span-6"
+                  className="liquid-glass spring-card col-span-12 flex flex-col justify-between rounded-2xl p-6 md:col-span-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

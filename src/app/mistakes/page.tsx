@@ -112,7 +112,7 @@ export default function MistakesPage() {
                       <div
                         key={item.answerId}
                         onClick={() => setSelected(item)}
-                        className="flex cursor-pointer flex-col justify-between gap-2 rounded-[16px] border border-white/10 bg-zinc-950/70 p-3.5 transition-colors hover:bg-white/10 sm:flex-row sm:items-center"
+                        className="flex cursor-pointer flex-col justify-between gap-2 rounded-lg border border-white/10 bg-zinc-950/70 p-3.5 transition-colors hover:bg-white/10 sm:flex-row sm:items-center"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 text-xs">
@@ -150,7 +150,7 @@ export default function MistakesPage() {
 
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="liquid-glass max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[32px] bg-zinc-950/90 p-6 shadow-2xl">
+          <div className="liquid-glass max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-zinc-950/90 p-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-xs font-bold text-white">
@@ -171,7 +171,7 @@ export default function MistakesPage() {
 
             <div className="mt-4 space-y-4">
               {selected.question.passageText && (
-                <div className="rounded-[16px] border border-white/10 bg-zinc-950/80 p-4 font-serif text-sm">
+                <div className="rounded-lg border border-white/10 bg-zinc-950/80 p-4 font-serif text-sm">
                   <MathMarkdown content={selected.question.passageText} />
                 </div>
               )}
@@ -180,8 +180,8 @@ export default function MistakesPage() {
                 <MathMarkdown content={selected.question.promptText} />
               </div>
 
-              <div className="rounded-[16px] border border-white/10 bg-white/5 p-4 text-sm">
-                <p className="mb-1 text-xs font-bold uppercase text-white">
+              <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm">
+                <p className="mb-1 text-xs font-bold text-white">
                   Explanation (Correct: {selected.question.correctAnswer})
                 </p>
                 <MathMarkdown content={selected.question.explanation} />

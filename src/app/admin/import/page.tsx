@@ -260,10 +260,10 @@ export default function AdminImportPage() {
           </div>
         )}
 
-        <div className="liquid-glass rounded-[28px] p-6 space-y-5">
+        <div className="liquid-glass rounded-2xl p-6 space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <label className="block text-xs font-bold text-zinc-400">
                 Format
               </label>
               <select
@@ -276,7 +276,7 @@ export default function AdminImportPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <label className="block text-xs font-bold text-zinc-400">
                 Target Status
               </label>
               <select
@@ -289,7 +289,7 @@ export default function AdminImportPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+              <label className="block text-xs font-bold text-zinc-400">
                 Upload File (.json / .csv)
               </label>
               <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 bg-zinc-950/75 px-3 py-2 text-sm font-semibold text-zinc-300 hover:bg-white/10">
@@ -306,7 +306,7 @@ export default function AdminImportPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+            <label className="block text-xs font-bold text-zinc-400">
               Payload ({format})
             </label>
             <textarea
@@ -355,36 +355,36 @@ export default function AdminImportPage() {
         </div>
 
         {validation && (
-          <div className="liquid-glass rounded-[28px] p-6 space-y-5">
+          <div className="liquid-glass rounded-2xl p-6 space-y-5">
             <h2 className="text-lg font-bold text-white">
               Dry-Run Validation Summary
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               <div className="rounded-2xl bg-zinc-950/80 p-3">
-                <p className="text-[11px] font-bold uppercase text-zinc-400">Total Rows</p>
+                <p className="text-[11px] font-bold text-zinc-400">Total Rows</p>
                 <p className="mt-1 text-2xl font-bold text-white">{validation.totalRows}</p>
               </div>
               <div className="rounded-2xl bg-emerald-500/10 p-3">
-                <p className="text-[11px] font-bold uppercase text-emerald-300">Valid New</p>
+                <p className="text-[11px] font-bold text-emerald-300">Valid New</p>
                 <p className="mt-1 text-2xl font-bold text-emerald-300">{validation.validCount}</p>
               </div>
               <div className="rounded-2xl bg-amber-500/10 p-3">
-                <p className="text-[11px] font-bold uppercase text-amber-300">File Dupes</p>
+                <p className="text-[11px] font-bold text-amber-300">File Dupes</p>
                 <p className="mt-1 text-2xl font-bold text-amber-300">{validation.duplicateInFileCount}</p>
               </div>
               <div className="rounded-2xl bg-amber-500/10 p-3">
-                <p className="text-[11px] font-bold uppercase text-amber-300">DB Dupes</p>
+                <p className="text-[11px] font-bold text-amber-300">DB Dupes</p>
                 <p className="mt-1 text-2xl font-bold text-amber-300">{validation.duplicateInDbCount}</p>
               </div>
               <div className="rounded-2xl bg-red-500/10 p-3">
-                <p className="text-[11px] font-bold uppercase text-red-300">Errors</p>
+                <p className="text-[11px] font-bold text-red-300">Errors</p>
                 <p className="mt-1 text-2xl font-bold text-red-300">{validation.errorCount}</p>
               </div>
             </div>
 
             {validation.errors.length > 0 && (
               <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-4">
-                <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-red-300">
+                <p className="mb-2 flex items-center gap-2 text-xs font-bold text-red-300">
                   <AlertTriangle className="h-4 w-4" />
                   Row Validation Errors (first {validation.errors.length})
                 </p>
@@ -431,12 +431,12 @@ export default function AdminImportPage() {
           </div>
         )}
 
-        <div className="liquid-glass rounded-[28px] p-6">
+        <div className="liquid-glass rounded-2xl p-6">
           <h2 className="text-lg font-bold text-white">Import History</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+                <tr className="border-b border-white/10 text-xs text-zinc-400">
                   <th className="py-2 pr-4">File</th>
                   <th className="py-2 pr-4">Format</th>
                   <th className="py-2 pr-4">Inserted</th>

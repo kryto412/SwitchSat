@@ -226,9 +226,9 @@ export default function ResultsPage() {
         {/* Score Cards (12-Col Bento) */}
         {attempt.attemptType === "FULL_SECTION" ? (
           <div className="grid grid-cols-12 gap-6">
-            <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-6">
+            <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-6">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                <p className="text-xs font-semibold text-zinc-300">
                   {attempt.singleModuleSection === "MATH" ? "Math" : "Reading & Writing"} Scaled Score
                 </p>
                 <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
@@ -245,7 +245,7 @@ export default function ResultsPage() {
               <LiquidGlassCard tilt floatSlot={2} className="flex h-full flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <p className="text-xs font-bold text-zinc-400">
                       Adaptive Difficulty Tier
                     </p>
                     <span
@@ -291,9 +291,9 @@ export default function ResultsPage() {
           </div>
         ) : attempt.attemptType === "SINGLE_MODULE" ? (
           <div className="grid grid-cols-12 gap-6">
-            <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-6">
+            <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-6">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+                <p className="text-xs font-semibold text-zinc-300">
                   Accuracy &amp; Raw Score
                 </p>
                 <span className="rounded-full bg-white/20 px-3 py-0.5 text-xs font-bold text-white">
@@ -314,7 +314,7 @@ export default function ResultsPage() {
               <LiquidGlassCard tilt floatSlot={2} className="flex h-full flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <p className="text-xs font-bold text-zinc-400">
                       Module Details
                     </p>
                     <span
@@ -351,8 +351,8 @@ export default function ResultsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-12 gap-6">
-            <div className="antigravity-float-1 col-span-12 rounded-[32px] border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-4">
+              <p className="text-xs font-semibold text-zinc-300">
                 Total Scaled Score
               </p>
               <p className="mt-3 text-5xl font-extrabold tracking-tight">
@@ -364,7 +364,7 @@ export default function ResultsPage() {
             <div className="col-span-12 md:col-span-4">
               <LiquidGlassCard tilt floatSlot={2} className="h-full">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-xs font-bold text-zinc-400">
                     Reading &amp; Writing
                   </p>
                   <span
@@ -388,7 +388,7 @@ export default function ResultsPage() {
             <div className="col-span-12 md:col-span-4">
               <LiquidGlassCard tilt floatSlot={3} className="h-full">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-xs font-bold text-zinc-400">
                     Math
                   </p>
                   <span
@@ -433,10 +433,10 @@ export default function ResultsPage() {
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {(isFullMockType || attempt.singleModuleSection === "RW") && (
                 <div className={cn(
-                  "rounded-[20px] border border-white/10 bg-zinc-950/70 p-4",
+                  "rounded-xl border border-white/10 bg-zinc-950/70 p-4",
                   attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
                 )}>
-                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-xs font-bold text-zinc-400">
                     Reading &amp; Writing Routing
                   </p>
                   <p className="mt-2 text-sm font-semibold text-zinc-200">
@@ -458,10 +458,10 @@ export default function ResultsPage() {
 
               {(isFullMockType || attempt.singleModuleSection === "MATH") && (
                 <div className={cn(
-                  "rounded-[20px] border border-white/10 bg-zinc-950/70 p-4",
+                  "rounded-xl border border-white/10 bg-zinc-950/70 p-4",
                   attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
                 )}>
-                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-xs font-bold text-zinc-400">
                     Math Routing
                   </p>
                   <p className="mt-2 text-sm font-semibold text-zinc-200">
@@ -533,7 +533,7 @@ export default function ResultsPage() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-white/10 text-xs font-semibold uppercase text-zinc-400">
+                <tr className="border-b border-white/10 text-xs font-semibold text-zinc-400">
                   <th className="py-2.5 pr-4">#</th>
                   <th className="py-2.5 pr-4">Section / Module</th>
                   <th className="py-2.5 pr-4">Domain &amp; Skill</th>
@@ -694,7 +694,7 @@ export default function ResultsPage() {
               </div>
 
               <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-zinc-200">
-                <p className="mb-1 text-xs font-bold uppercase tracking-wider text-white">
+                <p className="mb-1 text-xs font-bold text-white">
                   Step-by-Step Explanation
                 </p>
                 <MathMarkdown content={selectedRow.question.explanation} />

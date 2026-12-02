@@ -104,7 +104,7 @@ export default function AdminUsersPage() {
           </div>
         )}
 
-        <div className="liquid-glass rounded-[28px] p-6 space-y-4">
+        <div className="liquid-glass rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
               <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-zinc-500" />
@@ -156,7 +156,7 @@ export default function AdminUsersPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+                  <tr className="border-b border-white/10 text-xs text-zinc-400">
                     <th className="py-2 pr-3">User</th>
                     <th className="py-2 pr-3">Role / Tier</th>
                     <th className="py-2 pr-3">Verification</th>

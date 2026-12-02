@@ -545,7 +545,7 @@ export default function PracticeSessionPage() {
                               updateCurrentAnswer({ selectedAnswer: opt.label });
                             }}
                             className={cn(
-                              "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-all",
+                              "flex flex-1 items-start gap-3 rounded-xl border p-3.5 text-left transition-colors",
                               isSelected
                                 ? "border-white bg-white/5 ring-2 ring-white/20"
                                 : "border-white/15 bg-zinc-950 hover:border-white/25 hover:bg-white/5",

@@ -748,7 +748,7 @@ export default function AdminPage() {
               )}
 
               <div className="rounded-lg border border-white/10 p-4 text-sm">
-                <p className="mb-1 text-[11px] font-bold uppercase text-zinc-500">
+                <p className="mb-1 text-[11px] font-bold text-zinc-500">
                   Prompt
                 </p>
                 <MathMarkdown content={qPrompt || "*Prompt preview will appear here...*"} />
@@ -774,7 +774,7 @@ export default function AdminPage() {
               )}
 
               <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm">
-                <p className="mb-1 text-[11px] font-bold uppercase text-white">
+                <p className="mb-1 text-[11px] font-bold text-white">
                   Explanation Preview
                 </p>
                 <MathMarkdown
@@ -893,7 +893,7 @@ export default function AdminPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-zinc-400 uppercase">
+                  <tr className="border-b border-white/10 text-zinc-400">
                     <th className="py-2 pr-4">Section</th>
                     <th className="py-2 pr-4">Domain / Skill</th>
                     <th className="py-2 pr-4">Assignment</th>

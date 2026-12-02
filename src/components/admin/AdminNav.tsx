@@ -27,7 +27,7 @@ export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <div className="liquid-glass rounded-[24px] p-2">
+    <div className="liquid-glass rounded-2xl p-2">
       <nav className="flex flex-wrap items-center gap-1.5" aria-label="Admin sections">
         {ADMIN_TABS.map((tab) => {
           const Icon = tab.icon;

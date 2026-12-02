@@ -68,7 +68,7 @@ export function ZoomableDiagram({
           }}
         >
           <div className="flex items-center justify-between border-b border-zinc-800 bg-white px-5 py-3 text-black">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+            <span className="text-xs font-bold text-zinc-600">
               Diagram Viewer ({Math.round(scale * 100)}%)
             </span>
             <div className="flex items-center gap-2">

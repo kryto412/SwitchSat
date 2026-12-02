@@ -90,7 +90,7 @@ function RealVsEstimate() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+            <tr className="border-b border-white/10 text-xs text-zinc-400">
               <th className="py-2 pr-3">Real score band</th>
               <th className="py-2 pr-3 text-right">Count</th>
               <th className="py-2 pr-3 text-right">Mean error</th>
@@ -114,7 +114,7 @@ function RealVsEstimate() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+            <tr className="border-b border-white/10 text-xs text-zinc-400">
               <th className="py-2 pr-3">Student</th>
               <th className="py-2 pr-3">Test date</th>
               <th className="py-2 pr-3 text-right">Real</th>
@@ -194,11 +194,11 @@ export default function AdminCalibrationPage() {
         </div>
 
         {view === "real" ? (
-          <div className="liquid-glass rounded-[28px] p-6">
+          <div className="liquid-glass rounded-2xl p-6">
             <RealVsEstimate />
           </div>
         ) : (
-        <div className="liquid-glass rounded-[28px] p-6 space-y-4">
+        <div className="liquid-glass rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={section}
@@ -234,7 +234,7 @@ export default function AdminCalibrationPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 text-xs uppercase text-zinc-400">
+                  <tr className="border-b border-white/10 text-xs text-zinc-400">
                     <th className="py-2 pr-3">Section</th>
                     <th className="py-2 pr-3">Skill</th>
                     <th className="py-2 pr-3">Tagged Diff</th>

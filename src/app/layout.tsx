@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "glisse/styles.css";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
@@ -44,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <body className="min-h-screen bg-black font-sans text-white">
         <Providers>{children}</Providers>
       </body>

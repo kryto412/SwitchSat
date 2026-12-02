@@ -488,7 +488,7 @@ function PracticeBuilderInner() {
                 {/* Skills */}
                 <div className="mt-6 border-t border-white/10 pt-5">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <p className="text-xs font-bold text-zinc-400">
                       Skills{" "}
                       <span className="font-normal normal-case text-zinc-400">
                         (Optional — leave unselected for all skills in selected domains)
@@ -582,7 +582,7 @@ function PracticeBuilderInner() {
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <span className="text-xs font-bold text-zinc-400">
                     Question Pool
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -617,7 +617,7 @@ function PracticeBuilderInner() {
               <LiquidGlassCard tilt floatSlot={1} className="flex h-full flex-col justify-between space-y-6">
                 <div className="space-y-6">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <p className="text-xs font-bold text-zinc-400">
                       Session Builder
                     </p>
                     <p className="mt-2 text-4xl font-bold tracking-tight text-white">
@@ -632,7 +632,7 @@ function PracticeBuilderInner() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <label className="block text-xs font-bold text-zinc-400">
                       Question Count
                     </label>
                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -657,7 +657,7 @@ function PracticeBuilderInner() {
                     </div>
                   </div>
 
-                  <div className="rounded-[20px] border border-white/10 bg-zinc-950/70 p-4">
+                  <div className="rounded-xl border border-white/10 bg-zinc-950/70 p-4">
                     <label className="flex cursor-pointer items-center gap-3">
                       <input
                         type="checkbox"
@@ -721,7 +721,7 @@ function PracticeBuilderInner() {
                     type="button"
                     onClick={() => setSectionTestFormat("FULL_SECTION")}
                     className={cn(
-                      "spring-card relative rounded-[22px] border p-5 text-left transition-all",
+                      "spring-card relative rounded-xl border p-5 text-left transition-colors",
                       sectionTestFormat === "FULL_SECTION"
                         ? "border-white bg-white text-black shadow-lg ring-2 ring-white/30"
                         : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
@@ -733,7 +733,7 @@ function PracticeBuilderInner() {
                       </span>
                       <span
                         className={cn(
-                          "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                          "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
                           sectionTestFormat === "FULL_SECTION"
                             ? "bg-white text-black"
                             : "bg-white/10 text-white"
@@ -772,7 +772,7 @@ function PracticeBuilderInner() {
                     type="button"
                     onClick={() => setSectionTestFormat("SINGLE_MODULE")}
                     className={cn(
-                      "spring-card relative rounded-[22px] border p-5 text-left transition-all",
+                      "spring-card relative rounded-xl border p-5 text-left transition-colors",
                       sectionTestFormat === "SINGLE_MODULE"
                         ? "border-white bg-white text-black shadow-lg ring-2 ring-white/30"
                         : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
@@ -784,7 +784,7 @@ function PracticeBuilderInner() {
                       </span>
                       <span
                         className={cn(
-                          "rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide",
+                          "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
                           sectionTestFormat === "SINGLE_MODULE"
                             ? "bg-white text-black"
                             : "bg-white/10 text-white"
@@ -859,7 +859,7 @@ function PracticeBuilderInner() {
                             type="button"
                             onClick={() => setModuleTier(opt.tier)}
                             className={cn(
-                              "spring-card rounded-[20px] border p-4 text-left transition-all",
+                              "spring-card rounded-xl border p-4 text-left transition-colors",
                               active
                                 ? "border-white bg-white text-black shadow-md ring-2 ring-white/20"
                                 : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
@@ -880,7 +880,7 @@ function PracticeBuilderInner() {
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-[20px] border border-white/10 bg-white/5 p-4 text-xs text-white">
+                  <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-white">
                     <p className="font-bold flex items-center gap-1.5 text-white">
                       <Sparkles className="h-4 w-4 text-white" />
                       Automatic Multi-Stage Adaptive Engine Active
@@ -896,7 +896,7 @@ function PracticeBuilderInner() {
             <div className="col-span-12 lg:col-span-4">
               <LiquidGlassCard tilt floatSlot={1} className="flex h-full flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <p className="text-xs font-bold text-zinc-400">
                     Exam Atmosphere
                   </p>
                   <div className="space-y-2.5">
@@ -919,7 +919,7 @@ function PracticeBuilderInner() {
                         type="button"
                         onClick={() => setModuleExamMode(m.mode)}
                         className={cn(
-                          "flex w-full items-center gap-3 rounded-[20px] border p-3.5 text-left transition-all",
+                          "flex w-full items-center gap-3 rounded-xl border p-3.5 text-left transition-colors",
                           moduleExamMode === m.mode
                             ? "border-white bg-white/5 text-white"
                             : "border-white/10 bg-zinc-950/70 text-zinc-300 hover:bg-white/10"
@@ -964,7 +964,7 @@ function PracticeBuilderInner() {
                 <div className="col-span-12 lg:col-span-8">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-white" />
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <p className="text-xs font-bold text-zinc-400">
                       Mode
                     </p>
                   </div>
@@ -996,7 +996,7 @@ function PracticeBuilderInner() {
                           type="button"
                           onClick={() => setMockMode(opt.mode)}
                           className={cn(
-                            "spring-card relative rounded-[20px] border p-4 text-left transition-all",
+                            "spring-card relative rounded-xl border p-4 text-left transition-colors",
                             active
                               ? "border-white bg-white text-black shadow-md"
                               : "border-white/10 bg-zinc-950/75 text-zinc-200 hover:bg-white/10"
@@ -1042,7 +1042,7 @@ function PracticeBuilderInner() {
                           type="button"
                           onClick={() => setFixedTier(t.id)}
                           className={cn(
-                            "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                            "rounded-full px-4 py-1.5 text-xs font-bold transition-colors",
                             fixedTier === t.id
                               ? "bg-white text-black shadow-sm"
                               : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
@@ -1064,7 +1064,7 @@ function PracticeBuilderInner() {
                             type="button"
                             onClick={() => setCustomLevel(lvl)}
                             className={cn(
-                              "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                              "rounded-full px-4 py-1.5 text-xs font-bold transition-colors",
                               customLevel === lvl
                                 ? "bg-white text-black shadow-sm"
                                 : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
@@ -1095,7 +1095,7 @@ function PracticeBuilderInner() {
                     <div className="mt-4 flex flex-wrap items-center gap-3">
                       <label
                         htmlFor="mock-test-select"
-                        className="text-xs font-bold uppercase tracking-wider text-zinc-400"
+                        className="text-xs font-bold text-zinc-400"
                       >
                         Test
                       </label>
@@ -1129,7 +1129,7 @@ function PracticeBuilderInner() {
                 <div className="col-span-12 lg:col-span-4">
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-white" />
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                    <p className="text-xs font-bold text-zinc-400">
                       Exam Atmosphere
                     </p>
                   </div>
@@ -1153,7 +1153,7 @@ function PracticeBuilderInner() {
                         type="button"
                         onClick={() => setMockExamMode(m.mode)}
                         className={cn(
-                          "flex w-full items-center gap-3 rounded-[20px] border p-3 text-left transition-all",
+                          "flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors",
                           mockExamMode === m.mode
                             ? "border-white bg-white/5 text-white"
                             : "border-white/10 bg-zinc-950/70 text-zinc-300 hover:bg-white/10"
@@ -1184,7 +1184,7 @@ function PracticeBuilderInner() {
                       type="button"
                       onClick={() => setExamCategoryFilter(tab.id)}
                       className={cn(
-                        "rounded-full px-4 py-1.5 text-xs font-bold transition-all",
+                        "rounded-full px-4 py-1.5 text-xs font-bold transition-colors",
                         active
                           ? "bg-white text-black shadow-sm"
                           : "bg-zinc-950/80 text-zinc-300 hover:bg-white/10"
