@@ -93,8 +93,9 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 ### Before deploying
 
 1. **Create the `Feedback` table** in the production Neon database: `npx prisma db push` (adds one empty table). The owner has not approved this yet. Until it exists, sending a report fails.
-2. **Check the database has the realistic-mocks columns** (`scoreKind`, `scoreCurveVersion`, `customDifficulty`, `rwModule1QuestionIdsJson`, `mathModule1QuestionIdsJson`, `RealSatScore`). This was unverified on 2026-12-01 (see `memory.md` §7), and `main` already contains code that uses them.
-3. Every write to the production database needs the owner's explicit OK.
+2. Every write to the production database needs the owner's explicit OK.
+
+**Database check (2026-12-02, read-only):** the live database matches the Prisma schema except for the missing `Feedback` table. The realistic-mocks columns and the `RealSatScore` table are present.
 
 ## Changes on 2026-12-02 (PR #1)
 
