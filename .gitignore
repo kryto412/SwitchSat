@@ -38,3 +38,7 @@ data/exam-pdfs/
 
 # Rescore backups
 rescore-backup-*.json
+
+# Local data from the question repair scripts
+data/math-q-*.json
+*-backup-*.json

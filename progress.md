@@ -148,3 +148,43 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Visually check the dashboard with data, the results page and the exam player in the dark theme.
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.
 - `memory.md` §7 lists older open items (ESLint config, manual end-to-end pass of realistic mocks).
+
+## 2026-12-05: Broken November 2026 questions
+- Cause found: the PDF importer treated the word "A" (as in "A student…") as answer choice A, so the passage and question ended up inside choice A. Done.
+- Wrote `scripts/repair-exam-splits.ts` (dry run by default, backup before `--apply`, IDs and answers unchanged) with `src/lib/exam-repair.ts`, `src/lib/exam-pdf-parse.ts` and tests (150 passing). Dry run proposes fixes for the broken questions in Forms A-D. Done.
+- Database not yet changed; waiting for the owner's OK. Partly done.
+- Found separately: about 1,200 published question-bank math questions have blank answer choices (equations lost on import), including some in SwitchPrep realistic mocks. Not fixed.
+
+**Next:** apply the repair after OK and check the question in the browser; decide how to handle the blank math questions; do not re-run `import-exam-pdfs.ts` (it deletes and recreates the questions).
+- Dry run finished: 60 questions to fix (broken splits, page headings stuck to text, two misread answer keys in Form C: Math M1 Q12 and Q13). All other stored answers match the PDF keys. Added a warning to `import-exam-pdfs.ts`. Done.
+
+**Next:** run `npx tsx scripts/repair-exam-splits.ts --apply` after the owner's OK, verify in the browser, then commit.
+- Applied the repair to the live database after the owner's OK: 60 questions updated; backup in `nov2026-split-backup-2026-12-04T22-15-11-740Z.json` (do not commit). Re-run proposes 0 changes, no NOV question is flagged, all 392 answers match the PDF keys. Rendering checked through `MathMarkdown`, not clicked through in the browser. Done.
+
+**Next:** commit the repair code (not yet committed); fix the blank-choice math questions in the question bank and realistic mocks; fix garbled equations and flattened tables in the November forms.
+
+## 2026-12-05: Blank math questions (investigation only)
+- Cause: in the question bank PDF exports, numbers and equations are drawn as vector shapes, not text, so the text importers dropped them. Checked by rendering the page of question 12255364. Done.
+- Scale: 1,637 of 2,095 unique math questions in the two PDFs draw math this way; 377 math questions also have images that were never imported. In the database 1,225 math multiple-choice questions have blank choices (1,088 bank, 137 across the five realistic mocks), none answered by users yet; typed-answer math prompts are affected too. Done.
+- Feasibility: the glyph shapes repeat heavily (a coarse signature gives about 300 shapes; about 160 cover 99.5% in a 650-page sample; collisions not yet checked). Done.
+- No code or database changes.
+
+**Next:** owner picks a repair: page-crop images, decoding shapes into text math, or hiding the broken questions meanwhile.
+- Mapped database rows to PDF questions by contentHash (over 99% matched). Damaged math: 1,694 of 1,783 bank rows and 319 of 330 realistic-mock rows (shape-drawn math, missing figures or blank choices). Reading and Writing: 1 row. Done.
+- 83 typed-answer rows have a letter as the answer key (for example "A" where the PDF answer is drawn as shapes), so they are graded wrong; none answered yet. Done.
+- Hiding check: practice only serves status PUBLISHED bank rows; students cannot start unpublished exams.
+
+**Next:** owner's OK to hide (unpublish the 5 SP-MOCK exams, set damaged bank math rows to DRAFT, with backup); then repair by page-crop images and republish. The November repair code is still uncommitted.
+- Hid the damaged math after the owner's OK (live database): 1,697 bank math questions set to DRAFT and the 5 SP-MOCK exams unpublished. Nothing deleted; undo list in `hide-math-backup-2026-12-04T23-18-58-732Z.json` (do not commit). 86 bank math questions stay visible (spot-checked intact). One in-progress SP-MOCK-01 attempt is affected until republished. Checked the signed-out practice page locally; signed-in mock list not checked. Done.
+
+**Next:** repair hidden questions (page-crop images recommended), then republish; commit the November repair code.
+
+## 2026-12-05: Math repair with images cut from the PDF
+- Checked the old images in public/uploads/math: some include the rationale (shows the answer) and they are live. Done.
+- scripts/crop-math-images.py + compress-math-images.mjs: 2095 answer-free question images and 2095 explanation images in public/uploads/math-q (80 MB), leak check passed on all. Sample sheet checked. Done.
+- MathMarkdown shows an image line (own uploads only); mistakes list shows a short note instead. Checked locally light/dark and phone width with a temporary page (removed). tsc clean, 155 tests pass. Done.
+- scripts/apply-math-images.ts dry run: 2024 rows to repair, 13 typed rows become multiple choice, 179 answer keys change (comma lists were graded as one string; defaulted letters), 70 derived typed keys checked by eye, 0 unresolved, 3 hand-written mock rows left as they are. Nothing written to the database. Done.
+- Not checked: the signed-in exam player with a repaired question (needs the database write).
+
+**Next:** after the owner's OK: commit on a branch, remove public/uploads/math, deploy, run --apply, test in the exam player, run --publish.
+- Added guards to apply-math-images.ts: every multiple-choice key must match the PDF, and publishing refuses any unrepaired bank or mock row. Dry run again: 2024 updates, 0 unresolved; the 99 comma-to-pipe keys looked right. Done.
