@@ -1,3 +1,5 @@
+// WARNING: do not re-run on a live database. It splits choices at the first "A" (the bug repaired by
+// scripts/repair-exam-splits.ts) and deletes and recreates the questions, which orphans saved answers.
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
