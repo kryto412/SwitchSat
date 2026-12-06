@@ -42,3 +42,7 @@ rescore-backup-*.json
 # Local data from the question repair scripts
 data/math-q-*.json
 *-backup-*.json
+
+# December import data and undo files
+data/december-*.json
+december-import-undo-*.json

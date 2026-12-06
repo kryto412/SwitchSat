@@ -197,3 +197,13 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Not done: click through exam player, practice, review, results and mistakes with a repaired question (needs admin sign-in).
 
 **Next:** sign in as admin in the preview pane, click through, then `--publish`; ask the owner to merge PR 4; optional dry-run rescore of past attempts.
+
+## 2026-12-06: December 2026 question books (English and Math)
+- Read both PDFs (292 English, 282 Math, each in 3 layouts; used layout 1). Correct answer = green box; cross-checked against layout 2: all 558 choice and typed answers agree (16 stacked-fraction answers only had their top number compared). Done.
+- Questions with graphs, tables, stacked fractions or labels (216) are PNG crops in public/uploads/dec with the green box repainted (no green pixels left); the other 358 are text with real superscripts rebuilt as KaTeX. Done.
+- Wrote scripts/extract-december-pdfs.py, check-december-answers.py, import-december.ts, src/lib/december.ts, a practice-page tab, 8 tests (163 pass). Done.
+- Ran `import-december.ts --apply` on the live database: 574 new bank questions as DRAFT (hidden), plus exam DEC-2026-1 (unpublished) with 147 copies in 6 adaptive modules. Nothing existing changed. Undo file `december-import-undo-2026-12-06T11-50-25-626Z.json` (do not commit). Done.
+- Difficulty is an estimate (thirds by length; the books carry none); explanations say only the correct answer (the books have none); skills are guessed from wording. Mock is not counted as a score estimate.
+- Not done: commit, deploy (the new images are not live yet), check as admin, publish.
+
+**Next:** with the owner's OK: commit and deploy, check the mock and sample bank questions as admin, then `import-december.ts --publish`.
