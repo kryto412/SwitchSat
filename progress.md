@@ -207,3 +207,5 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Not done: commit, deploy (the new images are not live yet), check as admin, publish.
 
 **Next:** with the owner's OK: commit and deploy, check the mock and sample bank questions as admin, then `import-december.ts --publish`.
+- Committed on branch december-2026 (stacked on math-image-repair, no PR yet) and deployed to Vercel production. All 216 December images return 200. Done.
+- Not done: check the mock and sample bank questions as admin; `import-december.ts --publish`; PRs 4 and december-2026 unmerged.
