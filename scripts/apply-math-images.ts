@@ -82,7 +82,8 @@ async function main() {
       questionType = "MCQ";
       // The buttons only say "Choice A", so the key must be confirmed by the PDF.
       const printed = /^[A-D]$/.test(entry.typedKeys[0] ?? "") ? entry.typedKeys[0] : undefined;
-      const explained = row.explanation.match(/^Choice ([A-D]) is correct/)?.[1];
+      // After --apply the explanation is an image, so a repaired row keeps the key that was confirmed then.
+      const explained = IMAGE_LINE.test(row.promptText) ? row.correctAnswer : row.explanation.match(/^Choice ([A-D]) is correct/)?.[1];
       const confirmed = printed ?? explained ?? null;
       // Rows imported as typed answers had no "Correct Answer" line, so their stored key was defaulted.
       key = row.questionType === "SPR" || confirmed === row.correctAnswer ? confirmed : null;

@@ -188,3 +188,12 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 
 **Next:** after the owner's OK: commit on a branch, remove public/uploads/math, deploy, run --apply, test in the exam player, run --publish.
 - Added guards to apply-math-images.ts: every multiple-choice key must match the PDF, and publishing refuses any unrepaired bank or mock row. Dry run again: 2024 updates, 0 unresolved; the 99 comma-to-pipe keys looked right. Done.
+
+## 2026-12-06: Math repair published to the server (questions still hidden)
+- Branch math-image-repair, PR 4 opened; old public/uploads/math removed. Done.
+- Deployed to Vercel production (first two attempts failed with "fetch failed", third worked). All 4048 new image links return 200 image/png; old image link returns 404. Done.
+- Ran `apply-math-images.ts --apply` on the live database: 2024 questions repaired, backup `math-image-backup-2026-12-06T10-56-42-868Z.json` (do not commit). Re-run shows 0 changes. Questions and SP-MOCK exams are still hidden. Done.
+- Fixed the script so a repaired multiple-choice row keeps its confirmed key on re-run (needed for --publish); not yet deployed (script only). Done.
+- Not done: click through exam player, practice, review, results and mistakes with a repaired question (needs admin sign-in).
+
+**Next:** sign in as admin in the preview pane, click through, then `--publish`; ask the owner to merge PR 4; optional dry-run rescore of past attempts.
