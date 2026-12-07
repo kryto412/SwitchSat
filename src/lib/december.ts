@@ -63,18 +63,42 @@ export function words(text: string): number {
 }
 
 /** Splits an English stem into the passage and the question sentence the PDF merges together. */
-export function splitPassagePrompt(stem: string): { passage: string | null; prompt: string } {
-  const sentences = stem.split(/(?<=[.?!:])\s+(?=[A-Z“"‘'])/);
-  const isQuestion = (s: string) => /^(Which|What|Based on|According to|The student|How|Why|Given|Complete)\b/.test(s) && /[?:]$/.test(s.trim());
-  const last = sentences.length - 1;
-  const at = [0, last].find((i) => isQuestion(sentences[i]) && sentences.length > 1);
-  if (at !== undefined) {
-    const prompt = sentences[at];
-    const rest = sentences.filter((_, i) => i !== at).join(" ");
-    return { passage: rest || null, prompt };
+const QUESTION = /(?:Which (?:choice|quotation|finding|statement|of the following)|What (?:is|does|can|was)|Based on the texts?|According to the text|How (?:does|would|do))[^?]*\?/g;
+
+/** Notes the PDF prints as "• a • b" become a markdown list. */
+function bullets(text: string): string {
+  // The goal sentence after the last note is its own paragraph, not part of that note.
+  return text.replace(/\s*•\s*/g, "\n- ").replace(/\s+(The student wants to )/, "\n$1").trim();
+}
+
+const FUNCTION_WORDS = /^(is|are|was|were|has|have|had|been|be|being|and|but|or|yet|so|such|as|thus|its|it’s|it's|their|they’re|there|whose|who|whom|which|that|to)$/i;
+
+/** Choices that are forms of one word or short grammar words: a Standard English question. */
+export function looksLikeGrammar(choices: string[]): boolean {
+  if (choices.length !== 4) return false;
+  const heads = choices.map((c) => c.toLowerCase().replace(/^(a|an|the|to)\s+/, "").split(/\s+/)[0] ?? "");
+  const prefixes = heads.map((h) => h.slice(0, 4)).filter((r) => r.length >= 3);
+  const sameRoot = prefixes.some((r) => heads.filter((h) => h.startsWith(r)).length >= 3);
+  const allFunction = choices.every((c) => c.split(/\s+/).length <= 3 && c.split(/\s+/).some((w) => FUNCTION_WORDS.test(w)));
+  return sameRoot || allFunction;
+}
+
+/** Splits an English stem into the passage and the question the PDF merges into it. */
+export function splitPassagePrompt(stem: string, choices: Record<string, string> = {}): { passage: string | null; prompt: string } {
+  const found = [...stem.matchAll(QUESTION)];
+  if (found.length) {
+    const m = found[found.length - 1];
+    const passage = (stem.slice(0, m.index) + " " + stem.slice(m.index! + m[0].length)).replace(/\s+/g, " ").trim();
+    return { passage: passage ? bullets(passage) : null, prompt: m[0].trim() };
   }
-  if (sentences.length === 1 && isQuestion(stem)) return { passage: null, prompt: stem };
-  return { passage: stem, prompt: DEFAULT_RW_PROMPT };
+  const options = Object.values(choices);
+  if (looksLikeGrammar(options)) {
+    return { passage: bullets(stem), prompt: "Which choice completes the text so that it conforms to the conventions of Standard English?" };
+  }
+  if (options.length && options.every((o) => /^[a-z]/.test(o) && words(o) >= 8)) {
+    return { passage: bullets(stem), prompt: "Which choice most logically completes the text?" };
+  }
+  return { passage: bullets(stem), prompt: DEFAULT_RW_PROMPT };
 }
 
 export function rwSkill(stem: string, choices: Record<string, string>): string {
@@ -95,6 +119,7 @@ export function rwSkill(stem: string, choices: Record<string, string>): string {
   if (/most logically completes the text|most likely agree|suggests that|can be inferred|infer/.test(lower)) return "Inferences";
   if (/function|purpose of|overall structure|primarily serves/.test(lower)) return "Text Structure and Purpose";
   if (/main idea|central|according to the text|mainly about|best states the main/.test(lower)) return "Central Ideas and Details";
+  if (!/\?/.test(stem) && looksLikeGrammar(options)) return "Form, Structure, and Sense";
   if (/___/.test(stem) && words(stem) < 60 && !/\?/.test(stem)) return "Words in Context";
   if (/most logical and precise|most nearly mean|as used in the text/.test(lower)) return "Words in Context";
   return "Central Ideas and Details";
@@ -163,7 +188,7 @@ export function toRow(q: ParsedDecember): DecemberRow | { key: string; error: st
   const optionsJson = q.qtype === "MCQ" ? JSON.stringify(["A", "B", "C", "D"].map((label) => ({ label, text: choices[label] ?? "" }))) : null;
   if (q.section === "RW") {
     const skill = rwSkill(stem, choices);
-    const { passage, prompt } = splitPassagePrompt(stem);
+    const { passage, prompt } = splitPassagePrompt(stem, choices);
     return { ...base, domain: RW_DOMAIN[skill], skill, passageText: passage, promptText: prompt, optionsJson, weight: words(stem) };
   }
   const skill = mathSkill(q.label, stem);

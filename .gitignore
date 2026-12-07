@@ -45,4 +45,4 @@ data/math-q-*.json
 
 # December import data and undo files
 data/december-*.json
-december-import-undo-*.json
+december-import-*.json

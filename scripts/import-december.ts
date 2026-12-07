@@ -107,6 +107,25 @@ async function main() {
       const q = await prisma.question.updateMany({ where: { id: { in: undo.bankIds }, status: "DRAFT" }, data: { status: "PUBLISHED" } });
       const e = await prisma.exam.updateMany({ where: { id: undo.examId }, data: { isPublished: true } });
       console.log(`Published ${q.count} bank questions and ${e.count} exam.`);
+    } else if (process.argv.includes("--reset")) {
+      // Removes exactly what the latest --apply inserted, only if nobody has used it yet.
+      const files = fs.readdirSync(".").filter((f) => f.startsWith(UNDO_PREFIX)).sort();
+      if (!files.length) throw new Error("No undo file; nothing to reset.");
+      const undo = JSON.parse(fs.readFileSync(files[files.length - 1], "utf8"));
+      const ids: string[] = [...undo.bankIds, ...undo.mockIds];
+      const answers = await prisma.userAnswer.count({ where: { questionId: { in: ids } } });
+      const attempts = await prisma.testAttempt.count({ where: { examId: undo.examId } });
+      const published = await prisma.question.count({ where: { id: { in: undo.bankIds }, status: "PUBLISHED" } });
+      const drills = await prisma.practiceDrillSession.findMany({ select: { questionIdsJson: true } });
+      const inDrills = drills.filter((d) => ids.some((id) => d.questionIdsJson.includes(id))).length;
+      console.log({ undoFile: files[files.length - 1], answers, attempts, published, inDrills });
+      if (answers || attempts || published || inDrills) throw new Error("Not resetting: December rows are in use or published.");
+      await prisma.$transaction([
+        prisma.question.deleteMany({ where: { id: { in: ids } } }),
+        prisma.exam.deleteMany({ where: { id: undo.examId, formCode: FORM_CODE } }),
+      ]);
+      fs.renameSync(files[files.length - 1], files[files.length - 1].replace(UNDO_PREFIX, "december-import-reset-"));
+      console.log(`Reset: removed ${ids.length} questions and exam ${FORM_CODE}.`);
     } else console.log("Dry run: nothing written.");
   } finally {
     await prisma.$disconnect();

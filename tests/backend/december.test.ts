@@ -12,6 +12,13 @@ describe("splitPassagePrompt", () => {
     expect(r.passage).toContain("___");
     expect(r.prompt).toMatch(/^Which choice completes the text/);
   });
+  it("lists notes and keeps the student's goal as its own line", () => {
+    const r = splitPassagePrompt(
+      "Notes: • Parks help. • Cities vary. The student wants to generalize. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    );
+    expect(r.passage).toBe("Notes:\n- Parks help.\n- Cities vary.\nThe student wants to generalize.");
+    expect(r.prompt).toMatch(/^Which choice most effectively/);
+  });
 });
 
 describe("classification", () => {

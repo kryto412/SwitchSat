@@ -133,6 +133,7 @@ FILL = (228, 244, 231)        # green inside of the answer box
 PLAIN_BORDER = (190, 216, 225)  # frame of the other choices
 LABEL_SELECTED = (19, 60, 36)   # dark green "B)" letter of the answer box
 LABEL_PLAIN = (17, 86, 106)     # teal letter of the other choices
+BODY_PLAIN = (20, 44, 54)       # text of the other choices
 
 
 def _on_line(p, a, b, tol=7):
@@ -155,11 +156,15 @@ def recolor(pix, rect):
                 pix.set_pixel(x, y, (255, 255, 255))
                 continue
             done = False
-            for src, dst in ((BORDER, PLAIN_BORDER), (LABEL_SELECTED, LABEL_PLAIN)):
+            # The letter keeps the teal of other letters; the choice text gets the normal text colour.
+            text_dst = LABEL_PLAIN if x < x0 + int(26 * SCALE) else BODY_PLAIN
+            for src, dst in ((BORDER, PLAIN_BORDER), (LABEL_SELECTED, text_dst)):
                 for end in ((255, 255, 255), FILL):
                     t = _on_line(p, src, end)
                     if t is not None:
-                        pix.set_pixel(x, y, tuple(round(dst[i] + t * (255 - dst[i])) for i in range(3)))
+                        # The green frame is 0.8 pt wide and the others 0.5 pt, so the frame is also lightened.
+                        weight = 0.6 if src == BORDER else 1.0
+                        pix.set_pixel(x, y, tuple(round(255 - (255 - (dst[i] + t * (255 - dst[i]))) * weight) for i in range(3)))
                         done = True
                         break
                 if done:
@@ -302,7 +307,7 @@ def main():
                     flags["answer"].append(q["key"])
             q.update({"qtype": qtype, "correct": correct, "reasons": reasons})
             stem_all = " ".join(r["text"] for r in stem_rows)
-            figure = ("grid" in reasons) or (section == "RW" and ("tiny" in reasons or bool(RW_FIGURE.search(stem_all)))) or (section == "MATH" and (bool(reasons) or bool(FIGURE_WORDS.search(stem_all))))
+            figure = ("grid" in reasons) or (section == "RW" and ("tiny" in reasons or bool(RW_FIGURE.search(stem_all)) or "underlined" in stem_all.lower())) or (section == "MATH" and (bool(reasons) or bool(FIGURE_WORDS.search(stem_all))))
             if figure:
                 parts = [(pno, top, bottom, [g for g in greens]) for pno, top, bottom, greens in pages]
                 q["mode"] = "image"
