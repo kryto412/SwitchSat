@@ -209,3 +209,10 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 **Next:** with the owner's OK: commit and deploy, check the mock and sample bank questions as admin, then `import-december.ts --publish`.
 - Committed on branch december-2026 (stacked on math-image-repair, no PR yet) and deployed to Vercel production. All 216 December images return 200. Done.
 - Not done: check the mock and sample bank questions as admin; `import-december.ts --publish`; PRs 4 and december-2026 unmerged.
+
+## 2026-12-07: Google search
+- Checked the live site: robots.txt allows public pages, home page has title/description/OG tags, no noindex. Done.
+- Added public/sitemap.xml (home, register, login) and a Sitemap line in robots.txt; tsc clean, 163 tests pass; committed on december-2026 and deployed; sitemap returns 200. Done.
+- Opened Google Search Console in the browser pane: it needs the owner's Google sign-in. Partly done.
+
+**Next:** owner signs in to Google in the browser pane; then add the property, put the verification tag in layout.tsx, deploy, verify, submit the sitemap and request indexing.
