@@ -1,0 +1,80 @@
+name: Bug agent
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: bug-agent
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUG_AGENT_OUT: bug-agent-out
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: mkdir -p bug-agent-out
+
+      - name: Type check
+        id: tsc
+        continue-on-error: true
+        run: npx tsc --noEmit 2>&1 | tee bug-agent-out/tsc.log; exit ${PIPESTATUS[0]}
+
+      - name: Unit tests
+        id: tests
+        continue-on-error: true
+        run: npx vitest run 2>&1 | tee bug-agent-out/test.log; exit ${PIPESTATUS[0]}
+
+      - name: Live site + AI review
+        env:
+          TSC_OUTCOME: ${{ steps.tsc.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          SITE_URL: https://switchprep-sat.vercel.app
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          BUG_AGENT_KEY: ${{ secrets.BUG_AGENT_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/bug-agent.mjs run
+
+      - name: Upload encrypted report
+        uses: actions/upload-artifact@v4
+        with:
+          name: bug-agent-report
+          path: bug-agent-out/report.enc
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Update the bug-agent issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create bug-agent --color B60205 --description "Automatic bug agent report" --force
+          num=$(gh issue list --label bug-agent --state open --json number -q '.[0].number')
+          if [ -z "$num" ]; then
+            gh issue create --title "Bug agent report" --label bug-agent --body-file bug-agent-out/summary.md
+            exit 0
+          fi
+          old=$(gh issue view "$num" --json body -q .body | grep -o 'fp:[a-f0-9]*' || true)
+          new=$(grep -o 'fp:[a-f0-9]*' bug-agent-out/summary.md)
+          gh issue edit "$num" --body-file bug-agent-out/summary.md
+          if [ "$old" != "$new" ]; then
+            gh issue comment "$num" --body-file bug-agent-out/summary.md
+          fi

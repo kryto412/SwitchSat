@@ -148,3 +148,12 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Visually check the dashboard with data, the results page and the exam player in the dark theme.
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.
 - `memory.md` §7 lists older open items (ESLint config, manual end-to-end pass of realistic mocks).
+
+## 2026-12-07: Bug agent (free models) + feature ideas
+- Branch bug-agent (from main): added .github/workflows/bug-agent.yml (every 6 h + manual) and scripts/bug-agent.mjs. It runs the type check, unit tests, live-site checks (pages, sitemap, assets, 404s, security headers) and an AI code review with free OpenRouter models from allowed open makers only (no Claude, Gemini, Gemma or "stealth" models). Done.
+- Repo is public, so the full report is AES-encrypted as a run artifact; the "bug-agent" issue shows only counts. `node scripts/bug-agent.mjs latest` decrypts the newest report. Done.
+- Tested locally: tsc 0 errors, 146 tests pass, agent run + decrypt work; first real finding: missing security headers. Done.
+- Setting the BUG_AGENT_KEY / OPENROUTER_API_KEY secrets was blocked for me; owner must run them. Not committed or pushed yet. Partly done.
+- Researched similar SAT sites and listed feature ideas for the owner to pick. Done.
+
+**Next:** owner sets the two secrets; commit, push, PR to main (schedules only run from main); trigger one manual run; owner picks features.
