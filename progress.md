@@ -216,3 +216,7 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Opened Google Search Console in the browser pane: it needs the owner's Google sign-in. Partly done.
 
 **Next:** owner signs in to Google in the browser pane; then add the property, put the verification tag in layout.tsx, deploy, verify, submit the sitemap and request indexing.
+- Added an IndexNow key file in public/, deployed, and submitted home/register/login to IndexNow and Yandex: both answered 202 (accepted). Covers Bing, Yandex, Seznam, Naver; Google does not use IndexNow. Done.
+- Google Search Console still needs the owner's Google sign-in (passwords can't be entered for them). Partly done.
+
+**Next:** owner signs in to Google in the browser pane; then add property, verification tag, deploy, verify, submit sitemap, request indexing.
