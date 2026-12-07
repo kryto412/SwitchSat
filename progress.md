@@ -157,3 +157,9 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Researched similar SAT sites and listed feature ideas for the owner to pick. Done.
 
 **Next:** owner sets the two secrets; commit, push, PR to main (schedules only run from main); trigger one manual run; owner picks features.
+- Committed f55c8b1 on bug-agent. Push refused: the gh login lacks the `workflow` scope. Failed.
+
+**Next:** owner runs `gh auth refresh -h github.com -s workflow`; then push bug-agent and open the PR to main.
+- Owner added the `workflow` scope; pushed bug-agent and opened PR 5 to main. Repo secrets BUG_AGENT_KEY and OPENROUTER_API_KEY are not set yet. Done.
+
+**Next:** owner sets both secrets and merges PR 5; then run the workflow by hand once and read the report with `node scripts/bug-agent.mjs latest`.
