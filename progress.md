@@ -220,3 +220,6 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Google Search Console still needs the owner's Google sign-in (passwords can't be entered for them). Partly done.
 
 **Next:** owner signs in to Google in the browser pane; then add property, verification tag, deploy, verify, submit sitemap, request indexing.
+- Added the Google verification meta tag (layout.tsx) and the verification file public/google0c49185e1f1eec43.html; tsc clean, 163 tests pass; deployed. Both are live (file 200, tag in home page HTML). The owner's first Verify click ran before the deploy finished. Done.
+
+**Next:** owner clicks Verify again in Search Console, submits sitemap.xml, requests indexing for the home page.
