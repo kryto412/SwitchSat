@@ -223,3 +223,6 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Added the Google verification meta tag (layout.tsx) and the verification file public/google0c49185e1f1eec43.html; tsc clean, 163 tests pass; deployed. Both are live (file 200, tag in home page HTML). The owner's first Verify click ran before the deploy finished. Done.
 
 **Next:** owner clicks Verify again in Search Console, submits sitemap.xml, requests indexing for the home page.
+- Owner reports Search Console verification, sitemap submission and indexing request done (not checked by me). Done.
+
+**Next:** check in a week that "SwitchPrep SAT" shows up in Google; still pending from earlier: admin click-through and publish of the math repair and the December import, merge PR 4 and december-2026.
