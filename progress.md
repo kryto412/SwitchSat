@@ -226,3 +226,18 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Owner reports Search Console verification, sitemap submission and indexing request done (not checked by me). Done.
 
 **Next:** check in a week that "SwitchPrep SAT" shows up in Google; still pending from earlier: admin click-through and publish of the math repair and the December import, merge PR 4 and december-2026.
+- Set the BUG_AGENT_KEY secret (matches .env.local), merged PR 5 into main (1513e48). Done.
+- First manual run succeeded (all steps green); issue 6 created; `node scripts/bug-agent.mjs latest` decrypted the report: only finding is missing security headers. AI review skipped (no OPENROUTER_API_KEY yet). Done.
+
+**Next:** owner adds OPENROUTER_API_KEY; then fix the security headers in next.config.ts; owner picks features from the list.
+
+## 2026-12-07: Security headers (bug agent finding)
+- Added nosniff, X-Frame-Options SAMEORIGIN, CSP frame-ancestors 'self' and Referrer-Policy in next.config.ts on branch security-headers. Done.
+- tsc 0 errors, build OK, 146 tests pass; local dev server sends all four headers on /, /login, /api/health, /brand/icon; home renders, no console errors. Done.
+- Committed and opened PR 7 to main. Not deployed: production runs the unmerged december-2026 branch, so deploying from main would remove the December work. Partly done.
+
+**Next:** with the owner's OK, cherry-pick the fix onto december-2026, deploy with the Vercel CLI, and confirm the headers on the live site (the bug agent's next run should show 0 findings).
+- Cherry-picked the fix onto december-2026 (d71ee44, pushed); tsc 0 errors, build OK, 164 tests pass. Deployed with the Vercel CLI to production (dpl_637oo3FFE1hRKNPas5U6qevroZRE, Ready, aliased to switchprep-sat.vercel.app). Done.
+- Live check: /, /login, /api/health send all four headers; December image, Google verification file and sitemap still 200. Bug agent run 47798665315: no problems found; issue 6 updated. Done.
+
+**Next:** owner adds OPENROUTER_API_KEY to turn on the AI review; merge PR 7 (and later december-2026) into main; owner picks features from the list.
