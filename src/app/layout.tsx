@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "Take adaptive Digital SAT mocks with Desmos built in, drill weak topics, and track your score.",
+  verification: { google: "YzxNL856TqCfAyW5gRC01DWTUnHO3-dNh9nc-Q7FeKQ" },
   openGraph: {
     type: "website",
     url: "https://switchprep-sat.vercel.app",

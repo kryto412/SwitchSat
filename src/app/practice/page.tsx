@@ -299,6 +299,7 @@ function PracticeBuilderInner() {
     const all = [
       { id: REALISTIC_CATEGORY, label: "SwitchPrep realistic mocks" },
       { id: "NOVEMBER_2026", label: "November 2026 SAT (forms A–D)" },
+      { id: "DECEMBER_2026", label: "December 2026 practice mock" },
       { id: "BLUEBOOK", label: "Bluebook official (4–11)" },
     ];
     return [

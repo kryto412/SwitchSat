@@ -8,3 +8,5 @@ Disallow: /exam/
 Disallow: /results/
 Disallow: /practice/
 Disallow: /mistakes/
+
+Sitemap: https://switchprep-sat.vercel.app/sitemap.xml

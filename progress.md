@@ -149,6 +149,99 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Text built from code values (for example "0 Questions") and labels stored in the database still use Title Case.
 - `memory.md` §7 lists older open items (ESLint config, manual end-to-end pass of realistic mocks).
 
+## 2026-12-05: Broken November 2026 questions
+- Cause found: the PDF importer treated the word "A" (as in "A student…") as answer choice A, so the passage and question ended up inside choice A. Done.
+- Wrote `scripts/repair-exam-splits.ts` (dry run by default, backup before `--apply`, IDs and answers unchanged) with `src/lib/exam-repair.ts`, `src/lib/exam-pdf-parse.ts` and tests (150 passing). Dry run proposes fixes for the broken questions in Forms A-D. Done.
+- Database not yet changed; waiting for the owner's OK. Partly done.
+- Found separately: about 1,200 published question-bank math questions have blank answer choices (equations lost on import), including some in SwitchPrep realistic mocks. Not fixed.
+
+**Next:** apply the repair after OK and check the question in the browser; decide how to handle the blank math questions; do not re-run `import-exam-pdfs.ts` (it deletes and recreates the questions).
+- Dry run finished: 60 questions to fix (broken splits, page headings stuck to text, two misread answer keys in Form C: Math M1 Q12 and Q13). All other stored answers match the PDF keys. Added a warning to `import-exam-pdfs.ts`. Done.
+
+**Next:** run `npx tsx scripts/repair-exam-splits.ts --apply` after the owner's OK, verify in the browser, then commit.
+- Applied the repair to the live database after the owner's OK: 60 questions updated; backup in `nov2026-split-backup-2026-12-04T22-15-11-740Z.json` (do not commit). Re-run proposes 0 changes, no NOV question is flagged, all 392 answers match the PDF keys. Rendering checked through `MathMarkdown`, not clicked through in the browser. Done.
+
+**Next:** commit the repair code (not yet committed); fix the blank-choice math questions in the question bank and realistic mocks; fix garbled equations and flattened tables in the November forms.
+
+## 2026-12-05: Blank math questions (investigation only)
+- Cause: in the question bank PDF exports, numbers and equations are drawn as vector shapes, not text, so the text importers dropped them. Checked by rendering the page of question 12255364. Done.
+- Scale: 1,637 of 2,095 unique math questions in the two PDFs draw math this way; 377 math questions also have images that were never imported. In the database 1,225 math multiple-choice questions have blank choices (1,088 bank, 137 across the five realistic mocks), none answered by users yet; typed-answer math prompts are affected too. Done.
+- Feasibility: the glyph shapes repeat heavily (a coarse signature gives about 300 shapes; about 160 cover 99.5% in a 650-page sample; collisions not yet checked). Done.
+- No code or database changes.
+
+**Next:** owner picks a repair: page-crop images, decoding shapes into text math, or hiding the broken questions meanwhile.
+- Mapped database rows to PDF questions by contentHash (over 99% matched). Damaged math: 1,694 of 1,783 bank rows and 319 of 330 realistic-mock rows (shape-drawn math, missing figures or blank choices). Reading and Writing: 1 row. Done.
+- 83 typed-answer rows have a letter as the answer key (for example "A" where the PDF answer is drawn as shapes), so they are graded wrong; none answered yet. Done.
+- Hiding check: practice only serves status PUBLISHED bank rows; students cannot start unpublished exams.
+
+**Next:** owner's OK to hide (unpublish the 5 SP-MOCK exams, set damaged bank math rows to DRAFT, with backup); then repair by page-crop images and republish. The November repair code is still uncommitted.
+- Hid the damaged math after the owner's OK (live database): 1,697 bank math questions set to DRAFT and the 5 SP-MOCK exams unpublished. Nothing deleted; undo list in `hide-math-backup-2026-12-04T23-18-58-732Z.json` (do not commit). 86 bank math questions stay visible (spot-checked intact). One in-progress SP-MOCK-01 attempt is affected until republished. Checked the signed-out practice page locally; signed-in mock list not checked. Done.
+
+**Next:** repair hidden questions (page-crop images recommended), then republish; commit the November repair code.
+
+## 2026-12-05: Math repair with images cut from the PDF
+- Checked the old images in public/uploads/math: some include the rationale (shows the answer) and they are live. Done.
+- scripts/crop-math-images.py + compress-math-images.mjs: 2095 answer-free question images and 2095 explanation images in public/uploads/math-q (80 MB), leak check passed on all. Sample sheet checked. Done.
+- MathMarkdown shows an image line (own uploads only); mistakes list shows a short note instead. Checked locally light/dark and phone width with a temporary page (removed). tsc clean, 155 tests pass. Done.
+- scripts/apply-math-images.ts dry run: 2024 rows to repair, 13 typed rows become multiple choice, 179 answer keys change (comma lists were graded as one string; defaulted letters), 70 derived typed keys checked by eye, 0 unresolved, 3 hand-written mock rows left as they are. Nothing written to the database. Done.
+- Not checked: the signed-in exam player with a repaired question (needs the database write).
+
+**Next:** after the owner's OK: commit on a branch, remove public/uploads/math, deploy, run --apply, test in the exam player, run --publish.
+- Added guards to apply-math-images.ts: every multiple-choice key must match the PDF, and publishing refuses any unrepaired bank or mock row. Dry run again: 2024 updates, 0 unresolved; the 99 comma-to-pipe keys looked right. Done.
+
+## 2026-12-06: Math repair published to the server (questions still hidden)
+- Branch math-image-repair, PR 4 opened; old public/uploads/math removed. Done.
+- Deployed to Vercel production (first two attempts failed with "fetch failed", third worked). All 4048 new image links return 200 image/png; old image link returns 404. Done.
+- Ran `apply-math-images.ts --apply` on the live database: 2024 questions repaired, backup `math-image-backup-2026-12-06T10-56-42-868Z.json` (do not commit). Re-run shows 0 changes. Questions and SP-MOCK exams are still hidden. Done.
+- Fixed the script so a repaired multiple-choice row keeps its confirmed key on re-run (needed for --publish); not yet deployed (script only). Done.
+- Not done: click through exam player, practice, review, results and mistakes with a repaired question (needs admin sign-in).
+
+**Next:** sign in as admin in the preview pane, click through, then `--publish`; ask the owner to merge PR 4; optional dry-run rescore of past attempts.
+
+## 2026-12-06: December 2026 question books (English and Math)
+- Read both PDFs (292 English, 282 Math, each in 3 layouts; used layout 1). Correct answer = green box; cross-checked against layout 2: all 558 choice and typed answers agree (16 stacked-fraction answers only had their top number compared). Done.
+- Questions with graphs, tables, stacked fractions or labels (216) are PNG crops in public/uploads/dec with the green box repainted (no green pixels left); the other 358 are text with real superscripts rebuilt as KaTeX. Done.
+- Wrote scripts/extract-december-pdfs.py, check-december-answers.py, import-december.ts, src/lib/december.ts, a practice-page tab, 8 tests (163 pass). Done.
+- Ran `import-december.ts --apply` on the live database: 574 new bank questions as DRAFT (hidden), plus exam DEC-2026-1 (unpublished) with 147 copies in 6 adaptive modules. Nothing existing changed. Undo file `december-import-undo-2026-12-06T11-50-25-626Z.json` (do not commit). Done.
+- Difficulty is an estimate (thirds by length; the books carry none); explanations say only the correct answer (the books have none); skills are guessed from wording. Mock is not counted as a score estimate.
+- Not done: commit, deploy (the new images are not live yet), check as admin, publish.
+
+**Next:** with the owner's OK: commit and deploy, check the mock and sample bank questions as admin, then `import-december.ts --publish`.
+- Committed on branch december-2026 (stacked on math-image-repair, no PR yet) and deployed to Vercel production. All 216 December images return 200. Done.
+- Not done: check the mock and sample bank questions as admin; `import-december.ts --publish`; PRs 4 and december-2026 unmerged.
+
+## 2026-12-07: Google search
+- Checked the live site: robots.txt allows public pages, home page has title/description/OG tags, no noindex. Done.
+- Added public/sitemap.xml (home, register, login) and a Sitemap line in robots.txt; tsc clean, 163 tests pass; committed on december-2026 and deployed; sitemap returns 200. Done.
+- Opened Google Search Console in the browser pane: it needs the owner's Google sign-in. Partly done.
+
+**Next:** owner signs in to Google in the browser pane; then add the property, put the verification tag in layout.tsx, deploy, verify, submit the sitemap and request indexing.
+- Added an IndexNow key file in public/, deployed, and submitted home/register/login to IndexNow and Yandex: both answered 202 (accepted). Covers Bing, Yandex, Seznam, Naver; Google does not use IndexNow. Done.
+- Google Search Console still needs the owner's Google sign-in (passwords can't be entered for them). Partly done.
+
+**Next:** owner signs in to Google in the browser pane; then add property, verification tag, deploy, verify, submit sitemap, request indexing.
+- Added the Google verification meta tag (layout.tsx) and the verification file public/google0c49185e1f1eec43.html; tsc clean, 163 tests pass; deployed. Both are live (file 200, tag in home page HTML). The owner's first Verify click ran before the deploy finished. Done.
+
+**Next:** owner clicks Verify again in Search Console, submits sitemap.xml, requests indexing for the home page.
+- Owner reports Search Console verification, sitemap submission and indexing request done (not checked by me). Done.
+
+**Next:** check in a week that "SwitchPrep SAT" shows up in Google; still pending from earlier: admin click-through and publish of the math repair and the December import, merge PR 4 and december-2026.
+- Set the BUG_AGENT_KEY secret (matches .env.local), merged PR 5 into main (1513e48). Done.
+- First manual run succeeded (all steps green); issue 6 created; `node scripts/bug-agent.mjs latest` decrypted the report: only finding is missing security headers. AI review skipped (no OPENROUTER_API_KEY yet). Done.
+
+**Next:** owner adds OPENROUTER_API_KEY; then fix the security headers in next.config.ts; owner picks features from the list.
+
+## 2026-12-07: Security headers (bug agent finding)
+- Added nosniff, X-Frame-Options SAMEORIGIN, CSP frame-ancestors 'self' and Referrer-Policy in next.config.ts on branch security-headers. Done.
+- tsc 0 errors, build OK, 146 tests pass; local dev server sends all four headers on /, /login, /api/health, /brand/icon; home renders, no console errors. Done.
+- Committed and opened PR 7 to main. Not deployed: production runs the unmerged december-2026 branch, so deploying from main would remove the December work. Partly done.
+
+**Next:** with the owner's OK, cherry-pick the fix onto december-2026, deploy with the Vercel CLI, and confirm the headers on the live site (the bug agent's next run should show 0 findings).
+- Cherry-picked the fix onto december-2026 (d71ee44, pushed); tsc 0 errors, build OK, 164 tests pass. Deployed with the Vercel CLI to production (dpl_637oo3FFE1hRKNPas5U6qevroZRE, Ready, aliased to switchprep-sat.vercel.app). Done.
+- Live check: /, /login, /api/health send all four headers; December image, Google verification file and sitemap still 200. Bug agent run 47798665315: no problems found; issue 6 updated. Done.
+
+**Next:** owner adds OPENROUTER_API_KEY to turn on the AI review; merge PR 7 (and later december-2026) into main; owner picks features from the list.
+
 ## 2026-12-07: Bug agent (free models) + feature ideas
 - Branch bug-agent (from main): added .github/workflows/bug-agent.yml (every 6 h + manual) and scripts/bug-agent.mjs. It runs the type check, unit tests, live-site checks (pages, sitemap, assets, 404s, security headers) and an AI code review with free OpenRouter models from allowed open makers only (no Claude, Gemini, Gemma or "stealth" models). Done.
 - Repo is public, so the full report is AES-encrypted as a run artifact; the "bug-agent" issue shows only counts. `node scripts/bug-agent.mjs latest` decrypts the newest report. Done.

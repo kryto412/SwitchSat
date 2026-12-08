@@ -2,6 +2,7 @@
 
 import React from "react";
 import katex from "katex";
+import { IMAGE_LINE } from "@/lib/math-images";
 
 interface MathMarkdownProps {
   content: string;
@@ -57,6 +58,25 @@ export function MathMarkdown({ content, className = "" }: MathMarkdownProps) {
               const trimmed = line.trim();
               if (!trimmed) {
                 return <div key={lineIdx} className="h-1" />;
+              }
+
+              const image = IMAGE_LINE.exec(trimmed);
+              if (image) {
+                // The images are black on white; on narrow screens they scroll sideways to stay legible.
+                return (
+                  <div key={lineIdx} className="max-w-full overflow-x-auto">
+                    <p className="sticky left-0 mb-1 text-xs opacity-70 sm:hidden">Swipe sideways to read.</p>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={image[2]}
+                      alt={image[1]}
+                      loading="lazy"
+                      // Literal white: the light theme recolours Tailwind's bg-white.
+                      style={{ background: "#fff" }}
+                      className="block h-auto w-full min-w-[520px] max-w-[660px] rounded-lg border border-black/10 p-2"
+                    />
+                  </div>
+                );
               }
 
               const isBullet = trimmed.startsWith("- ");

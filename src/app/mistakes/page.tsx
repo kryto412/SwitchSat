@@ -5,6 +5,7 @@ import { AlertTriangle, Loader2, Play, X } from "lucide-react";
 import { AmbientBackdrop } from "@/components/AmbientBackdrop";
 import { AppNavbar } from "@/components/AppNavbar";
 import { MathMarkdown } from "@/components/MathMarkdown";
+import { IMAGE_LINE } from "@/lib/math-images";
 import { LiquidGlassCard } from "@/components/ui/LiquidGlassCard";
 import { Button, Glass } from "glisse";
 import { GlassLink } from "@/components/ui/GlassLink";
@@ -120,7 +121,11 @@ export default function MistakesPage() {
                             <span className="text-zinc-500">• {item.examTitle}</span>
                           </div>
                           <div className="line-clamp-1 text-sm text-zinc-300">
-                            <MathMarkdown content={item.question.promptText} />
+                            {IMAGE_LINE.test(item.question.promptText) ? (
+                              "Math question. Open it to see the full text."
+                            ) : (
+                              <MathMarkdown content={item.question.promptText} />
+                            )}
                           </div>
                         </div>
 

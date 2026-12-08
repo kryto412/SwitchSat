@@ -3,3 +3,11 @@ data/exam-pdfs/
 *.log
 tests/
 .claude/
+
+# Local data from the question repair scripts
+data/math-q-*.json
+*-backup-*.json
+
+# December import data and undo files
+data/december-*.json
+december-import-*.json
