@@ -73,6 +73,7 @@ export function CheckYourWorkScreen({
             <button
               key={item.id}
               type="button"
+              aria-label={`Question ${idx + 1}, ${item.isAnswered ? "answered" : "unanswered"}${item.isFlagged ? ", marked for review" : ""}`}
               onClick={() => onSelectQuestion(idx)}
               className={cn(
                 "relative flex h-12 items-center justify-center rounded-lg text-sm font-bold transition-transform hover:scale-105",

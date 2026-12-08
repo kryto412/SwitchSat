@@ -53,6 +53,7 @@ export function ExamFooterNavigator({
         <button
           type="button"
           onClick={() => setNavigatorOpen((v) => !v)}
+          aria-expanded={navigatorOpen}
           className="flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-bold text-black shadow-sm hover:bg-zinc-200 sm:text-sm"
         >
           <span>
@@ -99,6 +100,8 @@ export function ExamFooterNavigator({
                   <button
                     key={item.id}
                     type="button"
+                    aria-label={`Question ${idx + 1}, ${item.isAnswered ? "answered" : "unanswered"}${item.isFlagged ? ", marked for review" : ""}`}
+                    aria-current={isCurrent ? "step" : undefined}
                     onClick={() => {
                       onSelectQuestion(idx);
                       setNavigatorOpen(false);

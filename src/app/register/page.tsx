@@ -66,30 +66,30 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && (
-            <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+            <div role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-semibold text-zinc-300">
+            <label htmlFor="register-name" className="block text-sm font-semibold text-zinc-300">
               Full name
             </label>
-            <Input type="text" required minLength={2} value={name} placeholder="Jordan Lee" onValueChange={setName} size="lg" className="mt-1.5 w-full" />
+            <Input id="register-name" autoComplete="name" type="text" required minLength={2} value={name} placeholder="Jordan Lee" onValueChange={setName} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-zinc-300">
+            <label htmlFor="register-email" className="block text-sm font-semibold text-zinc-300">
               Email address
             </label>
-            <Input type="email" required value={email} placeholder="jordan@example.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
+            <Input id="register-email" autoComplete="email" spellCheck={false} type="email" required value={email} placeholder="jordan@example.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-zinc-300">
+            <label htmlFor="register-password" className="block text-sm font-semibold text-zinc-300">
               Password
             </label>
-            <Input type="password" required minLength={10} value={password} placeholder="At least 10 characters" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
+            <Input id="register-password" autoComplete="new-password" type="password" required minLength={10} value={password} placeholder="At least 10 characters" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Create account</Button>

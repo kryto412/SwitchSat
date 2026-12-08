@@ -313,3 +313,10 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Not committed or deployed. Partly done.
 
 **Next:** owner OKs commit + deploy. Seen but not changed: results score card text is hard to read in light theme; exam setup screen preselects Strict even if Flexible was chosen.
+
+## 2026-12-08: Flexible mocks deployed
+- Commit 6398166 deployed to production with the Vercel CLI. Done.
+- Live check: pages and health return 200, custom mock API returns 401 signed out, practice bundle contains the new options. Done.
+- A real custom mock has not been run on production. Partly done.
+
+**Next:** run one custom mock on the live site (start, submit both modules).

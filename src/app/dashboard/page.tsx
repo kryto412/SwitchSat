@@ -372,14 +372,14 @@ export default function DashboardPage() {
                     <label className="text-xs font-medium text-zinc-400">
                       Reading &amp; Writing
                       <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.rwScore} aria-invalid={!!rwScoreError} aria-describedby="rwScore-error" size="md" onValueChange={(v) => setRealForm({ ...realForm, rwScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1 w-32" />
-                      <span id="rwScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
+                      <span id="rwScore-error" aria-live="polite" className="mt-1 block h-4 text-[11px] text-red-300">
                         {rwScoreError}
                       </span>
                     </label>
                     <label className="text-xs font-medium text-zinc-400">
                       Math
                       <Input type="text" inputMode="numeric" required placeholder="200–800" maxLength={3} value={realForm.mathScore} aria-invalid={!!mathScoreError} aria-describedby="mathScore-error" size="md" onValueChange={(v) => setRealForm({ ...realForm, mathScore: v.replace(/\D/g, "").slice(0, 3) })} className="mt-1 w-32" />
-                      <span id="mathScore-error" className="mt-1 block h-4 text-[11px] text-red-300">
+                      <span id="mathScore-error" aria-live="polite" className="mt-1 block h-4 text-[11px] text-red-300">
                         {mathScoreError}
                       </span>
                     </label>

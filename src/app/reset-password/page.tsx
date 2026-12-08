@@ -78,22 +78,22 @@ function ResetPasswordForm() {
       ) : (
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && (
-            <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+            <div role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
               {error}
             </div>
           )}
           <div>
-            <label className="block text-sm font-semibold text-zinc-300">
+            <label htmlFor="reset-password" className="block text-sm font-semibold text-zinc-300">
               New password
             </label>
-            <Input type="password" required minLength={6} value={password} placeholder="At least 6 characters" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
+            <Input id="reset-password" autoComplete="new-password" type="password" required minLength={6} value={password} placeholder="At least 6 characters" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-zinc-300">
+            <label htmlFor="reset-confirm" className="block text-sm font-semibold text-zinc-300">
               Confirm password
             </label>
-            <Input type="password" required minLength={6} value={confirm} placeholder="Re-enter password" onValueChange={setConfirm} size="lg" className="mt-1.5 w-full" />
+            <Input id="reset-confirm" autoComplete="new-password" type="password" required minLength={6} value={confirm} placeholder="Re-enter password" onValueChange={setConfirm} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Update password</Button>

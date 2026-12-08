@@ -68,23 +68,23 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && (
-            <div className="rounded-2xl border border-rose-400/40 bg-rose-500/20 px-4 py-2.5 text-xs font-medium text-rose-200">
+            <div role="alert" className="rounded-2xl border border-rose-400/40 bg-rose-500/20 px-4 py-2.5 text-xs font-medium text-rose-200">
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-600">
+            <label htmlFor="admin-email" className="block text-xs font-semibold text-zinc-600">
               Admin email
             </label>
-            <Input type="email" required value={email} placeholder="admin@satprep.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
+            <Input id="admin-email" autoComplete="username" spellCheck={false} type="email" required value={email} placeholder="admin@satprep.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-zinc-600">
+            <label htmlFor="admin-password" className="block text-xs font-semibold text-zinc-600">
               Password
             </label>
-            <Input type="password" required value={password} placeholder="••••••••" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
+            <Input id="admin-password" autoComplete="current-password" type="password" required value={password} placeholder="••••••••" onValueChange={setPassword} size="lg" className="mt-1.5 w-full" />
           </div>
 
           <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Unlock Admin CMS</Button>
