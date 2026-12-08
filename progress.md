@@ -241,3 +241,18 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Live check: /, /login, /api/health send all four headers; December image, Google verification file and sitemap still 200. Bug agent run 47798665315: no problems found; issue 6 updated. Done.
 
 **Next:** owner adds OPENROUTER_API_KEY to turn on the AI review; merge PR 7 (and later december-2026) into main; owner picks features from the list.
+
+## 2026-12-07: Bug agent (free models) + feature ideas
+- Branch bug-agent (from main): added .github/workflows/bug-agent.yml (every 6 h + manual) and scripts/bug-agent.mjs. It runs the type check, unit tests, live-site checks (pages, sitemap, assets, 404s, security headers) and an AI code review with free OpenRouter models from allowed open makers only (no Claude, Gemini, Gemma or "stealth" models). Done.
+- Repo is public, so the full report is AES-encrypted as a run artifact; the "bug-agent" issue shows only counts. `node scripts/bug-agent.mjs latest` decrypts the newest report. Done.
+- Tested locally: tsc 0 errors, 146 tests pass, agent run + decrypt work; first real finding: missing security headers. Done.
+- Setting the BUG_AGENT_KEY / OPENROUTER_API_KEY secrets was blocked for me; owner must run them. Not committed or pushed yet. Partly done.
+- Researched similar SAT sites and listed feature ideas for the owner to pick. Done.
+
+**Next:** owner sets the two secrets; commit, push, PR to main (schedules only run from main); trigger one manual run; owner picks features.
+- Committed f55c8b1 on bug-agent. Push refused: the gh login lacks the `workflow` scope. Failed.
+
+**Next:** owner runs `gh auth refresh -h github.com -s workflow`; then push bug-agent and open the PR to main.
+- Owner added the `workflow` scope; pushed bug-agent and opened PR 5 to main. Repo secrets BUG_AGENT_KEY and OPENROUTER_API_KEY are not set yet. Done.
+
+**Next:** owner sets both secrets and merges PR 5; then run the workflow by hand once and read the report with `node scripts/bug-agent.mjs latest`.
