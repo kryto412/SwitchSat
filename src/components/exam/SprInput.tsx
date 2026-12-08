@@ -38,11 +38,15 @@ export function SprInput({ value, onChange, disabled }: SprInputProps) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-4">
         <div className="space-y-2">
-          <label className="block text-sm font-semibold text-zinc-200">
+          <label htmlFor="spr-answer" className="block text-sm font-semibold text-zinc-200">
             Student-produced response
           </label>
           <input
+            id="spr-answer"
             type="text"
+            inputMode="text"
+            autoComplete="off"
+            spellCheck={false}
             value={value}
             onChange={handleChange}
             disabled={disabled}

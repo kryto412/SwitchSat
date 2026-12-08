@@ -1,3 +1,5 @@
+import { MATH_DOMAINS, RW_DOMAINS } from "./constants";
+
 export type CustomLevel = "EASY" | "STANDARD" | "DIFFICULT" | "CHALLENGE";
 export const CUSTOM_LEVELS = ["EASY", "STANDARD", "DIFFICULT", "CHALLENGE"] as const;
 
@@ -17,6 +19,49 @@ const CUSTOM_MIXES: Record<CustomLevel, { m1: Mix; route: CustomRoute; m2: Mix |
     m2: { EASY: 0, MEDIUM: 0.2, HARD: 0.8 },
   },
 };
+
+export const CUSTOM_SECTIONS = ["BOTH", "RW", "MATH"] as const;
+export const CUSTOM_LENGTHS = ["FULL", "HALF"] as const;
+export const CUSTOM_TIMINGS = ["STANDARD", "EXTENDED", "UNTIMED"] as const;
+export type CustomSection = (typeof CUSTOM_SECTIONS)[number];
+export type CustomLength = (typeof CUSTOM_LENGTHS)[number];
+export type CustomTiming = (typeof CUSTOM_TIMINGS)[number];
+
+/** Stored on the attempt; the section choice lives in singleModuleSection (null = both). */
+export type CustomOptions = { length: CustomLength; timing: CustomTiming; domains: string[] };
+
+const MODULE_SIZES = { FULL: { RW: 27, MATH: 22 }, HALF: { RW: 14, MATH: 11 } } as const;
+const MODULE_SECONDS = { RW: 32 * 60, MATH: 35 * 60 } as const;
+
+export function parseCustomOptions(json: string | null | undefined): CustomOptions {
+  let raw: Partial<CustomOptions> = {};
+  try {
+    raw = JSON.parse(json || "{}") ?? {};
+  } catch {
+    raw = {};
+  }
+  return {
+    length: CUSTOM_LENGTHS.includes(raw.length as CustomLength) ? (raw.length as CustomLength) : "FULL",
+    timing: CUSTOM_TIMINGS.includes(raw.timing as CustomTiming) ? (raw.timing as CustomTiming) : "STANDARD",
+    domains: Array.isArray(raw.domains) ? raw.domains.filter((d) => typeof d === "string") : [],
+  };
+}
+
+export function customModuleSize(section: "RW" | "MATH", length: CustomLength): number {
+  return MODULE_SIZES[length][section];
+}
+
+/** Module time limit. UNTIMED keeps the standard number; the timer is simply never enforced. */
+export function customModuleSeconds(section: "RW" | "MATH", options: CustomOptions): number {
+  const base = options.length === "HALF" ? MODULE_SECONDS[section] / 2 : MODULE_SECONDS[section];
+  return Math.round(options.timing === "EXTENDED" ? base * 1.5 : base);
+}
+
+/** The chosen domains that belong to this section; empty means every domain. */
+export function sectionDomains(section: "RW" | "MATH", domains: string[]): string[] {
+  const all: readonly string[] = section === "RW" ? RW_DOMAINS : MATH_DOMAINS;
+  return domains.filter((d) => all.includes(d));
+}
 
 export function isCustomLevel(value: unknown): value is CustomLevel {
   return typeof value === "string" && (CUSTOM_LEVELS as readonly string[]).includes(value);

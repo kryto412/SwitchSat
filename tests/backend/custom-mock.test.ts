@@ -143,6 +143,7 @@ function makeDb(questions: Q[]) {
     if (where.section && q.section !== where.section) return false;
     if (where.difficulty && q.difficulty !== where.difficulty) return false;
     if (where.status && q.status !== where.status) return false;
+    if (where.domain?.in && !where.domain.in.includes((q as { domain?: string }).domain)) return false;
     if ("moduleId" in where && q.moduleId !== where.moduleId) return false;
     return true;
   };
@@ -350,5 +351,79 @@ describe("CUSTOM_MOCK Module 2 with a small HARD bank", () => {
       expect(rwM2.filter((id) => id.includes("EASY"))).toHaveLength(0);
       expect(rwM2.filter((id) => id.includes("HARD"))).toHaveLength(6);
     }
+  });
+});
+
+describe("CUSTOM_MOCK options", () => {
+  it("runs a short, extra-time, Math-only mock and ends after Math", async () => {
+    const fake = makeDb(bank());
+    db.prisma = fake.client;
+    const attempt = await startCustomMock("u1", {
+      level: "STANDARD",
+      examMode: "FLEXIBLE",
+      section: "MATH",
+      length: "HALF",
+      timing: "EXTENDED",
+    });
+    expect(attempt.currentStage).toBe("MATH_M1");
+    expect(attempt.singleModuleSection).toBe("MATH");
+    expect(attempt.rwModule1QuestionIdsJson).toBeNull();
+    expect(JSON.parse(attempt.mathModule1QuestionIdsJson!)).toHaveLength(11);
+    expect(attempt.stageTimeRemainingSec).toBe(1575); // 35 min / 2 * 1.5
+
+    await submitAttemptStage(attempt.id, "u1", "MATH_M1");
+    const mid = fake.attempts.get(attempt.id);
+    expect(JSON.parse(mid.mathModule2QuestionIdsJson)).toHaveLength(11);
+    expect(mid.stageTimeRemainingSec).toBe(1575);
+
+    await submitAttemptStage(attempt.id, "u1", "MATH_M2");
+    const done = fake.attempts.get(attempt.id);
+    expect(done.status).toBe("COMPLETED");
+    expect(done.mathScore).not.toBeNull();
+    expect(done.rwScore).toBeNull();
+    expect(done.totalScore).toBeNull();
+  });
+
+  it("ends after Reading & Writing when only that section is chosen", async () => {
+    const fake = makeDb(bank());
+    db.prisma = fake.client;
+    const attempt = await startCustomMock("u1", { level: "STANDARD", examMode: "FLEXIBLE", section: "RW" });
+    await submitAttemptStage(attempt.id, "u1", "RW_M1");
+    await submitAttemptStage(attempt.id, "u1", "RW_M2");
+    const done = fake.attempts.get(attempt.id);
+    expect(done.currentStage).toBe("DONE");
+    expect(done.rwScore).not.toBeNull();
+    expect(done.mathScore).toBeNull();
+  });
+
+  it("never auto-submits an untimed mock", async () => {
+    const fake = makeDb(bank());
+    db.prisma = fake.client;
+    const attempt = await startCustomMock("u1", { level: "STANDARD", examMode: "FLEXIBLE", timing: "UNTIMED" });
+    fake.attempts.get(attempt.id).stageStartedAt = new Date(Date.now() - 24 * 3600 * 1000);
+    const state = await getAttemptState(attempt.id, "u1", null);
+    expect(state.attempt.currentStage).toBe("RW_M1");
+    expect(state.attempt.untimed).toBe(true);
+  });
+
+  it("draws both modules only from the chosen skill areas", async () => {
+    const tagged = bank().map((q, i) => ({
+      ...q,
+      domain: q.section === "RW" ? "Information and Ideas" : i % 2 ? "Algebra" : "Advanced Math",
+    }));
+    const fake = makeDb(tagged);
+    db.prisma = fake.client;
+    const attempt = await startCustomMock("u1", {
+      level: "STANDARD",
+      examMode: "FLEXIBLE",
+      section: "MATH",
+      domains: ["Algebra"],
+    });
+    const m1: string[] = JSON.parse(attempt.mathModule1QuestionIdsJson!);
+    await submitAttemptStage(attempt.id, "u1", "MATH_M1");
+    const m2: string[] = JSON.parse(fake.attempts.get(attempt.id).mathModule2QuestionIdsJson);
+    const byId = new Map(tagged.map((q) => [q.id, q.domain]));
+    expect([...m1, ...m2].every((id) => byId.get(id) === "Algebra")).toBe(true);
+    expect(m2).toHaveLength(22);
   });
 });

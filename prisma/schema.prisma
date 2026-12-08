@@ -182,6 +182,7 @@ model TestAttempt {
   scoreKind             String       @default("PRACTICE") // "ESTIMATE" | "PRACTICE"
   scoreCurveVersion     String?
   customDifficulty      String?
+  customOptionsJson     String?      // CUSTOM_MOCK only: {"length","timing","domains"}
   rwModule1QuestionIdsJson   String?
   mathModule1QuestionIdsJson String?
   user                  User         @relation(fields: [userId], references: [id], onDelete: Cascade)

@@ -253,13 +253,13 @@ export default function AdminImportPage() {
               <label className="block text-xs font-bold text-zinc-400">
                 Format
               </label>
-              <Combobox size="md" items={[{ value: "JSON", label: "JSON array" }, { value: "CSV", label: "CSV spreadsheet" }]} value={String(format)} onValueChange={(v) => setFormat((v ?? "") as "JSON" | "CSV")} className="mt-1.5 w-full min-w-44" />
+              <Combobox aria-label="Format" size="md" items={[{ value: "JSON", label: "JSON array" }, { value: "CSV", label: "CSV spreadsheet" }]} value={String(format)} onValueChange={(v) => setFormat((v ?? "") as "JSON" | "CSV")} className="mt-1.5 w-full min-w-44" />
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-400">
                 Target status
               </label>
-              <Combobox size="md" items={[{ value: "DRAFT", label: "DRAFT (review queue)" }, { value: "PUBLISHED", label: "PUBLISHED (live immediately)" }]} value={String(targetStatus)} onValueChange={(v) => setTargetStatus((v ?? "") as "DRAFT" | "PUBLISHED")} className="mt-1.5 w-full min-w-44" />
+              <Combobox aria-label="Target status" size="md" items={[{ value: "DRAFT", label: "DRAFT (review queue)" }, { value: "PUBLISHED", label: "PUBLISHED (live immediately)" }]} value={String(targetStatus)} onValueChange={(v) => setTargetStatus((v ?? "") as "DRAFT" | "PUBLISHED")} className="mt-1.5 w-full min-w-44" />
             </div>
             <div>
               <label className="block text-xs font-bold text-zinc-400">
@@ -279,10 +279,11 @@ export default function AdminImportPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-zinc-400">
+            <label htmlFor="import-payload" className="block text-xs font-bold text-zinc-400">
               Payload ({format})
             </label>
             <textarea
+              id="import-payload"
               rows={8}
               value={content}
               onChange={(e) => {

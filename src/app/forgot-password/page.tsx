@@ -75,15 +75,15 @@ export default function ForgotPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             {error && (
-              <div className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+              <div role="alert" className="rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
                 {error}
               </div>
             )}
             <div>
-              <label className="block text-sm font-semibold text-zinc-300">
+              <label htmlFor="forgot-email" className="block text-sm font-semibold text-zinc-300">
                 Email address
               </label>
-              <Input type="email" required value={email} placeholder="student@satprep.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
+              <Input id="forgot-email" autoComplete="email" spellCheck={false} type="email" required value={email} placeholder="student@satprep.com" onValueChange={setEmail} size="lg" className="mt-1.5 w-full" />
             </div>
 
             <Button type="submit" disabled={loading} variant="filled" size="lg" className="w-full" loading={loading}>Send reset link</Button>

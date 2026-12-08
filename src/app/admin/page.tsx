@@ -364,17 +364,17 @@ export default function AdminPage() {
               </p>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">
+                <label htmlFor="admin-exam-title" className="block text-xs font-semibold text-zinc-300">
                   Exam title
                 </label>
-                <Input type="text" required value={examTitle} placeholder="Official-style practice Test 2" onValueChange={setExamTitle} className="mt-1 w-full" />
+                <Input id="admin-exam-title" type="text" required value={examTitle} placeholder="Official-style practice Test 2" onValueChange={setExamTitle} className="mt-1 w-full" />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">
+                <label htmlFor="admin-description" className="block text-xs font-semibold text-zinc-300">
                   Description
                 </label>
-                <textarea
+                <textarea id="admin-description"
                   required
                   rows={3}
                   value={examDesc}
@@ -463,7 +463,7 @@ export default function AdminPage() {
                 <label className="block text-xs font-semibold text-zinc-300">
                   Assign to module (or leave as standalone practice bank)
                 </label>
-                <Combobox size="sm" items={[{ value: "", label: "Standalone practice bank" }, ...allModules.map((m) => ({ value: String(m.id), label: String(m.label) }))]} value={String(qModuleId)} onValueChange={(v) => setQModuleId((v ?? ""))} className="mt-1 w-full min-w-44" />
+                <Combobox aria-label="Assign to module" size="sm" items={[{ value: "", label: "Standalone practice bank" }, ...allModules.map((m) => ({ value: String(m.id), label: String(m.label) }))]} value={String(qModuleId)} onValueChange={(v) => setQModuleId((v ?? ""))} className="mt-1 w-full min-w-44" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -471,7 +471,7 @@ export default function AdminPage() {
                   <label className="block text-xs font-semibold text-zinc-300">
                     Section
                   </label>
-                  <Combobox size="sm" items={[{ value: "RW", label: "Reading & Writing" }, { value: "MATH", label: "Math" }]} value={String(qSection)} onValueChange={(v) => {
+                  <Combobox aria-label="Section" size="sm" items={[{ value: "RW", label: "Reading & Writing" }, { value: "MATH", label: "Math" }]} value={String(qSection)} onValueChange={(v) => {
                       const sec = (v ?? "") as "RW" | "MATH";
                       setQSection(sec);
                       setQDomain(sec === "RW" ? RW_DOMAINS[0] : MATH_DOMAINS[0]);
@@ -482,28 +482,28 @@ export default function AdminPage() {
                   <label className="block text-xs font-semibold text-zinc-300">
                     Domain
                   </label>
-                  <Combobox size="sm" items={[...domainOptions.map((d) => ({ value: String(d), label: String(d) }))]} value={String(qDomain)} onValueChange={(v) => setQDomain((v ?? ""))} className="mt-1 w-full min-w-44" />
+                  <Combobox aria-label="Domain" size="sm" items={[...domainOptions.map((d) => ({ value: String(d), label: String(d) }))]} value={String(qDomain)} onValueChange={(v) => setQDomain((v ?? ""))} className="mt-1 w-full min-w-44" />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300">
+                  <label htmlFor="admin-skill" className="block text-xs font-semibold text-zinc-300">
                     Skill
                   </label>
-                  <Input type="text" required value={qSkill} placeholder="e.g., circles" onValueChange={setQSkill} size="sm" className="mt-1 w-full" />
+                  <Input id="admin-skill" type="text" required value={qSkill} placeholder="e.g., circles" onValueChange={setQSkill} size="sm" className="mt-1 w-full" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-300">
                     Difficulty
                   </label>
-                  <Combobox size="sm" items={[{ value: "EASY", label: "EASY" }, { value: "MEDIUM", label: "MEDIUM" }, { value: "HARD", label: "HARD" }]} value={String(qDifficulty)} onValueChange={(v) => setQDifficulty((v ?? "") as "EASY" | "MEDIUM" | "HARD")} className="mt-1 w-full min-w-44" />
+                  <Combobox aria-label="Difficulty" size="sm" items={[{ value: "EASY", label: "EASY" }, { value: "MEDIUM", label: "MEDIUM" }, { value: "HARD", label: "HARD" }]} value={String(qDifficulty)} onValueChange={(v) => setQDifficulty((v ?? "") as "EASY" | "MEDIUM" | "HARD")} className="mt-1 w-full min-w-44" />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-zinc-300">
                     Type
                   </label>
-                  <Combobox size="sm" items={[{ value: "MCQ", label: "MCQ" }, { value: "SPR", label: "SPR (grid-in)" }]} value={String(qType)} onValueChange={(v) => {
+                  <Combobox aria-label="Type" size="sm" items={[{ value: "MCQ", label: "MCQ" }, { value: "SPR", label: "SPR (grid-in)" }]} value={String(qType)} onValueChange={(v) => {
                       const t = (v ?? "") as "MCQ" | "SPR";
                       setQType(t);
                       setQCorrect(t === "MCQ" ? "A" : "");
@@ -512,10 +512,10 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">
+                <label htmlFor="admin-passage-text" className="block text-xs font-semibold text-zinc-300">
                   Passage text (optional, Markdown + LaTeX)
                 </label>
-                <textarea
+                <textarea id="admin-passage-text"
                   rows={3}
                   value={qPassage}
                   onChange={(e) => setQPassage(e.target.value)}
@@ -528,7 +528,7 @@ export default function AdminPage() {
                   Diagram image (upload or URL)
                 </label>
                 <div className="mt-1 flex items-center gap-2">
-                  <Input type="text" value={qImageUrl} placeholder="/uploads/diagram.png or https://..." onValueChange={setQImageUrl} size="sm" className="flex-1" />
+                  <Input type="text" aria-label="Diagram image URL" value={qImageUrl} placeholder="/uploads/diagram.png or https://..." onValueChange={setQImageUrl} size="sm" className="flex-1" />
                   <label className="lg-glass lg-button cursor-pointer" data-size="sm">
                     <Upload className="h-3.5 w-3.5" />
                     Upload
@@ -543,10 +543,10 @@ export default function AdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">
+                <label htmlFor="admin-prompt-text" className="block text-xs font-semibold text-zinc-300">
                   Prompt text (Markdown + LaTeX $...$ / $$...$$)
                 </label>
-                <textarea
+                <textarea id="admin-prompt-text"
                   required
                   rows={3}
                   value={qPrompt}
@@ -558,28 +558,28 @@ export default function AdminPage() {
 
               {qType === "MCQ" && (
                 <div className="grid grid-cols-2 gap-2.5">
-                  <Input required value={qOptA} placeholder="Option A" onValueChange={setQOptA} size="sm" />
-                  <Input required value={qOptB} placeholder="Option B" onValueChange={setQOptB} size="sm" />
-                  <Input required value={qOptC} placeholder="Option C" onValueChange={setQOptC} size="sm" />
-                  <Input required value={qOptD} placeholder="Option D" onValueChange={setQOptD} size="sm" />
+                  <Input required aria-label="Option A" value={qOptA} placeholder="Option A" onValueChange={setQOptA} size="sm" />
+                  <Input required aria-label="Option B" value={qOptB} placeholder="Option B" onValueChange={setQOptB} size="sm" />
+                  <Input required aria-label="Option C" value={qOptC} placeholder="Option C" onValueChange={setQOptC} size="sm" />
+                  <Input required aria-label="Option D" value={qOptD} placeholder="Option D" onValueChange={setQOptD} size="sm" />
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">
+                <label htmlFor="admin-correct-answer" className="block text-xs font-semibold text-zinc-300">
                   Correct Answer{" "}
                   {qType === "MCQ"
                     ? "(A, B, C, or D)"
                     : "(Pipe-delimited equivalents, e.g. 1/2|0.5|.5)"}
                 </label>
-                <Input required value={qCorrect} onValueChange={setQCorrect} size="sm" className="mt-1 w-full" />
+                <Input id="admin-correct-answer" required value={qCorrect} onValueChange={setQCorrect} size="sm" className="mt-1 w-full" />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300">
+                <label htmlFor="admin-step-by-step-explanation" className="block text-xs font-semibold text-zinc-300">
                   Step-by-step explanation (LaTeX supported)
                 </label>
-                <textarea
+                <textarea id="admin-step-by-step-explanation"
                   required
                   rows={3}
                   value={qExplanation}
@@ -663,10 +663,11 @@ export default function AdminPage() {
               <label className="block text-xs font-semibold text-zinc-300">
                 Target module (optional)
               </label>
-              <Combobox size="sm" items={[{ value: "", label: "Standalone practice bank" }, ...allModules.map((m) => ({ value: String(m.id), label: String(m.label) }))]} value={String(bulkModuleId)} onValueChange={(v) => setBulkModuleId((v ?? ""))} className="mt-1 w-full min-w-44" />
+              <Combobox aria-label="Target module" size="sm" items={[{ value: "", label: "Standalone practice bank" }, ...allModules.map((m) => ({ value: String(m.id), label: String(m.label) }))]} value={String(bulkModuleId)} onValueChange={(v) => setBulkModuleId((v ?? ""))} className="mt-1 w-full min-w-44" />
             </div>
 
             <textarea
+              aria-label="Bulk questions JSON"
               rows={14}
               value={bulkJson}
               onChange={(e) => setBulkJson(e.target.value)}

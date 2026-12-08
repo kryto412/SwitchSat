@@ -1,5 +1,6 @@
 "use client";
 
+import { customModuleSize, parseCustomOptions } from "@/lib/custom-mock";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -54,6 +55,7 @@ interface ResultAnswer {
 interface ResultAttempt {
   id: string;
   attemptType: string;
+  customOptionsJson?: string | null;
   scoreKind?: string;
   customDifficulty?: string | null;
   singleModuleSection: string | null;
@@ -155,6 +157,13 @@ export default function ResultsPage() {
   const isFullMockType =
     attempt.attemptType === "FULL_MOCK" || attempt.attemptType === "CUSTOM_MOCK";
   const customLabel = customLevelLabel(attempt.customDifficulty);
+  // A full-section test, or a custom mock limited to one section.
+  const isSectionOnly =
+    attempt.attemptType === "FULL_SECTION" ||
+    (attempt.attemptType === "CUSTOM_MOCK" && Boolean(attempt.singleModuleSection));
+  const customLength = parseCustomOptions(attempt.customOptionsJson).length;
+  const rwModuleSize = customModuleSize("RW", customLength);
+  const mathModuleSize = customModuleSize("MATH", customLength);
   const badge = scoreBadgeText(attempt.scoreKind);
 
   return (
@@ -225,7 +234,7 @@ export default function ResultsPage() {
         </div>
 
         {/* Score Cards (12-Col Bento) */}
-        {attempt.attemptType === "FULL_SECTION" ? (
+        {isSectionOnly ? (
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 rounded-2xl border border-white/40 bg-gradient-to-br from-zinc-100 to-zinc-600 p-6 text-black shadow-xl md:col-span-6">
               <div className="flex items-center justify-between">
@@ -270,14 +279,14 @@ export default function ResultsPage() {
                   <p className="mt-3 text-2xl font-bold text-white">
                     {attempt.singleModuleSection === "MATH"
                       ? attempt.mathModule1RawScore !== null
-                        ? `Module 1 Performance: ${attempt.mathModule1RawScore}/22 (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
+                        ? `Module 1 Performance: ${attempt.mathModule1RawScore}/${mathModuleSize} (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
                         : "Adaptive Evaluation Completed"
                       : attempt.rwModule1RawScore !== null
-                      ? `Module 1 Performance: ${attempt.rwModule1RawScore}/27 (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
+                      ? `Module 1 Performance: ${attempt.rwModule1RawScore}/${rwModuleSize} (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
                       : "Adaptive Evaluation Completed"}
                   </p>
                   <p className="mt-2 text-xs text-zinc-400">
-                    Questions answered across 2 timed modules. Module 2 was automatically selected based on Module 1 score.
+                    Questions answered across 2 modules. Module 2 was automatically selected based on Module 1 score.
                   </p>
                 </div>
                 <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3 text-xs text-zinc-400">
@@ -432,17 +441,17 @@ export default function ResultsPage() {
             </div>
 
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {(isFullMockType || attempt.singleModuleSection === "RW") && (
+              {((isFullMockType && !isSectionOnly) || attempt.singleModuleSection === "RW") && (
                 <div className={cn(
                   "rounded-xl border border-white/10 bg-zinc-950/70 p-4",
-                  attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
+                  isSectionOnly && "sm:col-span-2"
                 )}>
                   <p className="text-xs font-bold text-zinc-400">
                     Reading &amp; Writing routing
                   </p>
                   <p className="mt-2 text-sm font-semibold text-zinc-200">
                     {attempt.rwModule1RawScore !== null
-                      ? `Module 1: ${attempt.rwModule1RawScore}/27 (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
+                      ? `Module 1: ${attempt.rwModule1RawScore}/${rwModuleSize} (${Math.round((attempt.rwModule1WeightedPct ?? 0) * 100)}%)`
                       : "Module 1 completed"}
                     {" → "}
                     <span
@@ -457,17 +466,17 @@ export default function ResultsPage() {
                 </div>
               )}
 
-              {(isFullMockType || attempt.singleModuleSection === "MATH") && (
+              {((isFullMockType && !isSectionOnly) || attempt.singleModuleSection === "MATH") && (
                 <div className={cn(
                   "rounded-xl border border-white/10 bg-zinc-950/70 p-4",
-                  attempt.attemptType === "FULL_SECTION" && "sm:col-span-2"
+                  isSectionOnly && "sm:col-span-2"
                 )}>
                   <p className="text-xs font-bold text-zinc-400">
                     Math routing
                   </p>
                   <p className="mt-2 text-sm font-semibold text-zinc-200">
                     {attempt.mathModule1RawScore !== null
-                      ? `Module 1: ${attempt.mathModule1RawScore}/22 (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
+                      ? `Module 1: ${attempt.mathModule1RawScore}/${mathModuleSize} (${Math.round((attempt.mathModule1WeightedPct ?? 0) * 100)}%)`
                       : "Module 1 completed"}
                     {" → "}
                     <span

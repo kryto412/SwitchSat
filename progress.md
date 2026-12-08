@@ -290,3 +290,33 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Live check: home has the canonical link and JSON-LD, no console errors; /, /login, /register, sitemap, Google verification file and a December image return 200; /login has no canonical. Done.
 
 **Next:** owner tests the home page in Google's Rich Results Test and requests indexing again in Search Console.
+
+## 2026-12-08: Google checks
+- Rich Results Test: home crawled successfully; "No items detected" (expected, WebSite isn't a rich-result type). Done.
+- Schema.org validator: WebSite name "SwitchPrep", 0 errors, 0 warnings. Done.
+- Search Console URL Inspection: home page "URL is on Google / Page is indexed". Request indexing refused: daily quota exceeded. Partly done.
+
+**Next:** optionally request indexing again tomorrow; Google updates the site name on its next crawl.
+
+## 2026-12-08 — Site audit (UI, a11y, performance)
+- Done: Loaded web-design-guidelines skill; scanned all 22 pages + components for anti-patterns.
+- Done: UI/a11y findings ranked (no code changed).
+- Partly done: Performance — source-level review only; bundle sizes not measured.
+- Failed: Local `next build` fails with `Invariant: no direct app page entry found for /_not-found` (also with clean .next); `npm run build` also hit a locked Prisma DLL (EPERM).
+**Next:** owner picks fixes from the audit; investigate local build failure (likely apostrophe in folder path).
+
+## 2026-12-08: More flexible custom mocks (branch flexible-mocks)
+- Custom mock options: sections (both / R&W / Math), length (full / half), timing (standard / 1.5x / none), skill areas. Done.
+- Live DB: added one nullable column TestAttempt.customOptionsJson (prisma db push). Done.
+- Verify: tsc PASS, lint skipped (not set up), build PASS, tests PASS (168). Done.
+- Clicked through as a local guest (Math, half, no timer, Algebra) to the results page; phone + dark for the option panel; guest and its attempt deleted. 1.5x and Reading & Writing-only covered by tests only. Done.
+- Not committed or deployed. Partly done.
+
+**Next:** owner OKs commit + deploy. Seen but not changed: results score card text is hard to read in light theme; exam setup screen preselects Strict even if Flexible was chosen.
+
+## 2026-12-08: Flexible mocks deployed
+- Commit 6398166 deployed to production with the Vercel CLI. Done.
+- Live check: pages and health return 200, custom mock API returns 401 signed out, practice bundle contains the new options. Done.
+- A real custom mock has not been run on production. Partly done.
+
+**Next:** run one custom mock on the live site (start, submit both modules).

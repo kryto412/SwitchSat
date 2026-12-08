@@ -120,7 +120,7 @@ export function FeedbackButton() {
         }
       >
         {sent ? (
-          <div className="flex flex-col items-center gap-3 py-6 text-center">
+          <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
             <CircleCheck className="h-8 w-8 text-emerald-400" strokeWidth={1.5} />
             <p className="max-w-sm text-sm leading-relaxed text-zinc-300">
               {kind === "PROBLEM"

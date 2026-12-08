@@ -261,6 +261,13 @@ html.theme-ready body {
 
 ::selection { background: rgb(var(--c-white) / 0.85); color: rgb(var(--c-black)); }
 
+/* Keyboard focus: a theme-coloured ring on native controls. Zero specificity,
+   so components with their own focus style (glisse, focus:border-*) keep it. */
+:where(a, button, [role="button"], [tabindex], input, select, textarea, summary):focus-visible {
+  outline: 2px solid rgb(var(--c-white));
+  outline-offset: 2px;
+}
+
 /* Glisse accent follows the theme. Glisse themes the fill with --lg-fill but
    has no variable for the filled button's label, so that colour is set here. */
 .lg-button[data-variant="filled"] { color: var(--lg-fill-label); }
@@ -289,7 +296,7 @@ a.lg-button { text-decoration: none; justify-content: center; }
   transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 .glass-field::placeholder { color: rgb(var(--zinc-500)); }
-.glass-field:focus { outline: none; border-color: rgb(var(--glass-tint) / 0.35); box-shadow: 0 0 0 3px rgb(var(--glass-tint) / 0.12); }
+.glass-field:focus { outline: none; border-color: rgb(var(--glass-tint) / 0.55); box-shadow: 0 0 0 3px rgb(var(--glass-tint) / 0.25); }
 
 /* Menus open over busy pages (buttons, chips); clear glass let those show
    through the options, so menus get a dense, frosted, theme-coloured fill. */
