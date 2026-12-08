@@ -23,7 +23,15 @@ import { safeJsonParse } from "@/lib/utils";
 import { decideScoreKind } from "@/lib/score-kind";
 import { SCORE_CURVE_VERSION } from "@/lib/score-curves";
 import { unreservedWhere } from "@/lib/question-pool";
-import { customMixFor, isCustomLevel, pickByMix } from "@/lib/custom-mock";
+import {
+  customMixFor,
+  customModuleSeconds,
+  customModuleSize,
+  isCustomLevel,
+  parseCustomOptions,
+  pickByMix,
+  sectionDomains,
+} from "@/lib/custom-mock";
 
 type CustomMockFields = {
   attemptType: string;
@@ -44,6 +52,39 @@ function getModule1QuestionIds(
       : attempt.mathModule1QuestionIdsJson) ?? "[]",
     []
   );
+}
+
+/** Module time limit: custom mocks choose their own, everything else uses the module's. */
+function stageSeconds(
+  attempt: CustomMockFields & { customOptionsJson?: string | null },
+  section: "RW" | "MATH",
+  moduleSeconds: number | undefined
+): number {
+  if (attempt.attemptType === "CUSTOM_MOCK") {
+    return customModuleSeconds(section, parseCustomOptions(attempt.customOptionsJson));
+  }
+  return moduleSeconds ?? (section === "RW" ? RW_TIME_LIMIT_SECONDS : MATH_TIME_LIMIT_SECONDS);
+}
+
+/** Module 2 size and skill areas for a CUSTOM_MOCK (undefined = standard module). */
+function customModule2Shape(
+  attempt: CustomMockFields & { customOptionsJson?: string | null },
+  section: "RW" | "MATH"
+) {
+  if (attempt.attemptType !== "CUSTOM_MOCK") return undefined;
+  const options = parseCustomOptions(attempt.customOptionsJson);
+  return {
+    size: customModuleSize(section, options.length),
+    domains: sectionDomains(section, options.domains),
+  };
+}
+
+/** A FULL_SECTION test, or a custom mock limited to one section, ends after that section. */
+function onlySection(attempt: { attemptType: string; singleModuleSection: string | null }) {
+  if (attempt.attemptType !== "FULL_SECTION" && attempt.attemptType !== "CUSTOM_MOCK") return null;
+  return attempt.singleModuleSection === "RW" || attempt.singleModuleSection === "MATH"
+    ? attempt.singleModuleSection
+    : null;
 }
 
 /** Module 2 difficulty mix for a CUSTOM_MOCK (undefined = default tier ratios). */
@@ -101,9 +142,11 @@ export async function assembleDynamicModule2QuestionIds(
   tier: "EASY" | "HARD",
   excludeQuestionIds: string[],
   examId?: string | null,
-  mix?: { EASY: number; MEDIUM: number; HARD: number }
+  mix?: { EASY: number; MEDIUM: number; HARD: number },
+  shape?: { size: number; domains: string[] }
 ): Promise<string[]> {
-  const targetCount = section === "RW" ? 27 : 22;
+  const targetCount = shape?.size ?? (section === "RW" ? 27 : 22);
+  const inDomains = shape?.domains.length ? { domain: { in: shape.domains } } : {};
 
   // Real DSAT targets by default; an explicit mix overrides the tier ratios.
   const targetEasy = mix
@@ -122,6 +165,7 @@ export async function assembleDynamicModule2QuestionIds(
         section,
         difficulty: "EASY",
         id: { notIn: excludeQuestionIds },
+        ...inDomains,
       }),
       select: { id: true, domain: true },
     }),
@@ -130,6 +174,7 @@ export async function assembleDynamicModule2QuestionIds(
         section,
         difficulty: "MEDIUM",
         id: { notIn: excludeQuestionIds },
+        ...inDomains,
       }),
       select: { id: true, domain: true },
     }),
@@ -138,6 +183,7 @@ export async function assembleDynamicModule2QuestionIds(
         section,
         difficulty: "HARD",
         id: { notIn: excludeQuestionIds },
+        ...inDomains,
       }),
       select: { id: true, domain: true },
     }),
@@ -359,12 +405,14 @@ export async function reconcileAttemptTimer(attemptId: string, userId: string) {
       currentStage: true,
       stageStartedAt: true,
       stageTimeRemainingSec: true,
+      customOptionsJson: true,
     },
   });
 
   if (!attempt || attempt.userId !== userId || attempt.status === "COMPLETED") {
     return;
   }
+  if (parseCustomOptions(attempt.customOptionsJson).timing === "UNTIMED") return;
 
   const elapsedMs = Date.now() - attempt.stageStartedAt.getTime();
   const allowedMs = attempt.stageTimeRemainingSec * 1000 + EXPIRATION_GRACE_MS;
@@ -410,7 +458,7 @@ export async function resumeFromBreak(attemptId: string, userId: string) {
         currentStage: "MATH_M1",
         stageStartedAt: new Date(),
         stageTimeRemainingSec:
-          mathM1?.timeLimitSeconds ?? MATH_TIME_LIMIT_SECONDS,
+          stageSeconds(attempt, "MATH", mathM1?.timeLimitSeconds),
       },
     });
 
@@ -590,7 +638,8 @@ export async function submitAttemptStage(
           tier,
           usedIds,
           attempt.examId,
-          customModule2Mix(attempt)
+          customModule2Mix(attempt),
+          customModule2Shape(attempt, "RW")
         );
       }
 
@@ -605,8 +654,7 @@ export async function submitAttemptStage(
             ? JSON.stringify(dynamicQuestionIds)
             : null,
           stageStartedAt: new Date(),
-          stageTimeRemainingSec:
-            nextMod?.timeLimitSeconds ?? RW_TIME_LIMIT_SECONDS,
+          stageTimeRemainingSec: stageSeconds(attempt, "RW", nextMod?.timeLimitSeconds),
         },
       });
 
@@ -630,9 +678,11 @@ export async function submitAttemptStage(
       await gradeQuestionsInTx(m2Questions);
 
       // If FULL_SECTION for RW, complete test here! Compute real 200–800 score and skip Break/Math
-      if (attempt.attemptType === "FULL_SECTION" && attempt.singleModuleSection === "RW") {
+      if (onlySection(attempt) === "RW") {
         let m1Questions: Array<{ id: string; questionType: string; correctAnswer: string; difficulty: string }> = [];
-        if (attempt.customQuestionIdsJson) {
+        if (attempt.attemptType === "CUSTOM_MOCK") {
+          m1Questions = await loadModule1Questions("RW");
+        } else if (attempt.customQuestionIdsJson) {
           const m1Ids = safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
           m1Questions = await tx.question.findMany({
             where: { id: { in: m1Ids } },
@@ -690,8 +740,7 @@ export async function submitAttemptStage(
           status: "IN_PROGRESS",
           currentStage: "MATH_M1",
           stageStartedAt: new Date(),
-          stageTimeRemainingSec:
-            mathM1?.timeLimitSeconds ?? MATH_TIME_LIMIT_SECONDS,
+          stageTimeRemainingSec: stageSeconds(attempt, "MATH", mathM1?.timeLimitSeconds),
         },
       });
 
@@ -734,7 +783,8 @@ export async function submitAttemptStage(
           tier,
           usedIds,
           attempt.examId,
-          customModule2Mix(attempt)
+          customModule2Mix(attempt),
+          customModule2Shape(attempt, "MATH")
         );
       }
 
@@ -749,8 +799,7 @@ export async function submitAttemptStage(
             ? JSON.stringify(dynamicQuestionIds)
             : null,
           stageStartedAt: new Date(),
-          stageTimeRemainingSec:
-            nextMod?.timeLimitSeconds ?? MATH_TIME_LIMIT_SECONDS,
+          stageTimeRemainingSec: stageSeconds(attempt, "MATH", nextMod?.timeLimitSeconds),
         },
       });
 
@@ -774,9 +823,11 @@ export async function submitAttemptStage(
       await gradeQuestionsInTx(mathM2Questions);
 
       // If FULL_SECTION for Math, complete test here! Compute real 200–800 score and skip RW
-      if (attempt.attemptType === "FULL_SECTION" && attempt.singleModuleSection === "MATH") {
+      if (onlySection(attempt) === "MATH") {
         let m1Questions: Array<{ id: string; questionType: string; correctAnswer: string; difficulty: string }> = [];
-        if (attempt.customQuestionIdsJson) {
+        if (attempt.attemptType === "CUSTOM_MOCK") {
+          m1Questions = await loadModule1Questions("MATH");
+        } else if (attempt.customQuestionIdsJson) {
           const m1Ids = safeJsonParse<string[]>(attempt.customQuestionIdsJson, []);
           m1Questions = await tx.question.findMany({
             where: { id: { in: m1Ids } },
@@ -937,7 +988,7 @@ export async function getAttemptState(
       section: isRwM1WithCustom ? "RW" : "MATH",
       moduleNumber: 1,
       difficultyTier: "BASE",
-      timeLimitSeconds: isRwM1WithCustom ? RW_TIME_LIMIT_SECONDS : MATH_TIME_LIMIT_SECONDS,
+      timeLimitSeconds: stageSeconds(attempt, isRwM1WithCustom ? "RW" : "MATH", undefined),
     };
   } else if (isRwM2WithDynamic || isMathM2WithDynamic) {
     const ids = safeJsonParse<string[]>(
@@ -965,7 +1016,7 @@ export async function getAttemptState(
       section: isRwM2WithDynamic ? "RW" : "MATH",
       moduleNumber: 2,
       difficultyTier: (isRwM2WithDynamic ? attempt.rwModule2Tier : attempt.mathModule2Tier) ?? "BASE",
-      timeLimitSeconds: isRwM2WithDynamic ? RW_TIME_LIMIT_SECONDS : MATH_TIME_LIMIT_SECONDS,
+      timeLimitSeconds: stageSeconds(attempt, isRwM2WithDynamic ? "RW" : "MATH", undefined),
     };
   } else if (filter && attempt.examId) {
     const mod = await prisma.module.findFirst({
@@ -1001,6 +1052,7 @@ export async function getAttemptState(
 
   const normalizedAttempt = {
     ...attempt,
+    untimed: parseCustomOptions(attempt.customOptionsJson).timing === "UNTIMED",
     rwModule2Tier: isCompleted ? attempt.rwModule2Tier : null,
     mathModule2Tier: isCompleted ? attempt.mathModule2Tier : null,
     rwModule1RawScore: isCompleted ? attempt.rwModule1RawScore : null,

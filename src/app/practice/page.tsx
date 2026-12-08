@@ -23,7 +23,14 @@ import {
   type SatSection,
 } from "@/lib/sat-taxonomy";
 import { cn } from "@/lib/utils";
-import { CUSTOM_LEVELS, type CustomLevel } from "@/lib/custom-mock";
+import {
+  CUSTOM_LEVELS,
+  type CustomLength,
+  type CustomLevel,
+  type CustomSection,
+  type CustomTiming,
+} from "@/lib/custom-mock";
+import { MATH_DOMAINS, RW_DOMAINS } from "@/lib/constants";
 import {
   CUSTOM_LEVEL_LABELS,
   REALISTIC_CATEGORY,
@@ -105,6 +112,12 @@ function PracticeBuilderInner() {
   const [mockMode, setMockMode] = useState<"ADAPTIVE" | "FIXED" | "CUSTOM">("ADAPTIVE");
   const [fixedTier, setFixedTier] = useState<"FIXED_HARD" | "FIXED_EASY">("FIXED_HARD");
   const [customLevel, setCustomLevel] = useState<CustomLevel>("STANDARD");
+  const [customSection, setCustomSection] = useState<CustomSection>("BOTH");
+  const [customLength, setCustomLength] = useState<CustomLength>("FULL");
+  const [customTiming, setCustomTiming] = useState<CustomTiming>("STANDARD");
+  const [customDomains, setCustomDomains] = useState<string[]>([]);
+  const customDomainChoices: readonly string[] =
+    customSection === "RW" ? RW_DOMAINS : customSection === "MATH" ? MATH_DOMAINS : [...RW_DOMAINS, ...MATH_DOMAINS];
   const mockModule2Mode: "ADAPTIVE" | "FIXED_HARD" | "FIXED_EASY" =
     mockMode === "FIXED" ? fixedTier : "ADAPTIVE";
   const [mockExamMode, setMockExamMode] = useState<"STRICT" | "FLEXIBLE">("STRICT");
@@ -283,7 +296,15 @@ function PracticeBuilderInner() {
     const res = await fetch("/api/attempts/custom", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ level: customLevel, examMode: mockExamMode }),
+      body: JSON.stringify({
+        level: customLevel,
+        examMode: mockExamMode,
+        section: customSection,
+        length: customLength,
+        timing: customTiming,
+        // Skill areas from a section that was switched off are dropped.
+        domains: customDomains.filter((d) => customDomainChoices.includes(d)),
+      }),
     });
     const data = await res.json();
     setLaunching(false);
@@ -366,7 +387,11 @@ function PracticeBuilderInner() {
             <div className="flex">
               {launcherMode === "mock" ? (
                 <Glass className="rounded-full px-4 py-1.5 text-xs font-semibold text-white">
-                  Full test: Reading &amp; Writing + Math
+                  {mockMode !== "CUSTOM" || customSection === "BOTH"
+                    ? "Full test: Reading & Writing + Math"
+                    : customSection === "RW"
+                      ? "Custom: Reading & Writing only"
+                      : "Custom: Math only"}
                 </Glass>
               ) : (
                 <SegmentedControl className="seg-wide"
@@ -934,6 +959,31 @@ function PracticeBuilderInner() {
                         <span className="text-xs font-bold text-zinc-400">Level:</span>
                         {CUSTOM_LEVELS.map((lvl) => (
                           <Button key={lvl} type="button" onClick={() => setCustomLevel(lvl)} variant={customLevel === lvl ? "filled" : "glass"} size="sm">{CUSTOM_LEVEL_LABELS[lvl]}</Button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-zinc-400">Sections:</span>
+                        {([["BOTH", "Both"], ["RW", "Reading & Writing"], ["MATH", "Math"]] as const).map(([id, label]) => (
+                          <Button key={id} type="button" aria-pressed={customSection === id} onClick={() => setCustomSection(id)} variant={customSection === id ? "filled" : "glass"} size="sm">{label}</Button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-zinc-400">Length:</span>
+                        {([["FULL", "Full"], ["HALF", "Half"]] as const).map(([id, label]) => (
+                          <Button key={id} type="button" aria-pressed={customLength === id} onClick={() => setCustomLength(id)} variant={customLength === id ? "filled" : "glass"} size="sm">{label}</Button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-zinc-400">Timing:</span>
+                        {([["STANDARD", "Standard"], ["EXTENDED", "1.5x time"], ["UNTIMED", "No timer"]] as const).map(([id, label]) => (
+                          <Button key={id} type="button" aria-pressed={customTiming === id} onClick={() => setCustomTiming(id)} variant={customTiming === id ? "filled" : "glass"} size="sm">{label}</Button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-bold text-zinc-400">Skill areas:</span>
+                        <Button type="button" aria-pressed={!customDomains.some((d) => customDomainChoices.includes(d))} onClick={() => setCustomDomains([])} variant={customDomains.some((d) => customDomainChoices.includes(d)) ? "glass" : "filled"} size="sm">All</Button>
+                        {customDomainChoices.map((d) => (
+                          <Button key={d} type="button" aria-pressed={customDomains.includes(d)} onClick={() => setCustomDomains((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]))} variant={customDomains.includes(d) ? "filled" : "glass"} size="sm">{d}</Button>
                         ))}
                       </div>
                       <Button type="button" loading={launching} onClick={handleLaunchCustomMock} variant="filled" size="sm" icon={<Play />}>

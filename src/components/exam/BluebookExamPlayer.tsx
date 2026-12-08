@@ -75,6 +75,7 @@ interface AttemptData {
   rwModule2Tier: string | null;
   mathModule2Tier: string | null;
   stageTimeRemainingSec: number;
+  untimed?: boolean;
   exam: { id: string; title: string };
   user: { name: string; email: string };
 }
@@ -363,6 +364,8 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
     if (loading || !attempt || !launchConfirmed || moduleTransitioning) return;
     const interval = setInterval(() => {
       setSecondsLeft((prev) => {
+        // Untimed practice: modules never count down (the break still does).
+        if (attempt.untimed && attempt.currentStage !== "BREAK") return prev;
         if (prev <= 301 && timerHidden) {
           setTimerHidden(false);
         }
@@ -747,7 +750,9 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
 
         {/* Center Countdown Timer */}
         <div className="flex flex-col items-center">
-          {!timerHidden || underFiveMinutes ? (
+          {attempt.untimed ? (
+            <div className="text-xs font-semibold text-zinc-400">No time limit</div>
+          ) : !timerHidden || underFiveMinutes ? (
             <div
               className={cn(
                 "flex items-center gap-1.5 font-mono text-lg font-bold tracking-tight",
@@ -760,7 +765,7 @@ export function BluebookExamPlayer({ attemptId }: { attemptId: string }) {
           ) : (
             <div className="text-xs font-medium text-zinc-500">Timer hidden</div>
           )}
-          {!underFiveMinutes && (
+          {!underFiveMinutes && !attempt.untimed && (
             <button
               type="button"
               onClick={() => setTimerHidden((v) => !v)}

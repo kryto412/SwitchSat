@@ -33,7 +33,11 @@ const ONE_SECTION_TYPES = ["FULL_SECTION", "SINGLE_MODULE"];
 /** Recomputes stored scores with the current curves, mirroring exam.service completion. */
 export function recomputeAttemptScores(input: RescoreInput): RescoreResult {
   let needed: Section[];
-  if (BOTH_SECTION_TYPES.includes(input.attemptType)) needed = ["RW", "MATH"];
+  const oneSectionCustom =
+    input.attemptType === "CUSTOM_MOCK" &&
+    (input.singleModuleSection === "RW" || input.singleModuleSection === "MATH");
+  if (oneSectionCustom) needed = [input.singleModuleSection as Section];
+  else if (BOTH_SECTION_TYPES.includes(input.attemptType)) needed = ["RW", "MATH"];
   else if (ONE_SECTION_TYPES.includes(input.attemptType)) {
     if (input.singleModuleSection !== "RW" && input.singleModuleSection !== "MATH") {
       return { ok: false, reason: "missing single-module section" };
