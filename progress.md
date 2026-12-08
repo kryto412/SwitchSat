@@ -290,3 +290,10 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Live check: home has the canonical link and JSON-LD, no console errors; /, /login, /register, sitemap, Google verification file and a December image return 200; /login has no canonical. Done.
 
 **Next:** owner tests the home page in Google's Rich Results Test and requests indexing again in Search Console.
+
+## 2026-12-08: Google checks
+- Rich Results Test: home crawled successfully; "No items detected" (expected, WebSite isn't a rich-result type). Done.
+- Schema.org validator: WebSite name "SwitchPrep", 0 errors, 0 warnings. Done.
+- Search Console URL Inspection: home page "URL is on Google / Page is indexed". Request indexing refused: daily quota exceeded. Partly done.
+
+**Next:** optionally request indexing again tomorrow; Google updates the site name on its next crawl.
