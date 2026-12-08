@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
@@ -101,6 +102,20 @@ function HeroDevice() {
   );
 }
 
+// Tells Google which URL is the real home page.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+// Google site-name structured data, so results show "SwitchPrep" as the site name.
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "SwitchPrep",
+  alternateName: ["SwitchPrep SAT", "Switch Prep SAT"],
+  url: "https://switchprep-sat.vercel.app/",
+};
+
 export default async function HomePage() {
   const session = await auth();
   if (session?.user) {
@@ -109,6 +124,10 @@ export default async function HomePage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-black text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+      />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_75%_35%,var(--stage-light),transparent_70%),radial-gradient(ellipse_50%_60%_at_15%_90%,var(--stage-light-2),transparent_70%)]" />
 
       <header className="relative z-20">
