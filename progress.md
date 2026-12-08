@@ -256,3 +256,37 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Owner added the `workflow` scope; pushed bug-agent and opened PR 5 to main. Repo secrets BUG_AGENT_KEY and OPENROUTER_API_KEY are not set yet. Done.
 
 **Next:** owner sets both secrets and merges PR 5; then run the workflow by hand once and read the report with `node scripts/bug-agent.mjs latest`.
+
+## 2026-12-08: Why the site isn't on Google yet
+- Owner searched "switchprep sat" and Google showed other sites. Checked live site: 200, no noindex, robots.txt allows /, sitemap lists 3 URLs, title "SwitchPrep SAT", description and Google verification tag present. Nothing blocks indexing. Done.
+- Cause: sitemap and indexing request were sent on 2026-12-07 (about 1 day ago); new sites usually take days to a few weeks, and Google doesn't know the brand yet, so it corrects "switchprep" to "switch prep". Done.
+
+**Next:** owner checks Search Console > URL Inspection for the home page; optional: canonical tag, structured data (site name), more text on the home page, a custom domain.
+
+## 2026-12-08: Canonical link + site-name structured data
+- Added to src/app/page.tsx (home only): canonical "/" and WebSite JSON-LD with name "SwitchPrep" (alternate "SwitchPrep SAT", "Switch Prep SAT"). Done.
+- tsc 0 errors; lint skipped (not set up); `npm run build` failed at prisma generate (EPERM: Windows lock on the Prisma engine DLL, unrelated to the change); `next build` alone passed; 164 tests pass. Partly done.
+- Local dev server: home has the canonical link and JSON-LD, /login unchanged, no console errors. Done.
+- Commit, push and production deploy were blocked by the permission check; nothing committed. Failed.
+
+**Next:** with the owner's OK, commit on december-2026, push, deploy with the Vercel CLI, check the live home page, then test it in Google's Rich Results Test.
+
+## 2026-12-08: December 2026 + math repair published, main updated
+- December parse fixes (question lines, grammar prompts, underlined/figure questions as images, answer-free crops, notes goal on its own line) committed as 07f30cd and pushed. Done.
+- Re-imported December after a clean reset: 574 bank questions + DEC-2026-1 mock (147 questions); undo file december-import-undo-2026-12-08T05-02-41-347Z.json. Done.
+- All 233 /uploads/dec images return 200 on production. Done.
+- Published: math repair (1697 questions + 5 SP-MOCK exams; 3 unmapped rows left hidden) and December (574 bank questions + 1 exam). Done.
+- PR 8 (december-2026 → main) merged; main now matches production. PR 4 shows merged, PR 7 closed as included. Done.
+- Verify: tsc PASS (0), lint skipped (not set up), build PASS (0), tests PASS (164). Done.
+- Another session's uncommitted home-page SEO edits (canonical + site-name JSON-LD) left uncommitted for the owner's OK. Partly done.
+
+**Next:** owner checks the December mock and repaired math while signed in; decide whether to rescore past attempts affected by the 179 math key changes; OK the home-page SEO commit + deploy.
+- Owner OK'd: committed 77071d4 on december-2026, pushed, deployed with the Vercel CLI (Ready, aliased to switchprep-sat.vercel.app). Live home page has the canonical link and the WebSite JSON-LD; /login unchanged; security headers, sitemap, Google file and /api/health still 200. Done.
+
+**Next:** owner runs Google's Rich Results Test on the home page and clicks Request indexing again in Search Console; check Google again in about a week.
+
+## 2026-12-08: Home-page SEO deployed
+- Commit 77071d4 (canonical link + WebSite JSON-LD "SwitchPrep") deployed to production with the Vercel CLI. Done.
+- Live check: home has the canonical link and JSON-LD, no console errors; /, /login, /register, sitemap, Google verification file and a December image return 200; /login has no canonical. Done.
+
+**Next:** owner tests the home page in Google's Rich Results Test and requests indexing again in Search Console.
