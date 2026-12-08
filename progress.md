@@ -281,3 +281,6 @@ Environment variable **names** are documented in `.env.example`. Keys and secret
 - Another session's uncommitted home-page SEO edits (canonical + site-name JSON-LD) left uncommitted for the owner's OK. Partly done.
 
 **Next:** owner checks the December mock and repaired math while signed in; decide whether to rescore past attempts affected by the 179 math key changes; OK the home-page SEO commit + deploy.
+- Owner OK'd: committed 77071d4 on december-2026, pushed, deployed with the Vercel CLI (Ready, aliased to switchprep-sat.vercel.app). Live home page has the canonical link and the WebSite JSON-LD; /login unchanged; security headers, sitemap, Google file and /api/health still 200. Done.
+
+**Next:** owner runs Google's Rich Results Test on the home page and clicks Request indexing again in Search Console; check Google again in about a week.
